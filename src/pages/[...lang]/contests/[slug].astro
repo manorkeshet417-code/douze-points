@@ -1,12 +1,12 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
-import { t, href, langPaths, langs, countryName, cityName, artistName, songName, formatDate, seriesName, type Lang } from '../../../lib/i18n';
+import { t, href, langPaths, langParam, langs, countryName, cityName, artistName, songName, formatDate, seriesName, type Lang } from '../../../lib/i18n';
 import { v } from '../../../lib/copy2';
 import Rows from '../../../components/Rows.astro';
 import family from '../../../data/family.json';
 import { familyTables } from '../../../lib/more';
-export const getStaticPaths = () => langs.flatMap((lang) => family.map((f) => ({ params: { lang: lang === 'en' ? 'en' : undefined, slug: f.slug }, props: { lang, f } })));
+export const getStaticPaths = () => langs.flatMap((lang) => family.map((f) => ({ params: { lang: langParam(lang), slug: f.slug }, props: { lang, f } })));
 const { lang, f } = Astro.props as { lang: Lang; f: (typeof family)[number] };
 const m = v[lang], s = t[lang], i = lang === 'he' ? 0 : 1;
 const data = familyTables[f.k];

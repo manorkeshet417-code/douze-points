@@ -2,10 +2,11 @@ import namesHe from '../data/names-he.json';
 import { countryById, type Series } from './data';
 
 export type Lang = 'he' | 'en';
-export const langs: Lang[] = ['he', 'en'];
-/** Hebrew lives at the root, English under /en/. */
-export const href = (lang: Lang, path = '') => `${import.meta.env.BASE_URL}${lang === 'en' ? 'en/' : ''}${path}`;
-export const langPaths = () => langs.map((lang) => ({ params: { lang: lang === 'en' ? 'en' : undefined }, props: { lang } }));
+export const langs: Lang[] = ['en', 'he'];
+/** English is the default and lives at the root; Hebrew is under /he/. */
+export const langParam = (lang: Lang) => (lang === 'he' ? 'he' : undefined);
+export const href = (lang: Lang, path = '') => `${import.meta.env.BASE_URL}${lang === 'he' ? 'he/' : ''}${path}`;
+export const langPaths = () => langs.map((lang) => ({ params: { lang: langParam(lang) }, props: { lang } }));
 
 const names = namesHe as Record<string, string>;
 

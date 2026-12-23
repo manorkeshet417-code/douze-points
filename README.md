@@ -1,6 +1,6 @@
 # Douze Points / דוז פואה
 
-Bilingual (Hebrew at `/`, English at `/en/`) Eurovision fan site. Static Astro site; all data lives in `src/data`.
+Bilingual (English at `/`, Hebrew at `/he/`) Eurovision fan site. Static Astro site; all data lives in `src/data`.
 
 - `npm run dev`: local site at http://localhost:4321
 - `npm run build`: output in `dist/`
