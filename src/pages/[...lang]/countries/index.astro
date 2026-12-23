@@ -1,0 +1,51 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Tag from '../../../components/Tag.astro';
+import { table } from '../../../lib/stats';
+import { t, langPaths, type Lang } from '../../../lib/i18n';
+import { u } from '../../../lib/copy';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const m = u[lang], T = t[lang];
+const rows = [...table].sort((a, b) => b.wins.length - a.wins.length || b.top5 - a.top5 || b.all.length - a.all.length);
+const cols: [string, (r: (typeof rows)[number]) => number | null][] = [
+  [m.wins, (r) => r.wins.length], [m.top5, (r) => r.top5], [m.best, (r) => r.best], [m.appearances, (r) => r.all.length], [m.finals, (r) => r.finals.length], [m.lastN, (r) => r.last.length], [m.first, (r) => r.first ?? null], [m.latest, (r) => r.latest ?? null],
+];
+---
+<Base lang={lang} title={`${m.countries} | ${T.site}`} description={m.countriesText} path="countries/">
+  <section><div class="wrap">
+    <h1>{m.countries}</h1><p class="muted intro">{m.countriesText}</p>
+    <div class="scroll" tabindex="0" role="region" aria-label={m.countries}><table>
+      <thead><tr><th scope="col"><button data-c="0">{T.country}</button></th>{cols.map(([l], i) => <th scope="col" aria-sort={i === 0 ? 'descending' : undefined}><button data-c={i + 1}>{l}</button></th>)}</tr></thead>
+      <tbody>{rows.map((r) => <tr><th scope="row"><Tag lang={lang} id={r.id} /></th>{cols.map(([, f], i) => <td class:list={['num', { gold: i === 0 && r.wins.length > 0 }]}>{f(r) ?? '–'}</td>)}</tr>)}</tbody>
+    </table></div>
+  </div></section>
+</Base>
+<script>
+  const table = document.querySelector('table')!;
+  const asc = new Set([0, 3, 7]); // name, best place and first year read naturally from low to high
+  table.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    const c = Number(b.dataset.c), th = b.parentElement!;
+    const now = th.getAttribute('aria-sort');
+    const up = now ? now === 'descending' : asc.has(c);
+    table.querySelectorAll('thead th').forEach((x) => x.removeAttribute('aria-sort'));
+    th.setAttribute('aria-sort', up ? 'ascending' : 'descending');
+    const val = (r: HTMLTableRowElement) => r.cells[c].textContent!.trim();
+    const body = table.tBodies[0];
+    body.append(...[...body.rows].sort((x, y) => {
+      const a = val(x), z = val(y);
+      if (c === 0) return (up ? 1 : -1) * a.localeCompare(z, document.documentElement.lang);
+      if (a === '–' || z === '–') return a === z ? 0 : a === '–' ? 1 : -1;
+      return (up ? 1 : -1) * (Number(a) - Number(z));
+    }));
+  }));
+</script>
+<style>
+  h1 { font-size: clamp(3.5rem, 9vw, 6rem); } .intro { margin-block: .75rem 1.75rem; }
+  .scroll { overflow-x: auto; background: var(--card); } table { border-collapse: collapse; width: 100%; }
+  td, th { padding: .55rem .7rem; border-bottom: 1px solid var(--line); text-align: center; } th[scope='row'], thead th:first-child { text-align: start; position: sticky; inset-inline-start: 0; background: var(--card); white-space: nowrap; }
+  thead th { vertical-align: bottom; } button { font: 600 .9rem/1.3 var(--body); color: inherit; background: none; border: 0; padding: .4rem 0; cursor: pointer; text-align: inherit; } button:hover { text-decoration: underline; }
+  [aria-sort='descending'] button::after { content: ' ↓'; } [aria-sort='ascending'] button::after { content: ' ↑'; }
+  .gold { background: var(--gold); color: var(--on-hue); font-weight: 600; }
+  @media (max-width: 46rem) { th[scope='row'] { max-width: 11rem; white-space: normal; font-size: .92rem; } }
+</style>

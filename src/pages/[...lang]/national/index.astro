@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { t, href, langPaths, langs, countryName, cityName, artistName, songName, formatDate, seriesName, type Lang } from '../../../lib/i18n';
+import { v } from '../../../lib/copy2';
+import Tag from '../../../components/Tag.astro';
+import national from '../../../data/national.json';
+import next from '../../../data/next.json';
+import { countryById } from '../../../lib/data';
+import { looseDate } from '../../../lib/more';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const m = v[lang], s = t[lang];
+const i = lang === 'he' ? 0 : 1;
+const when = (d: string | null) => (d ? Date.parse(/^\d/.test(d) ? `${d} UTC` : `28 ${d} UTC`) : Infinity);
+const dates = next.entries.filter((e) => e.date || e.artist).sort((a, b) => when(a.date) - when(b.date));
+---
+<Base lang={lang} title={`${m.natTitle} | ${s.site}`} description={m.natText} path="national/" source={next.source}>
+  <PageHead title={m.natTitle} text={m.natText} decade={1980} />
+  <section><div class="wrap"><ul class="cards">{national.map((n) => <li><Tag lang={lang} id={n.id} /><a href={href(lang, `national/${countryById.get(n.id)!.slug}/`)}><b>{n.name[i]}</b></a><span class="muted">{m.natFrom} {n.since}</span></li>)}</ul></div></section>
+  <section><div class="wrap"><h2>{m.natOther}</h2><ul class="dates">{dates.map((e) => <li><Tag lang={lang} id={e.country} /><span>{e.artist && <b><bdi>{e.artist}</bdi></b>}{e.artist && e.date && ', '}{e.date && looseDate(lang, e.date)}</span></li>)}</ul></div></section>
+</Base>
+<style> section + section { border-top: 1px solid var(--line); } .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.6rem 2rem; } .cards li { display: grid; gap: .2rem; } .cards a b { font-size: 1.2rem; } .dates { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 0 2.5rem; margin-top: 1rem; } .dates li { display: flex; justify-content: space-between; gap: 1rem; padding-block: .6rem; border-bottom: 1px solid var(--line); } .dates li > span { text-align: end; } </style>

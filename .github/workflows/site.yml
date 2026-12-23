@@ -1,0 +1,68 @@
+# Updates the data twice a day, checks everything, and publishes to GitHub Pages.
+# If any check fails nothing is published or saved: the live site stays as it was, and GitHub emails the owner.
+name: Update and publish
+on:
+  schedule:
+    - cron: '23 4,16 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Update data
+        if: github.event_name != 'push'
+        run: node scripts/update.mjs
+      - name: Update photos
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: node scripts/images.mjs meta && node scripts/images.mjs download --limit 60
+      - run: node scripts/validate.mjs
+      - run: npx astro check
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: Build
+        run: npx astro build
+        env:
+          SITE: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Check links
+        run: node scripts/check-links.mjs
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Save the new data
+        if: github.event_name != 'push'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data public/img scripts/state
+          git diff --cached --quiet || git commit -m 'Automatic data update'
+          git push
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

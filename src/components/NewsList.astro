@@ -1,0 +1,10 @@
+---
+import type news from '../data/news.json';
+import { formatDate, countryName, type Lang } from '../lib/i18n';
+import { v } from '../lib/copy2';
+interface Props { lang: Lang; items: typeof news; short?: boolean }
+const { lang, items, short = false } = Astro.props;
+const i = lang === 'he' ? 0 : 1;
+---
+<ul class="news">{items.map((n) => <li>{n.tag ? <img class="flag" src={`${import.meta.env.BASE_URL}flags/${n.tag}.svg`} alt={countryName(lang, n.tag)} width="28" height="21" /> : <span />}<div><time datetime={n.date} class="muted">{formatDate(lang, n.date)}</time><h3>{n.t[i]}</h3>{!short && <p>{n.b[i]}</p>}<p class="src">{v[lang].src}: <a href={n.src[1]} rel="noopener"><bdi>{n.src[0]}</bdi></a></p></div></li>)}</ul>
+<style> .news li { display: grid; grid-template-columns: 2.4rem 1fr; gap: 1rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); } .flag { width: 2.4rem; margin-top: .3rem; } h3 { font: 600 1.3rem/1.35 var(--body); } p { max-width: 65ch; margin-top: .3rem; } time, .src { font-size: .9rem; } </style>

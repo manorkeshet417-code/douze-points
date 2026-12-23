@@ -1,0 +1,172 @@
+[
+ {
+  "id": "il",
+  "name": [
+   "הכוכב הבא",
+   "HaKokhav HaBa"
+  ],
+  "since": 2015,
+  "text": [
+   "תוכנית הכישרונות של קשת, שבחרה את נציג ישראל בשנים 2015 עד 2020 ושוב מאז 2024. בשנים שלפניה נבחרו הנציגים בקדם-אירוויזיון או בבחירה פנימית. גם נציג 2027 ייבחר כאן.",
+   "Keshet's talent show, which chose Israel's act from 2015 to 2020 and again since 2024. Earlier acts came from the Kdam contest or an internal choice. The 2027 act will be chosen here too."
+  ]
+ },
+ {
+  "id": "se",
+  "name": [
+   "מלודיפסטיבלן",
+   "Melodifestivalen"
+  ],
+  "since": 1959,
+  "partial": true,
+  "text": [
+   "הקדם המפורסם ביותר באירופה, שנערך כמעט ברציפות מאז 1959. הוא נמשך כמה שבועות ונחשב לאחת מתוכניות הטלוויזיה הנצפות בשוודיה.",
+   "The best known national final in Europe, held almost every year since 1959. It runs over several weeks and is among the most watched programmes in Sweden."
+  ]
+ },
+ {
+  "id": "it",
+  "name": [
+   "פסטיבל סן רמו",
+   "Sanremo Music Festival"
+  ],
+  "since": 1951,
+  "text": [
+   "הפסטיבל שהיה ההשראה לאירוויזיון עצמו. הוא נערך מאז 1951, והוא מטרה בפני עצמה: לא תמיד הזוכה הוא שנוסע לאירוויזיון. הטבלה מציגה את זוכי הקטגוריה הראשית.",
+   "The festival that inspired Eurovision itself. Held since 1951, it is a prize in its own right, and its winner does not always go on to Eurovision. The table lists winners of the main category."
+  ]
+ },
+ {
+  "id": "no",
+  "name": [
+   "מלודי גרנד פרי",
+   "Melodi Grand Prix"
+  ],
+  "since": 1960,
+  "partial": true,
+  "text": [
+   "הקדם של נורווגיה, שנערך כמעט בכל שנה מאז 1960. ממנו יצאו שלושת הזוכים של נורווגיה, וגם שיא של מקומות אחרונים.",
+   "Norway's national final, held almost every year since 1960. It produced all three Norwegian winners, and also a record number of last places."
+  ]
+ },
+ {
+  "id": "dk",
+  "name": [
+   "דנסק מלודי גרנד פרי",
+   "Dansk Melodi Grand Prix"
+  ],
+  "since": 1957,
+  "text": [
+   "הקדם של דנמרק מאז 1957, עם הפסקה ארוכה בין 1967 ל-1977. שלושת הזוכים של דנמרק יצאו ממנו.",
+   "Denmark's national final since 1957, with a long break from 1967 to 1977. All three Danish winners came through it."
+  ]
+ },
+ {
+  "id": "fi",
+  "name": [
+   "UMK",
+   "Uuden Musiikin Kilpailu"
+  ],
+  "since": 2012,
+  "text": [
+   "״התחרות למוזיקה חדשה״ החליפה ב-2012 את הקדם הפיני הוותיק, שנערך מאז 1961.",
+   "The \"Contest for New Music\" replaced Finland's older national final, held since 1961, in 2012."
+  ]
+ },
+ {
+  "id": "ee",
+  "name": [
+   "אסטי לאול",
+   "Eesti Laul"
+  ],
+  "since": 2009,
+  "text": [
+   "״השיר האסטוני״ החליף ב-2009 את יורולאול, ופתח את הבמה גם לאמנים מחוץ לזרם המרכזי.",
+   "\"Estonian Song\" replaced Eurolaul in 2009 with a new approach to choosing the country's entry."
+  ]
+ },
+ {
+  "id": "al",
+  "name": [
+   "פסטיבאלי אי קנגס",
+   "Festivali i Këngës"
+  ],
+  "since": 1962,
+  "text": [
+   "פסטיבל השירים של אלבניה, שנערך בכל שנה מאז 1962 ובוחר את נציגיה מאז 2004. הוא מתקיים בדצמבר, ולכן אלבניה היא לרוב מהראשונות לבחור שיר. השנה בטבלה היא שנת הפסטיבל, והשיר מתחרה באירוויזיון שאחריו.",
+   "Albania's song festival, held every year since 1962 and used to pick its Eurovision act since 2004. It takes place in December, so Albania is usually among the first to choose. Years are those of the festival; the song competes at the following Eurovision."
+  ]
+ },
+ {
+  "id": "pt",
+  "name": [
+   "פסטיבל דה קנסאו",
+   "Festival da Canção"
+  ],
+  "since": 1964,
+  "text": [
+   "הפסטיבל הפורטוגזי מאז 1964. השיר שניצח בו ב-1974 שודר ברדיו כאות לתחילת מהפכת הציפורנים.",
+   "Portugal's festival since 1964. Its 1974 winner was played on the radio as a signal for the Carnation Revolution."
+  ]
+ },
+ {
+  "id": "es",
+  "name": [
+   "בנידורם פסט",
+   "Benidorm Fest"
+  ],
+  "since": 2022,
+  "text": [
+   "הפסטיבל של RTVE בבנידורם, בהשראת פסטיבל ותיק באותה עיר. הוא בחר את נציגי ספרד מ-2022 עד 2025. מאז ספרד מחרימה את האירוויזיון, והפסטיבל ממשיך בלי קשר אליו.",
+   "RTVE's festival in Benidorm, inspired by an older festival in the same city. It chose Spain's act from 2022 to 2025. Spain has boycotted Eurovision since, and the festival continues independently of it."
+  ]
+ },
+ {
+  "id": "is",
+  "name": [
+   "סונגוואקפנין",
+   "Söngvakeppnin"
+  ],
+  "since": 1981,
+  "text": [
+   "הקדם של איסלנד. הוא נערך לראשונה ב-1981, חמש שנים לפני שאיסלנד הצטרפה לאירוויזיון.",
+   "Iceland's national final. It was first held in 1981, five years before Iceland joined Eurovision."
+  ]
+ },
+ {
+  "id": "lv",
+  "name": [
+   "סופרנובה",
+   "Supernova"
+  ],
+  "since": 2015,
+  "text": [
+   "הקדם של לטביה מאז 2015. הזוכה הראשונה, אמינטה, החזירה את לטביה לגמר אחרי שבע שנים.",
+   "Latvia's national final since 2015. Its first winner, Aminata, took Latvia back to the final after seven years."
+  ]
+ },
+ {
+  "id": "ua",
+  "name": [
+   "וידביר",
+   "Vidbir"
+  ],
+  "since": 2016,
+  "text": [
+   "״הבחירה הלאומית״ של אוקראינה מאז 2016. הזוכה הראשונה, ג׳מאלה, ניצחה גם באירוויזיון של אותה שנה.",
+   "Ukraine's \"National Selection\" since 2016. Its first winner, Jamala, went on to win Eurovision that same year."
+  ]
+ },
+ {
+  "id": "rs",
+  "name": [
+   "פסמה זה אברוביזיו",
+   "Pesma za Evroviziju"
+  ],
+  "since": 2022,
+  "text": [
+   "״שיר לאירוויזיון״ החליף ב-2022 את באוביזיה כקדם של סרביה.",
+   "\"A Song for Eurovision\" replaced Beovizija as Serbia's national final in 2022."
+  ]
+ }
+]

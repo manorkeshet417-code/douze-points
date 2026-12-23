@@ -1,0 +1,20 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { t, href, langPaths, langs, countryName, cityName, artistName, songName, formatDate, seriesName, type Lang } from '../../../lib/i18n';
+import { v } from '../../../lib/copy2';
+import family from '../../../data/family.json';
+import { inSeries } from '../../../lib/data';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const m = v[lang], s = t[lang];
+const i = lang === 'he' ? 0 : 1;
+const span = (x: 'main' | 'junior' | 'asia') => { const l = inSeries[x]; return l.length > 1 ? `${l[0].year}–` : String(l[0].year); };
+const main = (['main', 'junior', 'asia'] as const).map((x) => ({ href: x === 'main' ? '#years' : `${x}/`, name: seriesName(lang, x), years: span(x), text: x === 'main' ? s.tagline + '.' : m[`${x}Text`] }));
+const groups = [['main', main], ...(['ebu', 'special', 'inspired', 'fans'] as const).map((g) => [g, family.filter((f) => f.group === g).map((f) => ({ href: `contests/${f.slug}/`, name: f.name[i], years: f.years, text: f.text[i].split('. ')[0].replace(/\.$/, '') + '.' }))])] as [keyof typeof m.groups, typeof main][];
+---
+<Base lang={lang} title={`${m.familyTitle} | ${s.site}`} description={m.familyText} path="contests/">
+  <PageHead title={m.familyTitle} text={m.familyText} />
+  {groups.map(([g, l]) => <section><div class="wrap"><h2>{m.groups[g]}</h2><ul>{l.map((x) => <li><a href={href(lang, x.href)}><b>{x.name}</b></a> <span class="muted num" dir="ltr">{x.years}</span><p>{x.text}</p></li>)}</ul></div></section>)}
+</Base>
+<style> section + section { border-top: 1px solid var(--line); } ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1.75rem 2.5rem; margin-top: 1.25rem; } li a { font-size: 1.2rem; } p { margin-top: .3rem; } </style>

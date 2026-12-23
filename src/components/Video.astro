@@ -1,0 +1,25 @@
+---
+// Nothing is requested from YouTube until the visitor presses play.
+import { u } from '../lib/copy';
+import type { Lang } from '../lib/i18n';
+interface Props { lang: Lang; id: string; by: string; title: string }
+const { lang, id, by, title } = Astro.props;
+const m = u[lang];
+---
+<div class="video" data-id={id} data-title={title}>
+  <button type="button"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg><span>{m.playVideo}</span></button>
+</div>
+<p class="cap muted">{m.videoFrom} <bdi>{by}</bdi>. {m.videoNote}</p>
+<script>
+  document.querySelectorAll<HTMLElement>('.video').forEach((v) => v.querySelector('button')!.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1`;
+    f.title = v.dataset.title!; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    v.replaceChildren(f); f.focus();
+  }));
+</script>
+<style is:global>
+  .video { width: min(100%, 52rem); aspect-ratio: 16/9; background: #16133f; border-radius: 10px; overflow: hidden; } .video :is(button, iframe) { width: 100%; height: 100%; border: 0; display: grid; place-content: center; justify-items: center; gap: .6rem; background: none; color: #fff; font: 600 1.1rem var(--body); cursor: pointer; }
+  .video svg { background: var(--gold); color: #16133f; border-radius: 50%; padding: 1rem; width: 4.6rem; height: 4.6rem; } .video button:hover svg { background: #fff; } .cap { margin-top: .6rem; font-size: .9rem; }
+</style>

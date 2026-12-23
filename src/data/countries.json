@@ -1,0 +1,398 @@
+[
+ {
+  "id": "al",
+  "slug": "albania",
+  "en": "Albania",
+  "he": "אלבניה"
+ },
+ {
+  "id": "ad",
+  "slug": "andorra",
+  "en": "Andorra",
+  "he": "אנדורה"
+ },
+ {
+  "id": "am",
+  "slug": "armenia",
+  "en": "Armenia",
+  "he": "ארמניה"
+ },
+ {
+  "id": "au",
+  "slug": "australia",
+  "en": "Australia",
+  "he": "אוסטרליה"
+ },
+ {
+  "id": "at",
+  "slug": "austria",
+  "en": "Austria",
+  "he": "אוסטריה"
+ },
+ {
+  "id": "az",
+  "slug": "azerbaijan",
+  "en": "Azerbaijan",
+  "he": "אזרבייג'ן"
+ },
+ {
+  "id": "by",
+  "slug": "belarus",
+  "en": "Belarus",
+  "he": "בלארוס"
+ },
+ {
+  "id": "be",
+  "slug": "belgium",
+  "en": "Belgium",
+  "he": "בלגיה"
+ },
+ {
+  "id": "ba",
+  "slug": "bosnia-and-herzegovina",
+  "en": "Bosnia and Herzegovina",
+  "he": "בוסניה והרצגובינה"
+ },
+ {
+  "id": "bg",
+  "slug": "bulgaria",
+  "en": "Bulgaria",
+  "he": "בולגריה"
+ },
+ {
+  "id": "hr",
+  "slug": "croatia",
+  "en": "Croatia",
+  "he": "קרואטיה"
+ },
+ {
+  "id": "cy",
+  "slug": "cyprus",
+  "en": "Cyprus",
+  "he": "קפריסין"
+ },
+ {
+  "id": "cz",
+  "slug": "czechia",
+  "en": "Czechia",
+  "he": "צ'כיה"
+ },
+ {
+  "id": "dk",
+  "slug": "denmark",
+  "en": "Denmark",
+  "he": "דנמרק"
+ },
+ {
+  "id": "ee",
+  "slug": "estonia",
+  "en": "Estonia",
+  "he": "אסטוניה"
+ },
+ {
+  "id": "fi",
+  "slug": "finland",
+  "en": "Finland",
+  "he": "פינלנד"
+ },
+ {
+  "id": "fr",
+  "slug": "france",
+  "en": "France",
+  "he": "צרפת"
+ },
+ {
+  "id": "ge",
+  "slug": "georgia",
+  "en": "Georgia",
+  "he": "גאורגיה"
+ },
+ {
+  "id": "de",
+  "slug": "germany",
+  "en": "Germany",
+  "he": "גרמניה"
+ },
+ {
+  "id": "gr",
+  "slug": "greece",
+  "en": "Greece",
+  "he": "יוון"
+ },
+ {
+  "id": "hu",
+  "slug": "hungary",
+  "en": "Hungary",
+  "he": "הונגריה"
+ },
+ {
+  "id": "is",
+  "slug": "iceland",
+  "en": "Iceland",
+  "he": "איסלנד"
+ },
+ {
+  "id": "ie",
+  "slug": "ireland",
+  "en": "Ireland",
+  "he": "אירלנד"
+ },
+ {
+  "id": "il",
+  "slug": "israel",
+  "en": "Israel",
+  "he": "ישראל"
+ },
+ {
+  "id": "it",
+  "slug": "italy",
+  "en": "Italy",
+  "he": "איטליה"
+ },
+ {
+  "id": "lv",
+  "slug": "latvia",
+  "en": "Latvia",
+  "he": "לטביה"
+ },
+ {
+  "id": "lt",
+  "slug": "lithuania",
+  "en": "Lithuania",
+  "he": "ליטא"
+ },
+ {
+  "id": "lu",
+  "slug": "luxembourg",
+  "en": "Luxembourg",
+  "he": "לוקסמבורג"
+ },
+ {
+  "id": "mt",
+  "slug": "malta",
+  "en": "Malta",
+  "he": "מלטה"
+ },
+ {
+  "id": "md",
+  "slug": "moldova",
+  "en": "Moldova",
+  "he": "מולדובה"
+ },
+ {
+  "id": "mc",
+  "slug": "monaco",
+  "en": "Monaco",
+  "he": "מונקו"
+ },
+ {
+  "id": "me",
+  "slug": "montenegro",
+  "en": "Montenegro",
+  "he": "מונטנגרו"
+ },
+ {
+  "id": "ma",
+  "slug": "morocco",
+  "en": "Morocco",
+  "he": "מרוקו"
+ },
+ {
+  "id": "nl",
+  "slug": "netherlands",
+  "en": "Netherlands",
+  "he": "הולנד"
+ },
+ {
+  "id": "mk",
+  "slug": "north-macedonia",
+  "en": "North Macedonia",
+  "he": "צפון מקדוניה"
+ },
+ {
+  "id": "no",
+  "slug": "norway",
+  "en": "Norway",
+  "he": "נורווגיה"
+ },
+ {
+  "id": "pl",
+  "slug": "poland",
+  "en": "Poland",
+  "he": "פולין"
+ },
+ {
+  "id": "pt",
+  "slug": "portugal",
+  "en": "Portugal",
+  "he": "פורטוגל"
+ },
+ {
+  "id": "ro",
+  "slug": "romania",
+  "en": "Romania",
+  "he": "רומניה"
+ },
+ {
+  "id": "ru",
+  "slug": "russia",
+  "en": "Russia",
+  "he": "רוסיה"
+ },
+ {
+  "id": "sm",
+  "slug": "san-marino",
+  "en": "San Marino",
+  "he": "סן מרינו"
+ },
+ {
+  "id": "rs",
+  "slug": "serbia",
+  "en": "Serbia",
+  "he": "סרביה"
+ },
+ {
+  "id": "cs",
+  "slug": "serbia-and-montenegro",
+  "en": "Serbia and Montenegro",
+  "he": "סרביה ומונטנגרו"
+ },
+ {
+  "id": "sk",
+  "slug": "slovakia",
+  "en": "Slovakia",
+  "he": "סלובקיה"
+ },
+ {
+  "id": "si",
+  "slug": "slovenia",
+  "en": "Slovenia",
+  "he": "סלובניה"
+ },
+ {
+  "id": "es",
+  "slug": "spain",
+  "en": "Spain",
+  "he": "ספרד"
+ },
+ {
+  "id": "se",
+  "slug": "sweden",
+  "en": "Sweden",
+  "he": "שוודיה"
+ },
+ {
+  "id": "ch",
+  "slug": "switzerland",
+  "en": "Switzerland",
+  "he": "שווייץ"
+ },
+ {
+  "id": "tr",
+  "slug": "turkey",
+  "en": "Turkey",
+  "he": "טורקיה"
+ },
+ {
+  "id": "ua",
+  "slug": "ukraine",
+  "en": "Ukraine",
+  "he": "אוקראינה"
+ },
+ {
+  "id": "gb",
+  "slug": "united-kingdom",
+  "en": "United Kingdom",
+  "he": "בריטניה"
+ },
+ {
+  "id": "yu",
+  "slug": "yugoslavia",
+  "en": "Yugoslavia",
+  "he": "יוגוסלביה"
+ },
+ {
+  "id": "ca",
+  "slug": "canada",
+  "en": "Canada",
+  "he": "קנדה"
+ },
+ {
+  "id": "kz",
+  "slug": "kazakhstan",
+  "en": "Kazakhstan",
+  "he": "קזחסטן"
+ },
+ {
+  "id": "gb-wls",
+  "slug": "wales",
+  "en": "Wales",
+  "he": "ויילס"
+ },
+ {
+  "id": "bd",
+  "slug": "bangladesh",
+  "en": "Bangladesh",
+  "he": "בנגלדש"
+ },
+ {
+  "id": "bt",
+  "slug": "bhutan",
+  "en": "Bhutan",
+  "he": "בהוטן"
+ },
+ {
+  "id": "kh",
+  "slug": "cambodia",
+  "en": "Cambodia",
+  "he": "קמבודיה"
+ },
+ {
+  "id": "la",
+  "slug": "laos",
+  "en": "Laos",
+  "he": "לאוס"
+ },
+ {
+  "id": "my",
+  "slug": "malaysia",
+  "en": "Malaysia",
+  "he": "מלזיה"
+ },
+ {
+  "id": "mn",
+  "slug": "mongolia",
+  "en": "Mongolia",
+  "he": "מונגוליה"
+ },
+ {
+  "id": "np",
+  "slug": "nepal",
+  "en": "Nepal",
+  "he": "נפאל"
+ },
+ {
+  "id": "ph",
+  "slug": "philippines",
+  "en": "Philippines",
+  "he": "הפיליפינים"
+ },
+ {
+  "id": "kr",
+  "slug": "south-korea",
+  "en": "South Korea",
+  "he": "דרום קוריאה"
+ },
+ {
+  "id": "th",
+  "slug": "thailand",
+  "en": "Thailand",
+  "he": "תאילנד"
+ },
+ {
+  "id": "vn",
+  "slug": "vietnam",
+  "en": "Vietnam",
+  "he": "וייטנאם"
+ }
+]

@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { t, href, langPaths, langs, countryName, cityName, artistName, songName, formatDate, seriesName, type Lang } from '../../lib/i18n';
+import { v } from '../../lib/copy2';
+import Tag from '../../components/Tag.astro';
+import odds from '../../data/odds.json';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const m = v[lang], s = t[lang];
+const total = odds.rows.reduce((a, r) => a + r.price, 0);
+const rows = odds.rows.map((r) => ({ ...r, p: (r.price / total) * 100 }));
+const max = rows[0].p;
+---
+<Base lang={lang} title={`${m.oddsTitle} | ${s.site}`} description={m.oddsText} path="odds/">
+  <PageHead title={m.oddsTitle} text={m.oddsText} decade={2010} />
+  <section><div class="wrap"><p class="warn">{m.oddsWarn}</p><p class="muted">{m.oddsAt}{formatDate(lang, odds.at.slice(0, 10))}</p>
+    <ol>{rows.map((r, i) => <li><span class="num n">{i + 1}</span><Tag lang={lang} id={r.country} /><i style={`width:${(r.p / max) * 100}%`} /><b class="num" dir="ltr">{r.p < 1 ? '<1' : r.p.toFixed(1)}%</b></li>)}</ol></div></section>
+</Base>
+<style> .warn { font-size: 1.1rem; max-width: 65ch; margin-bottom: .6rem; } ol { margin-top: 1.5rem; } li { display: grid; grid-template-columns: 2rem 12rem 1fr 4rem; gap: .9rem; align-items: center; min-height: 2.7rem; border-bottom: 1px solid var(--line); } li b { text-align: end; } i { height: .8rem; background: var(--jury); } .n { color: var(--ink-2); text-align: center; } @media (max-width: 46rem) { li { grid-template-columns: 1.6rem 9.5rem 1fr 3.4rem; gap: .5rem; } } </style>

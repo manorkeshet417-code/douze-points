@@ -1,0 +1,79 @@
+---
+import '@fontsource/karantina/hebrew-700.css';
+import '@fontsource/karantina/latin-700.css';
+import '@fontsource/karantina/latin-ext-700.css';
+import '@fontsource/ibm-plex-sans-hebrew/hebrew-400.css';
+import '@fontsource/ibm-plex-sans-hebrew/hebrew-600.css';
+import '@fontsource/ibm-plex-sans-hebrew/latin-400.css';
+import '@fontsource/ibm-plex-sans-hebrew/latin-600.css';
+import '@fontsource/ibm-plex-sans-hebrew/latin-ext-400.css';
+import '@fontsource/ibm-plex-sans-hebrew/latin-ext-600.css';
+import '../styles/global.css';
+import { t, href, langs, type Lang } from '../lib/i18n';
+import { u } from '../lib/copy';
+import { v } from '../lib/copy2';
+interface Props { lang: Lang; title: string; description: string; path?: string; source?: { title: string; revid: number } }
+const { lang, title, description, path = '', source } = Astro.props;
+const s = t[lang];
+const other: Lang = lang === 'he' ? 'en' : 'he';
+const m = u[lang], x = v[lang];
+const extra: [string, string][] = [['asia/', x.asia], ['contests/', x.family], ['national/', x.national], ['news/', x.news], ['odds/', x.odds], ['records/', m.stats], ['hosts/', x.hosts], ['videos/', x.videos], ['gallery/', x.gallery], ['guide/', x.guide], ['quiz/', x.quiz]];
+---
+<!doctype html>
+<html lang={lang} dir={s.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    {Astro.site && <link rel="canonical" href={new URL(href(lang, path), Astro.site)} />}
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={Astro.site ? new URL(href(l, path), Astro.site) : href(l, path)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">{s.skip}</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href={href(lang)}><span class="twelve" aria-hidden="true">12</span>{s.site}</a>
+        <nav aria-label={s.nav}>
+          <a href={href(lang, '#years')}>{s.years}</a>
+          <a class="num" href={href(lang, 'upcoming/')}>2027</a>
+          <a href={href(lang, 'junior/')}>{x.junior}</a>
+          <a href={href(lang, 'countries/')}>{m.countries}</a>
+          <a href={href(lang, 'search/')}>{m.search}</a>
+          <details><summary>{x.more}</summary><ul>{extra.map(([p, l]) => <li><a href={href(lang, p)}>{l}</a></li>)}</ul></details>
+          <a class="lang" href={href(other, path)} hreflang={other} lang={other}>{s.other}</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <ul class="fl">{extra.map(([p, l]) => <li><a href={href(lang, p)}>{l}</a></li>)}</ul>
+        <p>{s.disclaimer}</p>
+        <p>{s.source} <a href="https://creativecommons.org/licenses/by-sa/4.0/" dir="ltr">CC BY-SA 4.0</a>.
+          {source && <a href={`https://en.wikipedia.org/w/index.php?oldid=${source.revid}`}>{s.sourcePage}</a>}</p>
+      </div>
+    </footer>
+  </body>
+</html>
+<script>
+  // Close the menu on Escape or a click elsewhere.
+  const menu = document.querySelector<HTMLDetailsElement>('header.top details')!;
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) menu.open = false; });
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary')!.focus(); } });
+</script>
+<style>
+  .top { background: var(--card); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+  .brand { display: flex; align-items: center; gap: .5rem; font: 700 1.9rem/1 var(--display); color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .twelve { background: var(--gold); color: var(--on-hue); padding: .18em .4em .12em; border-radius: 6px; }
+  nav { display: flex; gap: clamp(.8rem, 3vw, 1.75rem); }
+  nav a { color: var(--ink); text-decoration: none; padding-block: .6rem; white-space: nowrap; }
+  nav a:hover { text-decoration: underline; }
+  details { position: relative; } summary { cursor: pointer; padding-block: .6rem; } details ul { position: absolute; inset-inline-end: 0; top: 100%; z-index: 5; width: max-content; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .5rem 0; box-shadow: 0 8px 24px rgb(22 19 63 / .18); } details li a { display: block; padding: .5rem 1.25rem; }
+  .fl { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-bottom: .6rem; }
+  footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--ink-2); font-size: .9rem; }
+  footer .wrap { display: grid; gap: .4rem; }
+  @media (max-width: 46rem) { .top .wrap { flex-wrap: wrap; padding-top: .7rem; gap: 0 1rem; } nav { width: 100%; justify-content: space-between; gap: .5rem; font-size: .92rem; } }
+</style>

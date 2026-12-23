@@ -1,0 +1,35 @@
+:root {
+  --ink: #16133f; --ink-2: #55527c; --ground: #f6f6fc; --card: #fff; --line: #dcdbec;
+  --jury: #3f38d6; --tele: #e8432c; --gold: #ffd23f; --chip: #ecebf9; --link: #3029bd;
+  --on-hue: #16133f;
+  --display: 'Karantina', 'Arial Narrow', sans-serif;
+  --body: 'IBM Plex Sans Hebrew', 'IBM Plex Sans', system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #f1f0ff; --ink-2: #b1aed8; --ground: #100e2c; --card: #1a1740; --line: #35316a; --jury: #8c87ff; --tele: #ff7a5f; --chip: #2a265c; --link: #aaa6ff; color-scheme: dark; }
+}
+/* One hue per decade: used on the timeline and on the header of every year in it. */
+[data-decade='1950'] { --hue: #e6c39a; } [data-decade='1960'] { --hue: #ffa45c; } [data-decade='1970'] { --hue: #c3da5c; } [data-decade='1980'] { --hue: #ff8fc4; }
+[data-decade='1990'] { --hue: #6fd3bd; } [data-decade='2000'] { --hue: #86c5ff; } [data-decade='2010'] { --hue: #b9a6ff; } [data-decade='2020'] { --hue: #ffd23f; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1rem/1.55 var(--body); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: .95; text-wrap: balance; }
+h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+ul, ol { list-style: none; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--tele); outline-offset: 2px; }
+.wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+.flag { display: block; width: 1.75rem; aspect-ratio: 4/3; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgb(22 19 63 / .18); flex: none; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-2); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; inset-inline-start: 1rem; top: -4rem; background: var(--ink); color: var(--ground); padding: .6rem 1rem; z-index: 9; }
+.skip:focus { top: 1rem; }
+section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+main { overflow-x: clip; }

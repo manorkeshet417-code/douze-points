@@ -1,0 +1,30 @@
+---
+// Plain data table for winners lists. Columns appear only when some row has a value.
+import type { Row } from '../lib/more';
+import { eurovisionEntry, placeName, known } from '../lib/more';
+import { won } from '../lib/stats';
+import Tag from './Tag.astro';
+import { v } from '../lib/copy2';
+import { u, fill } from '../lib/copy';
+import { t, href, languageName, cityName, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; rows: Row[]; country?: string; esc?: boolean; ahead?: number; labels?: Partial<Record<keyof Row, string>> }
+const { lang, rows, country, esc = false, ahead = 0, labels = {} } = Astro.props;
+const order = ['place', 'year', 'city', 'venue', 'country', 'song', 'artist', 'instrument', 'language', 'participants', 'points'] as const;
+const cols = order.filter((k) => rows.some((r) => r[k]));
+const col = v[lang].col;
+const m = u[lang];
+---
+<div class="tb" tabindex="0" role="region" aria-label={t[lang].results}><table>
+  <thead><tr>{cols.map((k) => <th scope="col">{labels[k] ?? col[k]}</th>)}{esc && <th scope="col">{col.esc}</th>}</tr></thead>
+  <tbody>{rows.map((r) => { const s = esc ? eurovisionEntry(country ?? r.country, r, ahead) : undefined; return <tr class:list={{ first: r.place === '1' }}>
+    {cols.map((k) => <td class:list={[k, { num: ['year', 'place', 'points', 'participants'].includes(k) }]}>{k === 'country' && r.country
+      ? (known(r.country) ? <Tag lang={lang} id={r.country} /> : <b>{placeName(lang, r.country)}</b>)
+      : k === 'language' ? (r.language ?? '').split(/,\s*/).map((l) => languageName(lang, l)).join(', ') : k === 'city' ? <bdi>{r.city ? cityName(lang, r.city) : '–'}</bdi> : <bdi>{r[k] || '–'}</bdi>}</td>)}
+    {esc && <td>{s ? <a href={href(lang, s.path)}>{s.c.cancelled ? m.notHeld : won(s) ? t[lang].winner : s.final?.place ? fill(m.placeN, { n: s.final.place }) : m.noFinal}</a> : '–'}</td>}</tr>; })}</tbody>
+</table></div>
+<style>
+  .tb { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; } table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: start; padding: .6rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; } thead th { font-size: .9rem; color: var(--ink-2); font-weight: 600; white-space: nowrap; } tr:last-child td { border-bottom: 0; }
+  .song, .year, .place { font-weight: 600; } .first td { background: var(--gold); color: var(--on-hue); }
+  @media (max-width: 46rem) { th, td { padding: .5rem .55rem; font-size: .92rem; } }
+</style>

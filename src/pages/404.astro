@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, href } from '../lib/i18n';
+---
+<Base lang="he" title={`${t.he.notFound} | ${t.he.site}`} description={t.he.notFound}>
+  <section><div class="wrap"><h1 style="font-size:4rem">{t.he.notFound}</h1><p style="margin-block:1rem">{t.he.notFoundText}</p><a href={href('he')}>{t.he.home}</a>
+  <div lang="en" dir="ltr" style="margin-top:3rem"><h2>{t.en.notFound}</h2><p style="margin-block:1rem">{t.en.notFoundText}</p><a href={href('en')}>{t.en.home}</a></div></div></section>
+</Base>

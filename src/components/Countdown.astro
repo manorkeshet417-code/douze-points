@@ -1,0 +1,14 @@
+---
+import { v } from '../lib/copy2';
+import type { Lang } from '../lib/i18n';
+interface Props { lang: Lang; date: string; label?: string }
+const { lang, date, label = v[lang].days } = Astro.props;
+---
+<p class="countdown" data-date={date} data-label={label} hidden></p>
+<script>
+  document.querySelectorAll<HTMLElement>('.countdown').forEach((el) => {
+    const now = new Date(), n = Math.round((Date.parse(el.dataset.date!) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    if (n > 0) { const b = document.createElement('b'); b.textContent = String(n); el.replaceChildren(b, ` ${el.dataset.label}`); el.hidden = false; }
+  });
+</script>
+<style is:global> .countdown b { font-size: 1.8rem; } </style>

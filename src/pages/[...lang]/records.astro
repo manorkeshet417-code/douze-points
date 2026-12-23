@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import Tag from '../../components/Tag.astro';
+import SongList from '../../components/SongList.astro';
+import { contests, winners } from '../../lib/data';
+import { songs, table, pairs, won, nul, share, margin, byWriter, byArtist, songOf } from '../../lib/stats';
+import { t, href, langPaths, cityName, languageName, artistName, type Lang } from '../../lib/i18n';
+import { u } from '../../lib/copy';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const m = u[lang], T = t[lang];
+const champs = songs.filter(won);
+const wins = table.filter((c) => c.wins.length).sort((a, b) => b.wins.length - a.wins.length || a.wins[0].c.year - b.wins[0].c.year);
+const points = songs.filter((s) => s.final?.points).sort((a, b) => b.final!.points! - a.final!.points!).slice(0, 10);
+const shares = champs.filter((s) => share(s) != null).sort((a, b) => share(b)! - share(a)!).slice(0, 10);
+const close = contests.map((c) => ({ c, g: margin(c) })).filter((x) => x.g != null).sort((a, b) => a.g! - b.g! || b.c.year - a.c.year).slice(0, 10);
+const zero = songs.filter((s) => s.c.year >= 1975 && nul(s)).reverse();
+const slots = Array.from({ length: 28 }, (_, i) => ({ n: i + 1, k: champs.filter((s) => s.final!.ro === i + 1).length }));
+const slotMax = Math.max(...slots.map((x) => x.k));
+const tally = new Map<string, number>();
+champs.forEach((s) => s.e.languages.forEach((l) => tally.set(l, (tally.get(l) ?? 0) + 1)));
+const langWins = [...tally].sort((a, b) => b[1] - a[1]);
+const writers = [...byWriter].map(([w, l]) => ({ w, l: l.filter(won) })).filter((x) => x.l.length > 1).sort((a, b) => b.l.length - a.l.length || a.l[0].c.year - b.l[0].c.year);
+const acts = [...byArtist.values()].map((l) => l.filter((s) => s.competed)).filter((l) => new Set(l.map((s) => s.c.year)).size > 2).sort((a, b) => b.length - a.length || a[0].c.year - b[0].c.year);
+const generous = pairs.filter((p) => p.times >= 10).map((p) => ({ ...p, avg: p.points / p.times })).sort((a, b) => b.avg - a.avg).slice(0, 12);
+const gaps = songs.filter((s) => s.final?.jury != null && s.final.tele != null).sort((a, b) => Math.abs(b.final!.jury! - b.final!.tele!) - Math.abs(a.final!.jury! - a.final!.tele!)).slice(0, 10);
+const wait = table.filter((c) => c.wins.length).map((c) => ({ c, y: c.wins[0].c.year - c.first! })).sort((a, b) => b.y - a.y).slice(0, 10);
+const without = table.filter((c) => !c.wins.length && c.latest! >= 2024).sort((a, b) => b.all.length - a.all.length);
+const jumps = [['wins', m.recWins], ['points', m.recPoints], ['share', m.recShare], ['close', m.recClose], ['zero', m.recNul], ['order', m.recOrder], ['lang', m.recLang], ['writers', m.recWriters], ['acts', m.recMost], ['pairs', m.recPairs], ['gap', m.recGap], ['wait', m.recWait]];
+---
+<Base lang={lang} title={`${m.statsTitle} | ${T.site}`} description={m.statsText} path="records/">
+  <header><div class="wrap"><h1>{m.statsTitle}</h1><p>{m.statsText}</p><nav aria-label={m.jump}>{jumps.map(([i, l]) => <a href={`#${i}`}>{l}</a>)}</nav></div></header>
+  <section id="wins"><div class="wrap"><h2>{m.recWins}</h2><ol class="bars">{wins.map((c) => <li><Tag lang={lang} id={c.id} /><i style={`width:${(c.wins.length / wins[0].wins.length) * 100}%`} /><b class="num">{c.wins.length}</b><span class="muted">{c.wins.map((s, i) => <>{i > 0 && ', '}<a href={href(lang, `${s.c.year}/`)}>{s.c.year}</a></>)}</span></li>)}</ol></div></section>
+  <section class="pair"><div class="wrap">
+    <div id="points"><h2>{m.recPoints}</h2><p class="muted">{m.recPointsNote}</p><SongList lang={lang} list={points} value={(s) => String(s.final!.points)} /></div>
+    <div id="share"><h2>{m.recShare}</h2><p class="muted">{m.recShareNote}</p><SongList lang={lang} list={shares} value={(s) => `${Math.round(share(s)! * 100)}%`} /></div>
+    <div id="close"><h2>{m.recClose}</h2><p class="muted">{m.recCloseNote}</p><ol class="plain">{close.map(({ c, g }) => <li><a href={href(lang, `${c.year}/`)}>{cityName(lang, c.city!)} {c.year}</a><span class="fl">{winners(c).map((w) => <Tag lang={lang} id={w.e.country} />)}</span><b class="num">{g === 0 ? m.tie : g}</b></li>)}</ol></div>
+    <div id="gap"><h2>{m.recGap}</h2><p class="muted">{m.recGapNote}</p><SongList lang={lang} list={gaps} value={(s) => `${T.jury} ${s.final!.jury}, ${T.tele} ${s.final!.tele}`} /></div>
+  </div></section>
+  <section id="order"><div class="wrap"><h2>{m.recOrder}</h2><p class="muted">{m.recOrderNote}</p><ol class="slots" style={`--max:${slotMax}`}>{slots.map(({ n, k }) => <li><b class="num">{k || ''}</b><i style={`height:${(k / slotMax) * 9}rem`} /><span class="num">{n}</span></li>)}</ol></div></section>
+  <section class="pair"><div class="wrap">
+    <div id="lang"><h2>{m.recLang}</h2><p class="muted">{m.recLangNote}</p><ol class="bars slim">{langWins.map(([l, n]) => <li><span>{languageName(lang, l)}</span><i style={`width:${(n / langWins[0][1]) * 100}%`} /><b class="num">{n}</b></li>)}</ol></div>
+    <div id="pairs"><h2>{m.recPairs}</h2><p class="muted">{m.recPairsNote}</p><ol class="plain">{generous.map((p) => <li><span class="fl"><Tag lang={lang} id={p.from} /><span aria-hidden="true">{lang === 'he' ? '←' : '→'}</span><Tag lang={lang} id={p.to} /></span><b class="num">{p.avg.toFixed(1)}</b></li>)}</ol></div>
+    <div id="writers"><h2>{m.recWriters}</h2><ol class="plain">{writers.map(({ w, l }) => <li><span><b><bdi>{w}</bdi></b><br />{l.map((s, i) => <>{i > 0 && ', '}<a href={href(lang, s.path)}><bdi>{s.e.song}</bdi></a> ({s.c.year})</>)}</span><b class="num">{l.length}</b></li>)}</ol></div>
+    <div id="acts"><h2>{m.recMost}</h2><ol class="plain">{acts.map((l) => <li><span><b><bdi>{artistName(lang, l[0].e)}</bdi></b><br />{l.map((s, i) => <>{i > 0 && ', '}<a href={href(lang, s.path)}>{s.c.year}</a></>)}</span><b class="num">{l.length}</b></li>)}</ol></div>
+    <div id="wait"><h2>{m.recWait}</h2><p class="muted">{m.recWaitNote}</p><ol class="plain">{wait.map(({ c, y }) => <li><Tag lang={lang} id={c.id} /><span class="muted num"><bdi dir="ltr">{c.first}–{c.wins[0].c.year}</bdi></span><b class="num">{y}</b></li>)}</ol></div>
+    <div><h2>{m.without}</h2><p class="muted">{m.appearances}</p><ol class="plain">{without.map((c) => <li><Tag lang={lang} id={c.id} /><b class="num">{c.all.length}</b></li>)}</ol></div>
+  </div></section>
+  <section id="zero"><div class="wrap"><h2>{m.recNul}</h2><p class="muted">{m.recNulNote}</p><div class="cols"><SongList lang={lang} list={zero} value={() => ''} /></div></div></section>
+</Base>
+<style>
+  header { background: var(--gold); color: var(--on-hue); padding-block: clamp(2rem, 5vw, 3.5rem); } h1 { font-size: clamp(3.5rem, 9vw, 6.5rem); margin-bottom: 1rem; }
+  header nav { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 1.5rem; font-weight: 600; } header a { color: inherit; }
+  section + section { border-top: 1px solid var(--line); } h2 { font-size: clamp(2rem, 4vw, 2.7rem); margin-bottom: .5rem; } h2 + p { margin-bottom: 1rem; } ol a { color: inherit; }
+  .bars li { display: grid; grid-template-columns: 13rem minmax(3rem, 1fr) 2rem 22rem; gap: 1rem; align-items: center; min-height: 2.7rem; border-bottom: 1px solid var(--line); } .bars i, .slots i { background: var(--ink); } .bars i { height: .8rem; }
+  .bars.slim li { grid-template-columns: 9rem 1fr 2rem; }
+  .pair .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem clamp(2rem, 6vw, 5rem); }
+  .plain li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.8rem; padding-block: .4rem; border-bottom: 1px solid var(--line); } .fl { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center; } .plain li > b { flex: none; } .plain #close .fl { flex: 1; }
+  .slots { display: grid; grid-template-columns: repeat(28, 1fr); gap: 3px; align-items: end; direction: ltr; margin-top: 1.5rem; text-align: center; } .slots i { display: block; min-height: 2px; margin-block: .2rem .3rem; } .slots span { color: var(--ink-2); font-size: .85rem; }
+  @media (max-width: 60rem) { .bars li { grid-template-columns: 10.5rem 1fr 2rem; } .bars li > .muted { grid-column: 1 / -1; padding-bottom: .5rem; } .bars.slim li { grid-template-columns: 8rem 1fr 2rem; } .pair .wrap { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 46rem) { .slots { font-size: .8rem; gap: 2px; } .slots span { font-size: .6rem; } }
+</style>

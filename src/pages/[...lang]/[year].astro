@@ -1,0 +1,7 @@
+---
+import YearPage from '../../views/YearPage.astro';
+import { inSeries } from '../../lib/data';
+import { langs } from '../../lib/i18n';
+export const getStaticPaths = () => langs.flatMap((lang) => inSeries.main.map((c) => ({ params: { lang: lang === 'en' ? 'en' : undefined, year: String(c.year) }, props: { lang, c } })));
+---
+<YearPage {...Astro.props} />

@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { t, href, langPaths, langs, countryName, cityName, artistName, songName, formatDate, seriesName, type Lang } from '../../lib/i18n';
+import { v } from '../../lib/copy2';
+import { faq, terms } from '../../lib/copy2';
+import { systemsList } from '../../lib/copy';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const m = v[lang], s = t[lang];
+---
+<Base lang={lang} title={`${m.guideTitle} | ${s.site}`} description={m.guideText} path="guide/">
+  <PageHead title={m.guideTitle} text={m.guideText} decade={1990} />
+  <section><div class="wrap"><dl class="qa">{faq[lang].map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl></div></section>
+  <section><div class="wrap"><h2>{m.guideVote}</h2><dl class="tl">{systemsList(lang).map(([y, x]) => <div><dt class="num"><a href={href(lang, `${y}/`)}>{y}</a></dt><dd>{x}</dd></div>)}</dl></div></section>
+  <section><div class="wrap"><h2>{m.guideTerms}</h2><dl class="tl wide">{terms[lang].map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl></div></section>
+</Base>
+<style> section + section { border-top: 1px solid var(--line); } dt { font-weight: 600; } .qa { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 2rem 3.5rem; } .qa dt { font-size: 1.25rem; margin-bottom: .3rem; } .tl { margin-top: 1rem; } .tl div { display: grid; grid-template-columns: 5rem 1fr; gap: 1rem; padding-block: .75rem; border-bottom: 1px solid var(--line); } .tl.wide div { grid-template-columns: 12rem 1fr; } dd { max-width: 65ch; } @media (max-width: 46rem) { .tl.wide div { grid-template-columns: 1fr; gap: .1rem; } } </style>

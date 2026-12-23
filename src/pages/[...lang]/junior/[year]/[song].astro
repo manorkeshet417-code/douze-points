@@ -1,0 +1,9 @@
+---
+import SongPage from '../../../../views/SongPage.astro';
+import { allSongs } from '../../../../lib/stats';
+import { langs } from '../../../../lib/i18n';
+export const getStaticPaths = () => langs.flatMap((lang) => allSongs.filter((s) => s.c.series === 'junior').map((s) => ({
+  params: { lang: lang === 'en' ? 'en' : undefined, year: String(s.c.year), song: s.path.split('/').at(-2)! }, props: { lang, id: s.id },
+})));
+---
+<SongPage {...Astro.props} />

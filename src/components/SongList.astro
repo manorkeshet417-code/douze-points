@@ -1,0 +1,24 @@
+---
+// Compact list of songs with year, flag and result; used across song, country and record pages.
+import type { Song } from '../lib/stats';
+import { won } from '../lib/stats';
+import { t, href, seriesName, songName, artistName, countryName, type Lang } from '../lib/i18n';
+import { u, fill } from '../lib/copy';
+interface Props { lang: Lang; list: Song[]; value?: (s: Song) => string; tag?: boolean }
+const { lang, list, value, tag = false } = Astro.props;
+const m = u[lang];
+const mixed = new Set(list.map((s) => s.c.series)).size > 1 || tag;
+const wide = !!value && list.some((s) => value(s).length > 12);
+const res = (s: Song) => s.c.cancelled ? m.notHeld : s.final ? (s.final.place ? fill(m.placeN, { n: s.final.place }) : t[lang].final) : s.competed ? m.noFinal : m.outQual;
+---
+<ul class:list={["songs", { wide }]}>{list.map((s) => (
+  <li class:list={{ won: won(s) }}><span class="y num">{s.c.year}</span><img class="flag" src={`${import.meta.env.BASE_URL}flags/${s.e.country}.svg`} alt={countryName(lang, s.e.country)} width="28" height="21" loading="lazy" />
+    <span class="n"><a href={href(lang, s.path)}><bdi>{songName(lang, s.e)}</bdi></a> <span class="muted"><bdi>{artistName(lang, s.e)}</bdi></span>{mixed && s.c.series !== 'main' && <small class="ser">{seriesName(lang, s.c.series)}</small>}</span>
+    <span class="r num">{value ? value(s) : res(s)}</span></li>))}</ul>
+<style>
+  .songs li { display: grid; grid-template-columns: 3rem auto 1fr auto; gap: .75rem; align-items: center; padding: .55rem .6rem; border-bottom: 1px solid var(--line); }
+  .y, .n a { font-weight: 600; } .n a { color: inherit; text-decoration: none; margin-inline-end: .4rem; } .n a:hover { text-decoration: underline; }
+  .ser { display: inline-block; margin-inline-start: .5rem; padding: .05rem .45rem; border-radius: 4px; background: var(--chip); color: var(--ink); }
+  .won { background: var(--gold); color: var(--on-hue); } .won .muted { color: inherit; } .r { text-align: end; }
+  @media (max-width: 46rem) { .wide li { grid-template-columns: 3rem auto 1fr; } .wide .r { grid-column: 3; text-align: start; } }
+</style>

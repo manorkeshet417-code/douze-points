@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import Board from '../components/Board.astro';
+import Voting from '../components/Voting.astro';
+import Tag from '../components/Tag.astro';
+import Photo from '../components/Photo.astro';
+import { photo, artistPhoto } from '../lib/images';
+import stories from '../data/stories.json';
+import { songOf, margin, splits } from '../lib/stats';
+import { u, fill, votingText } from '../lib/copy';
+import { inSeries, contestPath, winners, decade, type Contest, type Round } from '../lib/data';
+import { autoStory, seriesVoting } from '../lib/series';
+import { t, href, seriesName, countryName, cityName, heName, artistName, songName, languageName, formatDate, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; c: Contest }
+const { lang, c } = Astro.props;
+const siblings = inSeries[c.series], here = siblings.indexOf(c);
+const prev = siblings[here - 1]?.year, next = siblings[here + 1]?.year;
+// The next edition has a preview page rather than results.
+const soon = !next && c.year === 2026;
+const name = seriesName(lang, c.series);
+const path = contestPath(c);
+const main = c.series === 'main';
+const s = t[lang];
+const win = winners(c);
+const rounds = (['final', 'semi2', 'semi1', 'qual'] as Round[]).filter((r) => c.rounds[r]);
+// Songs knocked out in the 1996 audio-only qualifying round never entered the contest itself.
+const competing = new Set(rounds.filter((r) => r !== 'qual').flatMap((r) => c.rounds[r]!.results.map((x) => x.entry)));
+const pics = win.map((w) => ({ w, p: artistPhoto(w.e) })).filter((x) => x.p);
+const hall = c.cancelled ? undefined : photo(c.venueWiki);
+const label = (r: Round) => (r === 'semi1' && !c.rounds.semi2 ? s.semi : s[r]);
+const place = c.city ? cityName(lang, c.city) : '';
+const facts: [string, string | null][] = [
+  [s.host, c.host && c.city ? `${place}, ${countryName(lang, c.host)}` : null],
+  [s.venue, heName(lang, c.venueWiki) ?? c.venue],
+  [s.date, c.dates.final && formatDate(lang, c.dates.final)],
+  [s.presenters, c.presenters.map((p) => (lang === 'he' ? p.replace('(green room)', '(חדר ירוק)') : p)).join(', ') || null],
+  [s.broadcaster, c.broadcaster],
+  [s.entries, c.cancelled ? null : String(competing.size)],
+];
+const m = u[lang];
+const story = main ? (stories as unknown as Record<string, [string, string]>)[c.year][lang === 'he' ? 0 : 1] : autoStory(lang, c);
+const onlineOnly = c.rounds.final?.results.some((r) => r.tele != null) && !c.rounds.final.votes.tele;
+const crew = (['director', 'producer', 'music', 'supervisor'] as const).filter((k) => c.crew[k].length);
+const moves = ([['debut', c.debut], ['returning', c.returning], ['absent', c.absent]] as const).filter(([, l]) => l.length);
+const final = c.rounds.final;
+const who = (i: number) => c.entries[i].country;
+// --- the year in numbers
+const gapWin = margin(c);
+const zeros = (main && c.year === 1956) ? [] : (final?.results ?? []).filter((r) => r.points === 0).map((r) => who(r.entry));
+const langCount = new Map<string, number>();
+for (const i of competing) for (const l of c.entries[i].languages) langCount.set(l, (langCount.get(l) ?? 0) + 1);
+const langsTop = [...langCount].sort((a, b) => b[1] - a[1]);
+const twelves = new Map<number, { v: string; k: string }[]>();
+if (c.year >= 1975) for (const [k, vs] of Object.entries(final?.votes ?? {})) for (const [v, given] of Object.entries(vs!)) for (const [e, p] of Object.entries(given)) if (p === 12) twelves.set(+e, [...(twelves.get(+e) ?? []), { v, k }]);
+const twelveRows = [...twelves].sort((a, b) => b[1].length - a[1].length);
+const split = splits(c).sort((a, b) => Math.abs(b.r.jury! - b.r.tele!) - Math.abs(a.r.jury! - a.r.tele!))[0];
+const credits = c.entries.map((e, i) => ({ e, s: songOf(c, i) })).sort((a, b) => countryName(lang, a.e.country).localeCompare(countryName(lang, b.e.country), lang));
+const comm = new Map(c.commentators);
+const people = [...new Set([...Object.keys(c.spokespersons), ...comm.keys()])].sort((a, b) => countryName(lang, a).localeCompare(countryName(lang, b), lang));
+const jumps: [string, string][] = [...rounds.map((r) => [r, label(r)] as [string, string]), ...(twelveRows.length ? [['twelves', m.twelves] as [string, string]] : []), ['credits', m.credits], ...(people.length ? [['people', m.people] as [string, string]] : [])];
+const title = `${name} ${c.year}${place && !c.cancelled ? `, ${place}` : ''}`;
+const desc = c.cancelled ? s.cancelledText : `${title}. ${s.winner}: ${win.map((w) => `${countryName(lang, w.e.country)}, ${artistName(lang, w.e)}, ${songName(lang, w.e)}`).join('; ')}`;
+---
+<Base lang={lang} title={`${title} | ${s.site}`} description={desc} path={path} source={c.source}>
+  <header class="head" data-decade={decade(c.year)}>
+    <div class="wrap">
+      <h1>{main && <span class="vh">{name} </span>}{!main && <span class="ser">{name}</span>}<span class="yr num">{c.year}</span><span class="city">{c.cancelled ? s.cancelled : place}</span></h1>
+      {c.cancelled ? <p class="off">{s.cancelledText}</p> : (
+        <ul class="wins">{win.map((w) => (
+          <li><img class="flag" src={`${import.meta.env.BASE_URL}flags/${w.e.country}.svg`} alt="" width="28" height="21" />
+            <div><span>{s.winner}: {countryName(lang, w.e.country)}{w.points != null && <>, {w.points} {s.points}</>}</span>
+              <span class="ws"><bdi>{songName(lang, w.e)}</bdi></span>
+              <span><bdi>{artistName(lang, w.e)}</bdi></span></div></li>))}</ul>)}
+    </div>
+  </header>
+  <div class="wrap story">
+    <p>{story}</p>
+    {(pics.length > 0 || hall) && <div class="pics">{pics.map(({ w, p }) => <Photo lang={lang} p={p!} alt={artistName(lang, w.e)} caption={artistName(lang, w.e)} link={href(lang, songOf(c, w.entry).path)} eager />)}{hall && <Photo lang={lang} p={hall} alt={heName(lang, c.venueWiki) ?? c.venue ?? ''} caption={heName(lang, c.venueWiki) ?? c.venue ?? ''} />}</div>}
+    {!c.cancelled && <nav aria-label={m.jump}>{jumps.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</nav>}
+  </div>
+  {!c.cancelled && <div class="wrap"><dl>{facts.filter(([, v]) => v).map(([k, v]) => <div><dt>{k}</dt><dd><bdi>{v}</bdi></dd></div>)}{crew.map((k) => <div><dt>{m[k]}</dt><dd><bdi>{c.crew[k].join(', ')}</bdi></dd></div>)}</dl>
+    <div class="more">
+      <div><h2>{m.numbers}</h2>
+        <ul class="nums">
+          {gapWin != null && <li><b class="num">{gapWin}</b><span>{m.margin}</span></li>}
+          <li><b class="num">{langCount.size}</b><span>{m.langs}: {langsTop.slice(0, 3).map(([l, n]) => `${languageName(lang, l)} (${n})`).join(', ')}</span></li>
+          {twelveRows[0] && <li><b class="num">{twelveRows[0][1].length}</b><span>{m.top12}: <Tag lang={lang} id={who(twelveRows[0][0])} /></span></li>}
+          {!(main && c.year === 1956) && <li><b class="num">{zeros.length}</b><span>{m.zero}{zeros.length > 0 && <>: {zeros.map((z) => <><Tag lang={lang} id={z} />{' '}</>)}</>}</span></li>}
+          {split && <li><b class="num">{Math.abs(split.r.jury! - split.r.tele!)}</b><span>{m.gap}: <Tag lang={lang} id={who(split.r.entry)} />. {fill(m.gapText, { j: split.j, t: split.t })}</span></li>}
+        </ul></div>
+      <div>
+        <h2>{m.system}</h2><p class="sys">{main ? votingText(lang, c.year) : seriesVoting(lang, c)}</p>
+        {moves.map(([k, l]) => <div class="move"><h3>{m[k]}</h3><p>{l.map((x) => <Tag lang={lang} id={x} />)}</p></div>)}
+        {c.awards.length > 0 && <div class="move"><h3>{m.awards}</h3><ul>{c.awards.map(([a, i]) => <li><span class="muted">{m.award[a] ?? a}: </span><Tag lang={lang} id={who(i)} />, <a href={href(lang, songOf(c, i).path)}><bdi>{songName(lang, c.entries[i])}</bdi></a></li>)}</ul></div>}
+      </div>
+    </div></div>}
+
+  {c.cancelled && <section><div class="wrap"><h2>{s.participants}</h2>
+    <ul class="picked">{c.entries.map((e) => <li><img class="flag" src={`${import.meta.env.BASE_URL}flags/${e.country}.svg`} alt="" width="28" height="21" loading="lazy" /><div><b>{countryName(lang, e.country)}</b><a href={href(lang, songOf(c, c.entries.indexOf(e)).path)}><bdi>{songName(lang, e)}</bdi></a><span class="muted"><bdi>{artistName(lang, e)}</bdi>, {e.languages.map((l) => languageName(lang, l)).join(', ')}</span></div></li>)}</ul></div></section>}
+
+  {rounds.map((r) => {
+    const round = c.rounds[r]!;
+    const voted = Object.keys(round.votes).length > 0;
+    return (
+      <section id={r}><div class="wrap">
+        <h2>{label(r)}</h2>
+        <div class="gap"><Board lang={lang} contest={c} round={round} semi={r !== 'final'} caption={`${s.results}: ${label(r)}`} /></div>
+        {voted ? <div class="vote"><h2>{s.voting}</h2><p class="muted gap">{s.votingText}{onlineOnly && ` ${m.onlineNote}`}</p><Voting lang={lang} contest={c} round={round} id={r} /></div>
+          : (main && c.year === 1956) && <p class="gap">{s.noVotes}</p>}
+      </div></section>);
+  })}
+
+  {twelveRows.length > 0 && <section id="twelves"><div class="wrap"><h2>{m.twelves}</h2><p class="muted gap">{m.twelvesText}</p>
+    <ul class="tw">{twelveRows.map(([i, l]) => <li><b class="num">{l.length}</b><div><Tag lang={lang} id={who(i)} />
+      <p class="muted">{m.from} {l.map((x) => countryName(lang, x.v) + (x.k === 'all' || onlineOnly ? '' : ` (${s[x.k as 'jury' | 'tele' | 'kids' | 'expert']})`)).join(', ')}</p></div></li>)}</ul></div></section>}
+
+  {!c.cancelled && <section id="credits"><div class="wrap"><h2>{m.credits}</h2><p class="muted gap">{m.creditsText}</p>
+    <ul class="cr">{credits.map(({ e, s: song }) => <li><Tag lang={lang} id={e.country} /><div><a href={href(lang, song.path)}><b><bdi>{songName(lang, e)}</bdi></b></a> <bdi>{artistName(lang, e)}</bdi>
+      <p class="muted">{e.languages.map((l) => languageName(lang, l)).join(', ')}{e.writers.length > 0 && <>. {m.writers}: <bdi>{e.writers.join(', ')}</bdi></>}{e.conductor && <>. {m.conductor}: <bdi>{e.conductor}</bdi></>}</p></div></li>)}</ul></div></section>}
+
+  {!c.cancelled && people.length > 0 && <section id="people"><div class="wrap"><h2>{m.people}</h2><p class="muted gap">{m.peopleText}</p>
+    <ul class="pp">{people.map((x) => <li><Tag lang={lang} id={x} /><p>{c.spokespersons[x] && <><span class="muted">{m.spokesperson}: </span><bdi>{c.spokespersons[x]}</bdi><br /></>}{comm.has(x) && <><span class="muted">{m.commentator}: </span><bdi>{comm.get(x)!.join('; ')}</bdi></>}</p></li>)}</ul></div></section>}
+
+  <nav class="wrap pn" aria-label={s.years}>
+    {prev ? <a href={href(lang, contestPath({ series: c.series, year: prev }))}><small>{s.prev}</small><b class="num">{prev}</b></a> : <span />}
+    {soon && <a class="n" href={href(lang, contestPath({ series: c.series, year: 2027 }))}><small>{s.nextYear}</small><b class="num">2027</b></a>}
+    {next && <a class="n" href={href(lang, contestPath({ series: c.series, year: next }))}><small>{s.nextYear}</small><b class="num">{next}</b></a>}
+  </nav>
+</Base>
+<style>
+  .pics { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; margin-block: 1.5rem; } .pics > :global(.photo) { flex: 0 1 17rem; } @media (max-width: 46rem) { .pics > :global(.photo) { flex: 1 1 9rem; } }
+  .head { background: var(--hue); color: var(--on-hue); padding-block: clamp(1.5rem, 4vw, 3rem); }
+  .head .wrap { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; }
+  .ser { display: block; font-size: clamp(1.9rem, 4.5vw, 3rem); margin-bottom: .3em; }
+  .yr { display: block; font-size: clamp(7rem, 20vw, 14rem); line-height: .72; padding-top: .08em; }
+  .city { display: block; font-size: clamp(2.4rem, 6vw, 4rem); margin-top: .35em; }
+  .wins { display: grid; gap: 1.1rem; max-width: 26rem; } .wins li { display: flex; gap: .9rem; } .wins .flag { width: 2.6rem; margin-top: .2rem; } .wins div > * { display: block; }
+  .ws { font-weight: 600; font-size: 1.35rem; line-height: 1.25; } .off { max-width: 28rem; }
+  .wins li:not(:only-child) .ws { font-size: 1.05rem; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem 2rem; padding-block: 2rem; border-bottom: 1px solid var(--line); }
+  dt { color: var(--ink-2); font-size: .9rem; } dd { font-weight: 600; }
+  section + section { border-top: 1px solid var(--line); }
+  .gap { margin-top: 1rem; } .vote { margin-top: 3rem; } .vote h2 { font-size: 2.2rem; } .vote .gap { margin-block: .4rem 1.25rem; }
+  .picked { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.25rem 2rem; margin-top: 1.5rem; } .picked li { display: flex; gap: .8rem; } .picked .flag { margin-top: .2rem; } .picked div > * { display: block; }
+  .story { padding-top: 2.25rem; } .story > p { font-size: 1.25rem; line-height: 1.6; max-width: 62ch; }
+  .story nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.25rem; font-weight: 600; }
+  .more { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 5rem); padding-top: 2.5rem; } .more h2 { font-size: 2.2rem; margin-bottom: .8rem; } .more h3 { font: 600 1rem/1.4 var(--body); }
+  .nums li { display: grid; grid-template-columns: 4.2rem 1fr; gap: 1rem; align-items: center; padding-block: .6rem; border-bottom: 1px solid var(--line); } .nums b { font-size: 1.75rem; line-height: 1.1; text-align: center; }
+  .sys { margin-bottom: 1.25rem; } .move { margin-top: 1rem; } .move p { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: .35rem; } .move li { padding-block: .2rem; }
+  .tw, .pp { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 0 2.5rem; } .tw li { display: grid; grid-template-columns: 2.6rem 1fr; gap: 1rem; padding-block: .8rem; border-bottom: 1px solid var(--line); }
+  .tw li > b { background: var(--gold); color: var(--on-hue); border-radius: 6px; height: 2.2rem; display: grid; place-items: center; } .tw p, .pp p, .cr p { font-size: .92rem; }
+  .cr li { display: grid; grid-template-columns: 14rem 1fr; gap: 1rem; padding-block: .7rem; border-bottom: 1px solid var(--line); } .cr a { color: inherit; }
+  .pp li { padding-block: .7rem; border-bottom: 1px solid var(--line); font-weight: 400; }
+  @media (max-width: 46rem) { .more { grid-template-columns: minmax(0, 1fr); } .cr li { grid-template-columns: 1fr; gap: .25rem; } .story > p { font-size: 1.1rem; } }
+  .pn { display: flex; justify-content: space-between; padding-block: 1.5rem 3rem; } .pn a { display: grid; color: var(--ink); text-decoration: none; } .pn b { font-size: 1.75rem; line-height: 1.2; } .pn .n { text-align: end; } .pn a:hover b { text-decoration: underline; }
+</style>

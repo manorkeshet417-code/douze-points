@@ -1,0 +1,73 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SongList from '../../../components/SongList.astro';
+import next from '../../../data/next.json';
+import national from '../../../data/national.json';
+import odds from '../../../data/odds.json';
+import news from '../../../data/news.json';
+import NewsList from '../../../components/NewsList.astro';
+import road from '../../../data/road.json';
+import contenders from '../../../data/contenders.json';
+import Photo from '../../../components/Photo.astro';
+import Gallery from '../../../components/Gallery.astro';
+import { photo, artistPhoto } from '../../../lib/images';
+import Tag from '../../../components/Tag.astro';
+import { countryById } from '../../../lib/data';
+import { summary, songsOf, pairs } from '../../../lib/stats';
+import { looseDate } from '../../../lib/more';
+import { u, fill } from '../../../lib/copy';
+import { v } from '../../../lib/copy2';
+import { t, href, langs, countryName, languageName, songName, artistName, type Lang } from '../../../lib/i18n';
+export const getStaticPaths = () => langs.flatMap((lang) => next.entries.map((e) => ({ params: { lang: lang === 'en' ? 'en' : undefined, country: countryById.get(e.country)!.slug }, props: { lang, e } })));
+const { lang, e } = Astro.props as { lang: Lang; e: (typeof next.entries)[number] };
+const m = v[lang], w = u[lang], s = t[lang], i = lang === 'he' ? 0 : 1, id = e.country;
+const slug = (x: string) => countryById.get(x)!.slug, name = countryName(lang, id);
+const status = [id === 'bg' ? m.cHost : ['fr', 'de', 'it', 'gb'].includes(id) ? m.cBig : m.cSemi, ...(id === 'ca' ? [m.cDebut] : id === 'mk' ? [m.cReturn] : id === 'me' ? [m.cUnsure] : [])];
+const nat = national.find((n) => n.id === id);
+const price = odds.rows.find((r) => r.country === id), total = odds.rows.reduce((a, r) => a + r.price, 0);
+const pct = price ? (price.price / total) * 100 : null;
+const last = songsOf(id).find((x) => x.c.year === 2026), d = summary(id);
+const own = news.filter((n) => n.tag === id && !(id === 'am'));
+const facts: [string, string][] = [
+  [m.cAct, e.artist ?? m.unknown], [m.cSong, e.song ?? (e.artist && e.date ? looseDate(lang, e.date) : m.unknown)],
+  ...(!e.artist ? [[m.pending, e.date ? looseDate(lang, e.date) : m.unknown] as [string, string]] : []),
+  ...(e.languages ? [[w.language, e.languages.split(/,\s*/).map((l) => languageName(lang, l)).join(', ')] as [string, string]] : []),
+  [s.broadcaster, e.broadcaster], ...(pct != null ? [[m.cOdds, pct < 1 ? '<1%' : `${pct.toFixed(1)}%`] as [string, string]] : []),
+];
+const way = (road as unknown as Record<string, { how: [string, string]; list?: [string, string]; shows?: [string, string, string][] }>)[id];
+type Act = { artist: string; song: string | null; place?: number };
+const acts = way?.list ? (contenders as unknown as Record<string, { rows: Act[] }>)[id]?.rows ?? [] : [];
+const pic = (e.wiki ? photo(e.wiki) : undefined) ?? (id === 'bg' ? photo('Burgas') : undefined);
+const seen = new Set<string>();
+const faces = [...d.all].reverse().filter((x) => { const p = artistPhoto(x.e); if (!p || seen.has(p.src)) return false; seen.add(p.src); return true; }).slice(0, 4)
+  .map((x) => ({ p: artistPhoto(x.e)!, alt: artistName(lang, x.e), caption: `${artistName(lang, x.e)}, ${x.c.year}`, link: href(lang, x.path) }));
+// Semi-finals began in 2004: how often did this country get through?
+const semis = d.all.filter((x) => x.c.year >= 2004 && !x.c.cancelled && (x.best.semi1 || x.best.semi2)), through = semis.filter((x) => x.final).length;
+const friends = pairs.filter((p) => p.to === id && p.points > 0).sort((a, b) => b.points - a.points).slice(0, 8);
+const best = [...d.finals].filter((x) => x.final!.place).sort((a, b) => a.final!.place! - b.final!.place! || b.c.year - a.c.year).slice(0, 5);
+const dates = [...(way?.shows ?? []).map((x) => ({ d: x[0], w: x[i + 1] })), ...(e.date ? [{ d: e.date, w: e.artist ? m.cSong : m.pending }] : [])];
+const nums: [string, string | number][] = [[w.wins, d.wins.length], [w.best, d.best ?? w.never], [w.appearances, d.all.length], [w.finals, d.finals.length], ...(semis.length ? [[`${m.qualRate}, ${m.since04}`, lang === 'he' ? `${through} מתוך ${semis.length}` : `${through} of ${semis.length}`] as [string, string]] : [])];
+const sorted = [...next.entries].sort((a, b) => countryName(lang, a.country).localeCompare(countryName(lang, b.country), lang));
+const at = sorted.findIndex((x) => x.country === id), before = sorted[at - 1], after = sorted[at + 1];
+---
+<Base lang={lang} title={`${name}, ${m.nextTitle} | ${s.site}`} description={`${name}, ${m.nextTitle}. ${status.join('. ')}.`} path={`2027/${slug(id)}/`} source={next.source}>
+  <header data-decade="2020"><div class="wrap"><img src={`${import.meta.env.BASE_URL}flags/${id}.svg`} alt="" width="160" height="120" /><div><p><a href={href(lang, '2027/')}>{m.nextTitle}</a></p><h1>{name}</h1><p class="st">{status.join('. ')}</p></div>{pic && <div class="hp"><Photo lang={lang} p={pic} alt={e.artist ?? name} caption={e.artist ?? undefined} eager /></div>}</div></header>
+  <section><div class="wrap two"><div><h2>{m.cStatus}</h2><dl>{facts.map(([a, b]) => <div><dt>{a}</dt><dd><bdi>{b}</bdi></dd></div>)}</dl>
+      {nat && <p class="links"><span>{m.cSel}: <a href={href(lang, `national/${slug(id)}/`)}>{nat.name[i]}</a></span></p>}</div>
+    <div><h2>{m.cHist}</h2><dl>{nums.map(([a, b]) => <div><dt>{a}</dt><dd class="num">{b}</dd></div>)}
+      {last && <div><dt>{m.cLast}</dt><dd><a href={href(lang, last.path)}><bdi>{songName(lang, last.e)}</bdi></a>, {last.final?.place ? fill(w.placeN, { n: last.final.place }) : w.noFinal}</dd></div>}</dl></div></div></section>
+  <section><div class="wrap two"><div><h2>{m.selT}</h2><p class="how">{way?.how[i] ?? m.noHow}</p></div>
+    {dates.length > 0 && <div><h2>{m.calendar}</h2><dl>{dates.map((x) => <div><dt>{looseDate(lang, x.d)}</dt><dd>{x.w}</dd></div>)}</dl></div>}</div></section>
+  {acts.length > 0 && <section><div class="wrap"><h2>{way!.list![i]}</h2><ol class="acts">{acts.map((a) => <li class:list={{ on: a.place === 1 }}>{a.place && <b class="num pl">{a.place}</b>}<span><b><bdi>{a.artist}</bdi></b>{a.song && <bdi class="muted">{a.song}</bdi>}</span></li>)}</ol></div></section>}
+  {own.length > 0 && <section><div class="wrap"><h2>{m.news}</h2><NewsList lang={lang} items={own} /></div></section>}
+  {faces.length > 0 && <section><div class="wrap"><h2>{m.photos}</h2><Gallery lang={lang} items={faces} /></div></section>}
+  {best.length > 0 && <section><div class="wrap"><h2>{m.bestT}</h2><SongList lang={lang} list={best} /></div></section>}
+  {friends.length > 0 && <section><div class="wrap"><h2>{m.topFrom}</h2><ol class="fr">{friends.map((p) => <li><Tag lang={lang} id={p.from} /><i style={`width:${(p.points / friends[0].points) * 100}%`} /><b class="num">{p.points}</b></li>)}</ol></div></section>}
+  {d.all.length > 0 && <section><div class="wrap"><h2>{m.cRecent}</h2><SongList lang={lang} list={[...d.all].reverse().slice(0, 5)} /><p class="links"><a href={href(lang, `countries/${slug(id)}/`)}>{m.cAll} {name}</a></p></div></section>}
+  <nav class="wrap pn" aria-label={m.who.replace('{n}', String(next.entries.length))}>{before ? <a href={href(lang, `2027/${slug(before.country)}/`)}><small>{m.others}</small><b>{countryName(lang, before.country)}</b></a> : <span />}{after && <a class="n" href={href(lang, `2027/${slug(after.country)}/`)}><small>{m.othersN}</small><b>{countryName(lang, after.country)}</b></a>}</nav>
+</Base>
+<style> .hp { margin-inline-start: auto; width: clamp(9rem, 22vw, 15rem); flex: none; } .how { font-size: 1.12rem; line-height: 1.7; max-width: 60ch; } .acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0 2rem; } .acts li { display: flex; gap: .8rem; align-items: center; padding: .55rem .5rem; border-bottom: 1px solid var(--line); } .acts span > * { display: block; overflow-wrap: anywhere; } .acts .on { background: var(--gold); color: var(--on-hue); } .acts .on .muted { color: inherit; } .pl { min-width: 1.6rem; } .acts li { order: 0; }
+  .fr li { display: grid; grid-template-columns: 11.5rem 1fr 3.5rem; gap: .75rem; align-items: center; min-height: 2.6rem; border-bottom: 1px solid var(--line); } .fr i { height: .7rem; background: var(--jury); } .fr b { text-align: end; } @media (max-width: 46rem) { header .wrap { flex-wrap: wrap; } .hp { margin: 0; } }
+  header { background: var(--hue); color: var(--on-hue); padding-block: clamp(1.5rem, 4vw, 3rem); } header .wrap { display: flex; align-items: center; gap: clamp(1rem, 4vw, 2.5rem); } header a { color: inherit; } header img { width: clamp(5rem, 16vw, 10rem); height: auto; border-radius: 8px; box-shadow: 0 0 0 1px rgb(22 19 63 / .2); } h1 { font-size: clamp(2.8rem, 9vw, 6rem); margin-block: .1em; } .st { font-weight: 600; font-size: 1.15rem; }
+  section + section { border-top: 1px solid var(--line); } h2 { margin-bottom: .75rem; } .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2.5rem 4rem; } dl div { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; padding-block: .6rem; border-bottom: 1px solid var(--line); } dt { color: var(--ink-2); } dd { font-weight: 600; overflow-wrap: anywhere; } .links { margin-top: 1.25rem; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; padding-block: 1.5rem 3rem; border-top: 1px solid var(--line); } .pn a { display: grid; color: var(--ink); text-decoration: none; } .pn b { font-size: 1.3rem; } .pn .n { text-align: end; } .pn a:hover b { text-decoration: underline; } </style>

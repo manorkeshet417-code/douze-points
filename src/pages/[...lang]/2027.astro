@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { t, href, langPaths, langs, countryName, cityName, artistName, songName, formatDate, seriesName, type Lang } from '../../lib/i18n';
+import { v } from '../../lib/copy2';
+import Countdown from '../../components/Countdown.astro';
+import upcoming from '../../data/upcoming.json';
+import { countryById } from '../../lib/data';
+import burgas from '../../data/burgas.json';
+import Photo from '../../components/Photo.astro';
+import SongList from '../../components/SongList.astro';
+import { photo } from '../../lib/images';
+import { songsOf } from '../../lib/stats';
+import Tag from '../../components/Tag.astro';
+import NewsList from '../../components/NewsList.astro';
+import next from '../../data/next.json';
+import updated from '../../data/updated.json';
+import news from '../../data/news.json';
+import { looseDate } from '../../lib/more';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const m = v[lang], s = t[lang];
+const shows = [[s.semi1, '2027-05-11'], [s.semi2, '2027-05-13'], [s.final, '2027-05-15']];
+const i = lang === 'he' ? 0 : 1, b = burgas;
+const faces: [string, string, string][] = [['Dara (Bulgarian singer)', lang === 'he' ? 'דארה, הזוכה של 2026' : 'Dara, the 2026 winner', '2026/bulgaria/'], ...next.entries.filter((e) => e.wiki).map((e): [string, string, string] => [e.wiki!, `${e.artist}, ${countryName(lang, e.country)}`, `2027/${countryById.get(e.country)!.slug}/`]), ['Carmelle Collado', lang === 'he' ? 'Carmelle, האורחת מאירוויזיון אסיה' : 'Carmelle, guest from Eurovision Asia', 'asia/2026/philippines/']];
+const list = [...next.entries].sort((a, b) => countryName(lang, a.country).localeCompare(countryName(lang, b.country), lang));
+---
+<Base lang={lang} title={`${m.nextTitle}, ${cityName(lang, 'Burgas')} | ${s.site}`} description={m.nextText} path="2027/" source={next.source}>
+  <PageHead title={m.nextTitle} text={m.nextText}><Countdown lang={lang} date="2027-05-15" /></PageHead>
+  <section><div class="wrap two"><div><h2>{m.shows}</h2><dl>{shows.map(([k, d]) => <div><dt>{k}</dt><dd>{formatDate(lang, d)}</dd></div>)}</dl></div>
+    <div><h2>{m.whatsNew}</h2><ul class="facts">{m.facts27.map((f) => <li>{f}</li>)}</ul></div></div></section>
+  <section><div class="wrap"><h2>{m.placeT}</h2><div class="place"><div><p class="big">{b.city[i]}</p><h3>{m.bidT}</h3><p>{b.bid[i]}</p>
+      <div class="tb"><table><thead><tr><th scope="col">{m.bidCity}</th><th scope="col">{m.bidVenue}</th><th scope="col">{m.bidRes}</th></tr></thead><tbody>{b.bids.map((r, n) => <tr class:list={{ on: n === 0 }}><th scope="row">{r[i] as string}</th><td><bdi>{r[2] as string}</bdi></td><td>{r[3][i]}</td></tr>)}</tbody></table></div></div>
+      <div class="ps">{photo('Burgas') && <Photo lang={lang} p={photo('Burgas')!} alt={cityName(lang, 'Burgas')} caption={lang === 'he' ? 'גן הים בבורגס' : 'The Sea Garden in Burgas'} />}{photo('Arena Burgas') && <Photo lang={lang} p={photo('Arena Burgas')!} alt="Arena Burgas" caption="Arena Burgas" />}</div></div></div></section>
+  <section><div class="wrap two"><div><h2>{m.stageT}</h2><p class="big">{b.stage[i]}</p></div><div><h2>{m.formatT}</h2><ul class="facts">{b.format.map((f) => <li>{f[i].replace('{n}', String(next.entries.length - 5))}</li>)}</ul></div></div></section>
+  <section><div class="wrap two"><div><h2>{m.rulesT}</h2><ul class="facts">{b.rules.map((f) => <li>{f[i]}</li>)}</ul><h2 class="sp">{m.moneyT}</h2><p>{b.money[i]}</p></div>
+    <div><h2>{m.planT}</h2><dl class="plan">{b.plan.map((r) => <div><dt>{r[i] as string}</dt><dd>{r[2][i]}</dd></div>)}</dl></div></div></section>
+  <section><div class="wrap two"><div><h2>{m.teamT}</h2><dl>{b.team.map((r) => <div><dt>{r[0][i]}</dt><dd><bdi>{r[1] as string}</bdi></dd></div>)}</dl></div>
+    <div><h2>{m.photos}</h2><div class="fs">{faces.filter(([w]) => photo(w)).map(([w, c, l]) => <Photo lang={lang} p={photo(w)!} alt={c} caption={c} link={href(lang, l)} />)}</div></div></div></section>
+  <section><div class="wrap"><h2>{m.who.replace('{n}', String(next.entries.length))}</h2><p class="muted">{m.updated}{formatDate(lang, updated.at)}</p>
+    <ul class="who">{list.map((e) => <li class:list={{ on: !!e.artist }}><a class="c" href={href(lang, `2027/${countryById.get(e.country)!.slug}/`)}><img class="flag" src={`${import.meta.env.BASE_URL}flags/${e.country}.svg`} alt="" width="28" height="21" loading="lazy" />{countryName(lang, e.country)}</a><span>{e.artist ? <><b><bdi>{e.artist}</bdi></b>{e.song && <>, <bdi>{e.song}</bdi></>}{e.date && <small>{m.col.song}: {looseDate(lang, e.date)}</small>}</> : e.date ? <>{m.pending}: {looseDate(lang, e.date)}</> : <span class="muted">{m.tba}</span>}</span></li>)}</ul></div></section>
+  <section><div class="wrap"><h2>{m.escOutT}</h2><ul class="who">{upcoming.escOut.filter((x) => !next.entries.some((e) => e.country === x.c)).map((x) => <li><Tag lang={lang} id={x.c} /><span>{x.t[lang === 'he' ? 0 : 1]}</span></li>)}</ul></div></section>
+  <section><div class="wrap"><h2>{m.bgHist}</h2><SongList lang={lang} list={[...songsOf('bg')].reverse()} /></div></section>
+  <section><div class="wrap"><h2>{m.news}</h2><NewsList lang={lang} items={news.slice(0, 5)} short /><p class="links"><a href={href(lang, 'upcoming/')}>{m.upTitle}</a><a href={href(lang, 'news/')}>{m.allNews}</a><a href={href(lang, 'odds/')}>{m.oddsTitle}</a><a href={href(lang, 'national/')}>{m.natTitle}</a><a href={href(lang, '2026/')}>{s.latest}</a></p></div></section>
+</Base>
+<style> .place { display: grid; grid-template-columns: 5fr 4fr; gap: 2rem clamp(2rem, 5vw, 4rem); } .place h3 { font: 600 1.2rem/1.4 var(--body); margin-block: 1.5rem .3rem; } .big { font-size: 1.12rem; line-height: 1.7; } .ps { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; } .fs { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1.25rem; align-items: start; } .sp { margin-top: 2rem; } .tb { overflow-x: auto; margin-top: 1rem; } table { width: 100%; border-collapse: collapse; background: var(--card); } th, td { text-align: start; padding: .55rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; } thead th { color: var(--ink-2); font-size: .9rem; } .on th, tr.on td { background: var(--gold); color: var(--on-hue); } dl div { gap: 1.25rem; } dl dd { text-align: end; } .plan dt { flex: 0 0 45%; } @media (max-width: 60rem) { .place { grid-template-columns: minmax(0, 1fr); } }
+  section + section { border-top: 1px solid var(--line); } .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2.5rem 4rem; } h2 { margin-bottom: .75rem; } dl div { display: flex; justify-content: space-between; padding-block: .6rem; border-bottom: 1px solid var(--line); } dd { font-weight: 600; } .facts li { padding-block: .5rem; border-bottom: 1px solid var(--line); }
+  .who { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr)); gap: 0 2.5rem; margin-top: 1rem; } .who li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .6rem .5rem; border-bottom: 1px solid var(--line); } .who li > span:last-child { text-align: end; } .c { display: inline-flex; align-items: center; gap: .55rem; font-weight: 600; color: inherit; } .who small { display: block; } .on { background: var(--card); } .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.25rem; font-weight: 600; } </style>

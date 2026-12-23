@@ -1,0 +1,6 @@
+---
+import UpcomingPage from '../../../../views/UpcomingPage.astro';
+import { langPaths } from '../../../../lib/i18n';
+export const getStaticPaths = langPaths;
+---
+<UpcomingPage lang={Astro.props.lang} k="musicians" />

@@ -1,0 +1,9 @@
+---
+interface Props { title: string; text?: string; decade?: number }
+const { title, text, decade = 2020 } = Astro.props;
+---
+<header class="ph" data-decade={decade}><div class="wrap"><h1>{title}</h1>{text && <p>{text}</p>}<slot /></div></header>
+<style>
+  .ph { background: var(--hue); color: var(--on-hue); padding-block: clamp(1.75rem, 4vw, 3.25rem); } h1 { font-size: clamp(3.2rem, 9vw, 6.5rem); line-height: .88; } p { max-width: 60ch; font-size: 1.15rem; margin-top: 1rem; }
+  .ph :global(a) { color: inherit; }
+</style>

@@ -1,0 +1,212 @@
+[
+ {
+  "k": "musicians",
+  "slug": "young-musicians",
+  "name": [
+   "אירוויזיון המוזיקאים הצעירים",
+   "Eurovision Young Musicians"
+  ],
+  "years": "1982–",
+  "group": "ebu",
+  "text": [
+   "תחרות של איגוד השידור האירופי לנגנים קלאסיים צעירים, שנערכת פעם בשנתיים. המהדורה הראשונה התקיימה במנצ׳סטר ב-1982 עם שש מדינות. במקום שיר, כל משתתף מנגן יצירה קלאסית, וחבר שופטים מקצועי מכריע.",
+   "The European Broadcasting Union's contest for young classical players, held every two years. The first took place in Manchester in 1982 with six countries. Instead of a song, each entrant performs a classical piece, and a professional jury decides."
+  ]
+ },
+ {
+  "k": "dancers",
+  "slug": "young-dancers",
+  "name": [
+   "אירוויזיון הרקדנים הצעירים",
+   "Eurovision Young Dancers"
+  ],
+  "years": "1985–2017",
+  "group": "ebu",
+  "text": [
+   "תחרות מחול לרקדנים בני 16 עד 21, שנולדה ב-1985 ברג׳ו אמיליה שבאיטליה. סולנים וזוגות הופיעו בבלט, במחול מודרני ובמחול עכשווי מול שופטים מקצועיים. המהדורה האחרונה הייתה בפראג ב-2017.",
+   "A dance contest for performers aged 16 to 21 that began in Reggio Emilia, Italy, in 1985. Soloists and couples danced ballet, modern and contemporary routines for a professional jury. The last edition was in Prague in 2017."
+  ]
+ },
+ {
+  "k": "choir",
+  "slug": "choir",
+  "name": [
+   "אירוויזיון המקהלות",
+   "Eurovision Choir"
+  ],
+  "years": "2017–2019",
+  "group": "ebu",
+  "text": [
+   "תחרות למקהלות לא מקצועיות, לפי המודל של אולימפיאדת המקהלות העולמית. נערכו שתי מהדורות: ריגה 2017 וגטבורג 2019. המהדורה השלישית בוטלה ב-2021. ויילס, שאינה מתחרה באירוויזיון הרגיל, השתתפה כאן בזכות עצמה.",
+   "A contest for non-professional choirs modelled on the World Choir Games. Two editions were held, in Riga in 2017 and Gothenburg in 2019, and a third was cancelled in 2021. Wales, which does not enter the main contest, took part in its own right."
+  ]
+ },
+ {
+  "k": "dance",
+  "slug": "dance-contest",
+  "name": [
+   "אירוויזיון הריקודים",
+   "Eurovision Dance Contest"
+  ],
+  "years": "2007–2008",
+  "group": "ebu",
+  "text": [
+   "תחרות ריקודים סלוניים בין זוגות מכל אירופה. הצופים הצביעו בטלפון ובמסרונים. היא נערכה פעמיים, בלונדון ובגלזגו, שתיהן באירוח ה-BBC.",
+   "A ballroom contest between couples from across Europe, decided by phone and text votes. It was held twice, in London and Glasgow, both hosted by the BBC."
+  ]
+ },
+ {
+  "k": "circus",
+  "slug": "magic-circus",
+  "name": [
+   "מופע הקרקס הקסום",
+   "Magic Circus Show"
+  ],
+  "years": "2010–2012",
+  "group": "ebu",
+  "text": [
+   "מופע של איגוד השידור האירופי ורשת RTS השווייצרית, שצולם באוהל קרקס ליד ז׳נבה. ילדים בני 7 עד 14 משמונה מדינות הציגו להטוטים, אקרובטיקה וליצנות. זה היה מופע ולא תחרות, ולכן אין זוכים.",
+   "A show by the European Broadcasting Union and Swiss broadcaster RTS, recorded in a circus tent near Geneva. Children aged 7 to 14 from eight countries performed circus acts. It was a show rather than a contest, so there are no winners."
+  ]
+ },
+ {
+  "k": "congratulations",
+  "slug": "congratulations",
+  "name": [
+   "מזל טוב: 50 שנה לאירוויזיון",
+   "Congratulations: 50 Years of Eurovision"
+  ],
+  "years": "2005",
+  "group": "special",
+  "text": [
+   "ערב חגיגי בקופנהגן ב-22 באוקטובר 2005, שבו 14 שירים התחרו על תואר השיר האהוב ביותר בחמישים שנות התחרות. חמישה עלו לסיבוב השני, ו-Waterloo של ABBA ניצח. הטבלה מציגה את הסיבוב השני, והשנה היא שנת ההשתתפות המקורית.",
+   "A gala in Copenhagen on 22 October 2005, where 14 songs competed to be the favourite of the contest's first fifty years. Five reached the second round and ABBA's Waterloo won. The table shows the second round, with the year each song first competed."
+  ]
+ },
+ {
+  "k": "hits",
+  "slug": "greatest-hits",
+  "name": [
+   "הלהיטים הגדולים של האירוויזיון",
+   "Eurovision's Greatest Hits"
+  ],
+  "years": "2015",
+  "group": "special",
+  "text": [
+   "קונצרט לציון 60 שנה לתחרות, שהוקלט בלונדון ב-31 במרץ 2015 בהפקת ה-BBC. זוכים ואהובי קהל מכל הדורות חזרו לשיר את השירים שלהם. אלה ההופעות לפי הסדר.",
+   "A 60th anniversary concert staged in London on 31 March 2015 and produced by the BBC. Winners and favourites from every era returned to sing their entries. These are the performances in order."
+  ]
+ },
+ {
+  "k": "shine",
+  "slug": "shine-a-light",
+  "name": [
+   "אירופה מאירה",
+   "Europe Shine a Light"
+  ],
+  "years": "2020",
+  "group": "special",
+  "text": [
+   "התוכנית ששודרה מהילברסום ב-16 במאי 2020, במקום האירוויזיון שבוטל בגלל הקורונה. שירי 2020 הוצגו בלי תחרות, ואמנים מהעבר הופיעו מרחוק. אלה הופעות האורחים.",
+   "The programme broadcast from Hilversum on 16 May 2020 in place of the contest cancelled by COVID-19. The 2020 songs were presented without a competition, and past artists performed remotely. These are the guest performances."
+  ]
+ },
+ {
+  "k": "american",
+  "slug": "american-song-contest",
+  "name": [
+   "תחרות השירים האמריקאית",
+   "American Song Contest"
+  ],
+  "years": "2022",
+  "group": "inspired",
+  "text": [
+   "הגרסה האמריקאית של האירוויזיון, ששודרה ב-NBC באביב 2022 בהנחיית סנופ דוג וקלי קלרקסון. חמישים המדינות, חמש טריטוריות וושינגטון הבירה שלחו שיר אחד כל אחת. AleXa מאוקלהומה ניצחה. נערכה עונה אחת בלבד. הטבלה מציגה את הגמר.",
+   "The American take on Eurovision, shown on NBC in spring 2022 and hosted by Snoop Dogg and Kelly Clarkson. All fifty states, five territories and Washington, D.C. sent one song each. AleXa won for Oklahoma. Only one season was made. The table shows the final."
+  ]
+ },
+ {
+  "k": "intervision",
+  "slug": "intervision",
+  "name": [
+   "אינטרוויזיון",
+   "Intervision Song Contest"
+  ],
+  "years": "1965–2025",
+  "group": "inspired",
+  "text": [
+   "המקבילה של הגוש המזרחי לאירוויזיון. היא התחילה בצ׳כוסלובקיה בשנות השישים, עברה לאופרת היער בסופוט שבפולין בין 1977 ל-1980, וחזרה פעם אחת בסוצ׳י ב-2008. רוסיה חידשה אותה במוסקבה ב-2025, אחרי שהורחקה מהאירוויזיון.",
+   "The Eastern Bloc's answer to Eurovision. It began in Czechoslovakia in the 1960s, moved to the Forest Opera in Sopot, Poland, from 1977 to 1980, and returned once in Sochi in 2008. Russia revived it in Moscow in 2025, after its exclusion from Eurovision."
+  ]
+ },
+ {
+  "k": "intervision2025",
+  "slug": "intervision-2025",
+  "name": [
+   "אינטרוויזיון 2025, כל התוצאות",
+   "Intervision 2025, full results"
+  ],
+  "years": "2025",
+  "group": "inspired",
+  "text": [
+   "המהדורה המחודשת נערכה ליד מוסקבה ב-20 בספטמבר 2025, עם נציגים מאסיה, מאפריקה, מהמזרח התיכון ומאמריקה הלטינית. וייטנאם ניצחה.",
+   "The revived contest took place near Moscow on 20 September 2025, with acts from Asia, Africa, the Middle East and Latin America. Vietnam won."
+  ]
+ },
+ {
+  "k": "turkvision",
+  "slug": "turkvision",
+  "name": [
+   "טורקוויזיון",
+   "Turkvision"
+  ],
+  "years": "2013–2020",
+  "group": "inspired",
+  "text": [
+   "תחרות בהשראת האירוויזיון למדינות ולאזורים דוברי שפות טורקיות. היא נולדה באסקישהיר שבטורקיה ב-2013. המהדורה האחרונה נערכה ברשת, מאיסטנבול, בדצמבר 2020, ומאז היו כמה ביטולים.",
+   "A contest inspired by Eurovision for Turkic-speaking countries and regions. It began in Eskişehir, Turkey, in 2013. The last edition was held online from Istanbul in December 2020, followed by several cancellations."
+  ]
+ },
+ {
+  "k": "abu",
+  "slug": "abu-song-festival",
+  "name": [
+   "פסטיבל השירים של ABU",
+   "ABU Song Festival"
+  ],
+  "years": "2012–",
+  "group": "inspired",
+  "text": [
+   "פסטיבל שנתי של איגוד השידור של אסיה והאוקיינוס השקט. בניגוד לאירוויזיון אין בו הצבעה ואין בו זוכה: כל מדינה שולחת שיר לערב משותף. הטבלה מציגה את הערים המארחות.",
+   "A yearly festival by the Asia-Pacific Broadcasting Union. Unlike Eurovision there is no voting and no winner: each country sends a song to a shared gala. The table lists the host cities."
+  ]
+ },
+ {
+  "k": "ogae",
+  "slug": "ogae",
+  "name": [
+   "OGAE וסקר המעריצים",
+   "OGAE and the fan poll"
+  ],
+  "years": "1984–",
+  "group": "fans",
+  "text": [
+   "ארגון הגג של מועדוני מעריצי האירוויזיון, שנוסד בסאבונלינה שבפינלנד ב-1984 ומאגד 42 מועדונים. לפני כל אירוויזיון מצביעים חברי המועדונים על השירים של אותה שנה. אלה זוכי הסקר, והקישור מוביל לתוצאה של השיר בתחרות עצמה.",
+   "The umbrella body of Eurovision fan clubs, founded in Savonlinna, Finland, in 1984 and now made up of 42 clubs. Before each contest the members vote on that year's songs. These are the poll winners, with links to how each song did in the contest itself."
+  ]
+ },
+ {
+  "k": "fire",
+  "slug": "fire-saga",
+  "name": [
+   "הסרט: הסיפור של פייר סאגה",
+   "The film: The Story of Fire Saga"
+  ],
+  "years": "2020",
+  "group": "fans",
+  "text": [
+   "קומדיה מוזיקלית אמריקאית מ-2020 בבימויו של דיוויד דובקין. ויל פרל ורייצ׳ל מקאדמס מגלמים את לארס וסיגריט, צמד איסלנדי שמקבל הזדמנות לייצג את ארצו באירוויזיון. גרהם נורטון ודמי לובאטו משתתפים גם הם.",
+   "A 2020 American musical comedy directed by David Dobkin. Will Ferrell and Rachel McAdams play Lars and Sigrit, an Icelandic duo given the chance to represent their country at Eurovision. Graham Norton and Demi Lovato also appear."
+  ]
+ }
+]

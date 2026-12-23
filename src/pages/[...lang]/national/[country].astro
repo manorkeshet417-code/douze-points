@@ -1,0 +1,20 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { t, href, langPaths, langs, countryName, cityName, artistName, songName, formatDate, seriesName, type Lang } from '../../../lib/i18n';
+import { v } from '../../../lib/copy2';
+import Rows from '../../../components/Rows.astro';
+import national from '../../../data/national.json';
+import { countryById } from '../../../lib/data';
+import { nationalData } from '../../../lib/more';
+export const getStaticPaths = () => langs.flatMap((lang) => national.map((n) => ({ params: { lang: lang === 'en' ? 'en' : undefined, country: countryById.get(n.id)!.slug }, props: { lang, n } })));
+const { lang, n } = Astro.props as { lang: Lang; n: (typeof national)[number] };
+const m = v[lang], s = t[lang], i = lang === 'he' ? 0 : 1, slug = countryById.get(n.id)!.slug, d = nationalData[n.id];
+---
+<Base lang={lang} title={`${n.name[i]}, ${countryName(lang, n.id)} | ${s.site}`} description={n.text[i]} path={`national/${slug}/`} source={d.source}>
+  <PageHead title={n.name[i]} text={n.text[i]} decade={1980}><p>{countryName(lang, n.id)}, {m.natFrom} <span class="num">{n.since}</span></p></PageHead>
+  <section><div class="wrap"><h2>{n.partial ? m.natPartial : m.natWinners}</h2><p class="muted gap">{n.partial && `${m.natPartialText} `}{m.natEsc}</p>
+    <Rows lang={lang} rows={d.rows.map((r) => ({ year: r.year, song: r.song, artist: r.artist }))} country={n.id} esc ahead={n.id === 'al' ? 1 : 0} />
+    <p class="back"><a href={href(lang, `countries/${slug}/`)}>{m.natAll} {countryName(lang, n.id)}</a><a href={href(lang, 'national/')}>{m.natTitle}</a></p></div></section>
+</Base>
+<style> .gap { margin-block: .5rem 1.25rem; } .back { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; font-weight: 600; } </style>

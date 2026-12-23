@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { t, href, langPaths, langs, countryName, cityName, artistName, songName, formatDate, seriesName, type Lang } from '../../lib/i18n';
+import { v } from '../../lib/copy2';
+import Tag from '../../components/Tag.astro';
+import Photo from '../../components/Photo.astro';
+import { photo } from '../../lib/images';
+import { heName } from '../../lib/i18n';
+import { contests } from '../../lib/data';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const m = v[lang], s = t[lang];
+const by = new Map<string, typeof contests>();
+for (const c of contests) if (!c.cancelled) { const k = `${c.city}|${c.host}`; by.set(k, [...(by.get(k) ?? []), c]); }
+const rows = [...by.values()].sort((a, b) => b.length - a.length || a[0].year - b[0].year);
+---
+<Base lang={lang} title={`${m.hosts} | ${s.site}`} description={m.hostsText} path="hosts/">
+  <PageHead title={m.hosts} text={m.hostsText} decade={1970} />
+  <section><div class="wrap"><ul>{rows.map((l) => <li>{(() => { const c = [...l].reverse().find((x) => photo(x.venueWiki)); return c && <div class="pic"><Photo lang={lang} p={photo(c.venueWiki)!} alt={heName(lang, c.venueWiki) ?? c.venue ?? ''} caption={`${heName(lang, c.venueWiki) ?? c.venue}, ${c.year}`} link={href(lang, `${c.year}/`)} /></div>; })()}<div><b class="city">{cityName(lang, l[0].city!)}</b><Tag lang={lang} id={l[0].host!} /></div><span class="muted">{l.length === 1 ? m.time : `${l.length} ${m.times}`}</span><p>{l.map((c) => <a class="num" href={href(lang, `${c.year}/`)}>{c.year}</a>)}</p></li>)}</ul></div></section>
+</Base>
+<style> ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem 2.5rem; } li { display: grid; grid-template-columns: 1fr auto; gap: .3rem 1rem; padding-block: .9rem; border-bottom: 1px solid var(--line); } .pic { grid-column: 1 / -1; } .city { display: block; font-size: 1.25rem; } li p { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .3rem 1rem; } </style>

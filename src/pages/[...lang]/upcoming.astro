@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Countdown from '../../components/Countdown.astro';
+import Tag from '../../components/Tag.astro';
+import road from '../../data/road.json';
+import Photo from '../../components/Photo.astro';
+import { photo } from '../../lib/images';
+import data from '../../data/upcoming.json';
+import next from '../../data/next.json';
+import family from '../../data/family.json';
+import { countryById } from '../../lib/data';
+import { looseDate } from '../../lib/more';
+import { fill } from '../../lib/copy';
+import { t, href, langPaths, formatDate, type Lang } from '../../lib/i18n';
+import { v } from '../../lib/copy2';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const m = v[lang], s = t[lang], i = lang === 'he' ? 0 : 1;
+const abu = family.find((f) => f.k === 'abu')!;
+const cards = [
+  { name: m.nextTitle, path: '2027/', decade: 2020, date: '2027-05-15', place: lang === 'he' ? 'בורגס, בולגריה' : 'Burgas, Bulgaria', when: lang === 'he' ? '11, 13 ו-15 במאי 2027' : '11, 13 and 15 May 2027', text: m.nextText },
+  ...data.contests.map((c) => ({ name: c.name[i], path: c.path, decade: c.decade, date: c.date, place: c.place?.[i] ?? m.unknown, when: c.date ? formatDate(lang, c.date) : c.month ? looseDate(lang, c.month) : m.notOfficial, text: c.text[i] })),
+  { name: `${abu.name[i]} 2027`, path: `contests/${abu.slug}/`, decade: 1960, date: undefined, place: data.abu.place[i], when: m.unknown, text: abu.text[i].split('. ')[0] + '.' },
+];
+// Every dated event of the year. Entries that name only a month close that month.
+type Ev = { sort: number; month: number; label: string; country?: string; what: string; path: string; big?: boolean };
+const ev = (d: string, country: string | undefined, what: string, path: string, big = false): Ev => {
+  const exact = /^\d/.test(d), at = new Date(`${exact ? d : `1 ${d}`} UTC`);
+  return { sort: at.getTime() + (exact ? 0 : 40 * 864e5), month: at.getUTCMonth(), label: exact ? String(at.getUTCDate()) : '', country, what, path, big };
+};
+const shows = Object.entries(road as unknown as Record<string, { shows?: [string, string, string][] }>).flatMap(([id, r]) => (r.shows ?? []).map((x) => ev(x[0], id, x[i + 1], `2027/${countryById.get(id)!.slug}/`)));
+const pics = [['Burgas', lang === 'he' ? 'בורגס' : 'Burgas', '2027/'], ['Great Amber Concert Hall', lang === 'he' ? 'אולם הענבר הגדול, ליאפאיה' : 'Great Amber, Liepāja', 'contests/young-musicians/2027/'], ['Yerevan', lang === 'he' ? 'ירוואן' : 'Yerevan', 'junior/2027/'], ['Shanghai', lang === 'he' ? 'שנגחאי' : 'Shanghai', 'contests/abu-song-festival/']];
+const events: Ev[] = [
+  ...shows,
+  ...next.entries.filter((e) => e.date && !e.artist).map((e) => ev(e.date!, e.country, m.selects, `2027/${countryById.get(e.country)!.slug}/`)),
+  ...next.entries.filter((e) => e.date && e.artist).map((e) => ev(e.date!, e.country, `${m.col.song}: ${e.artist}`, `2027/${countryById.get(e.country)!.slug}/`)),
+  ...data.contests.flatMap((c) => c.entries.filter((e) => 'd' in e && e.d).map((e) => ev((e as { d: string }).d, e.c, `${m.selects}, ${c.name[i]}`, c.path))),
+  ev('11 May 2027', undefined, `${m.nextTitle}, ${s.semi1}`, '2027/', true), ev('13 May 2027', undefined, `${m.nextTitle}, ${s.semi2}`, '2027/', true), ev('15 May 2027', undefined, `${m.nextTitle}, ${s.final}`, '2027/', true),
+  ...data.contests.filter((c) => c.date || c.month).map((c) => ev(c.date ? new Date(c.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : c.month!, undefined, c.name[i], c.path, true)),
+].sort((a, b) => a.sort - b.sort);
+const months = [...new Set(events.map((e) => e.month))].sort((a, b) => a - b);
+const monthName = (n: number) => new Intl.DateTimeFormat(lang === 'he' ? 'he-IL' : 'en-GB', { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2027, n, 1)));
+---
+<Base lang={lang} title={`${m.upTitle} | ${s.site}`} description={m.upText} path="upcoming/" source={next.source}>
+  <PageHead title={m.upTitle} text={m.upText}><p>{m.updated}{formatDate(lang, data.asOf)}</p></PageHead>
+  <section><div class="wrap"><ul class="cards">{cards.map((c, n) => <li data-decade={c.decade} class:list={{ lead: n === 0 }}><h2><a href={href(lang, c.path)}>{c.name}</a></h2><p class="pw"><b>{c.place}</b><span>{c.when}</span></p><p>{c.text}</p>{c.date && <Countdown lang={lang} date={c.date} />}</li>)}</ul></div></section>
+  <section><div class="wrap pics">{pics.filter(([x]) => photo(x)).map(([x, c, l]) => <Photo lang={lang} p={photo(x)!} alt={c} caption={c} link={href(lang, l)} />)}</div></section>
+  <section><div class="wrap"><h2>{m.calendar}</h2><div class="cal">{months.map((n) => <div><h3>{monthName(n)}</h3><ul>{events.filter((e) => e.month === n).map((e) => <li class:list={{ big: e.big }}><b class="num d">{e.label || <span title={fill(m.selectsM, { m: monthName(n) })}>?</span>}</b><span>{e.country && <><Tag lang={lang} id={e.country} /> </>}<a href={href(lang, e.path)}>{e.what}</a></span></li>)}</ul></div>)}</div></div></section>
+</Base>
+<style> .pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(45%, 13rem), 1fr)); gap: 1.25rem; align-items: start; }
+  section + section { border-top: 1px solid var(--line); } .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.25rem; } .cards li { background: var(--hue); color: var(--on-hue); border-radius: 10px; padding: 1.5rem; } .cards .lead { grid-column: 1 / -1; } .cards h2 { font-size: 2.4rem; } .cards .lead h2 { font-size: clamp(2.8rem, 6vw, 4rem); } .cards a { color: inherit; text-decoration: none; } .cards a:hover { text-decoration: underline; } .pw { display: flex; flex-wrap: wrap; gap: .2rem 1.25rem; margin-block: .5rem; font-size: 1.1rem; } .cards p { max-width: 60ch; }
+  .cal { columns: 2 24rem; column-gap: 3rem; margin-top: 1.25rem; } .cal > div { margin-bottom: 2rem; } .cal h3 { font: 600 1.25rem/1.4 var(--body); margin-bottom: .3rem; break-after: avoid; } .cal li { display: grid; grid-template-columns: 2.4rem 1fr; gap: .9rem; align-items: center; padding-block: .5rem; border-bottom: 1px solid var(--line); break-inside: avoid; } .d { display: grid; place-items: center; height: 2.2rem; background: var(--chip); border-radius: 6px; } .big .d { background: var(--gold); color: var(--on-hue); } .big a { font-weight: 600; } .cal li a:not(.tag) { margin-inline-start: .3rem; } </style>

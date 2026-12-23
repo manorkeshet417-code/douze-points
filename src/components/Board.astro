@@ -1,0 +1,72 @@
+---
+// Results as a scoreboard. The bar is the points, split into jury and public where both were published.
+import { ranked, type Contest, type RoundData } from '../lib/data';
+import { songOf } from '../lib/stats';
+import Tag from './Tag.astro';
+import { t, href, artistName, songName, languageName, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; contest: Contest; round: RoundData; limit?: number; semi?: boolean; caption: string }
+const { lang, contest, round, limit, semi = false, caption } = Astro.props;
+const s = t[lang];
+const rows = ranked(round).slice(0, limit);
+const max = Math.max(1, ...round.results.map((r) => r.points ?? 0));
+const split = rows.some((r) => r.jury != null && r.tele != null);
+const scored = rows.some((r) => r.points != null);
+const finalists = new Set(contest.rounds.final?.results.map((r) => r.entry));
+---
+{split && <p class="legend"><span class="j">{s.jury}</span><span class="p">{s.tele}</span></p>}
+<table>
+  <caption class="vh">{caption}</caption>
+  <thead class="vh"><tr><th>{s.place}</th><th>{s.country}</th><th>{s.song}</th>{!limit && <th>{s.languages}</th>}{scored && <th>{s.points}</th>}</tr></thead>
+  <tbody>
+    {rows.map((r) => {
+      const e = contest.entries[r.entry];
+      return (
+        <tr class:list={{ win: r.place === 1 && !semi, q: semi && finalists.has(r.entry) }}>
+          <td class="pl num">{r.place ?? '–'}</td>
+          <th scope="row"><Tag lang={lang} id={e.country} />
+            {semi && finalists.has(r.entry) && <span class="qual">{s.qualified}</span>}</th>
+          <td class="song"><a class="title" href={href(lang, songOf(contest, r.entry).path)}><bdi>{songName(lang, e)}</bdi></a><span class="muted"><bdi>{artistName(lang, e)}</bdi></span></td>
+          {!limit && <td class="lng muted">{e.languages.map((l) => languageName(lang, l)).join(', ')}</td>}
+          {scored && <td class="pts">
+            <span class="bar" aria-hidden="true">
+              {split
+                ? <><i class="j" style={`width:${((r.jury ?? 0) / max) * 100}%`} /><i class="p" style={`width:${((r.tele ?? 0) / max) * 100}%`} /></>
+                : <i class="a" style={`width:${((r.points ?? 0) / max) * 100}%`} />}
+            </span>
+            <b class="num">{r.points ?? '–'}</b>
+            {split && <span class="vh">{s.jury} {r.jury}, {s.tele} {r.tele}</span>}
+          </td>}
+        </tr>
+      );
+    })}
+  </tbody>
+</table>
+<style>
+  table { width: 100%; border-collapse: collapse; background: var(--card); color: var(--ink); }
+  td, th { padding: .6rem .75rem; text-align: start; font-weight: 400; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .pl { width: 3rem; font-weight: 600; font-size: 1.1rem; text-align: center; }
+  th[scope='row'] { font-weight: 600; width: 24%; }
+  .qual { display: block; font-size: .78rem; font-weight: 400; color: var(--ink-2); margin-inline-start: 2.4rem; }
+  .song > * { display: block; } .title { font-weight: 600; color: inherit; text-decoration: none; } .title:hover { text-decoration: underline; } .song .muted { font-size: .9rem; }
+  .lng { font-size: .9rem; width: 13%; }
+  .pts { width: 34%; }
+  .pts b { font-weight: 600; font-size: 1.1rem; width: 2.5rem; display: inline-block; text-align: end; }
+  .pts { white-space: nowrap; }
+  .bar { display: inline-flex; width: calc(100% - 4rem); height: .8rem; vertical-align: middle; margin-inline-end: .75rem; }
+  .bar i { display: block; height: 100%; } .bar .a { background: currentColor; } .bar .j { background: var(--jury); } .bar .p { background: var(--tele); }
+  .win > * { background: var(--gold); color: var(--on-hue); border-color: transparent; }
+  .win .muted, .win .qual { color: var(--on-hue); } .win .bar .j { background: #3f38d6; } .win .bar .p { background: #d63a24; }
+  tr:not(.win):not(.q) .pl { color: var(--ink-2); }
+  .legend { display: flex; gap: 1.25rem; font-size: .9rem; margin-bottom: .6rem; }
+  .legend span::before { content: ''; display: inline-block; width: .8rem; height: .8rem; margin-inline-end: .4rem; vertical-align: -.05em; background: var(--jury); }
+  .legend .p::before { background: var(--tele); }
+  @media (max-width: 46rem) {
+    tr { display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: center; border-bottom: 1px solid var(--line); padding-block: .55rem; }
+    tr.win { background: var(--gold); }
+    thead tr { display: none; }
+    td, th { border: 0; padding: 0 .5rem; }
+    .pl { grid-row: 1 / 3; width: auto; } th[scope='row'] { width: auto; grid-column: 2; } .song { grid-column: 2 / 4; grid-row: 2; } .song > * { display: inline; } .song .title::after { content: ' · '; font-weight: 400; }
+    .lng { display: none; } .pts { grid-column: 3; grid-row: 1; width: auto; } .bar { width: 26vw; } 
+    .qual { display: inline; margin-inline-start: 2.4rem; }
+  }
+</style>

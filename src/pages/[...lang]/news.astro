@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { t, href, langPaths, langs, countryName, cityName, artistName, songName, formatDate, seriesName, type Lang } from '../../lib/i18n';
+import { v } from '../../lib/copy2';
+import news from '../../data/news.json';
+import NewsList from '../../components/NewsList.astro';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const m = v[lang], s = t[lang];
+---
+<Base lang={lang} title={`${m.news} | ${s.site}`} description={m.newsText} path="news/">
+  <PageHead title={m.news} text={m.newsText} decade={1960} />
+  <section><div class="wrap"><NewsList lang={lang} items={news} /></div></section>
+</Base>

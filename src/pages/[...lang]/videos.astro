@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { t, href, langPaths, langs, countryName, cityName, artistName, songName, formatDate, seriesName, type Lang } from '../../lib/i18n';
+import { v } from '../../lib/copy2';
+import videos from '../../data/videos.json';
+import { allSongs, won } from '../../lib/stats';
+import { fill } from '../../lib/copy';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const m = v[lang], s = t[lang];
+const has = allSongs.filter((x) => x.e.songWiki && x.e.songWiki in videos);
+const groups = (['main', 'junior', 'asia'] as const).map((g) => [g, has.filter((x) => x.c.series === g && won(x)).reverse()] as const).filter(([, l]) => l.length);
+---
+<Base lang={lang} title={`${m.videosTitle} | ${s.site}`} description={m.videosText} path="videos/">
+  <PageHead title={m.videosTitle} text={`${m.videosText} ${fill(m.videosMore, { n: has.length })}`} decade={1980} />
+  {groups.map(([g, l]) => <section><div class="wrap"><h2>{seriesName(lang, g)}</h2><ul>{l.map((x) => <li><a href={href(lang, x.path)}><span class="pic"><img src={`${import.meta.env.BASE_URL}flags/${x.e.country}.svg`} alt={countryName(lang, x.e.country)} width="28" height="21" loading="lazy" /><span class="num">{x.c.year}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg></span><b><bdi>{songName(lang, x.e)}</bdi></b><span class="muted"><bdi>{artistName(lang, x.e)}</bdi></span></a></li>)}</ul></div></section>)}
+</Base>
+<style> section + section { border-top: 1px solid var(--line); } ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.5rem 1.25rem; margin-top: 1.25rem; } a { display: grid; gap: .15rem; color: inherit; text-decoration: none; } a:hover b { text-decoration: underline; }
+  .pic { display: flex; align-items: center; justify-content: space-between; aspect-ratio: 16/9; padding: .9rem; background: #16133f; color: #fff; border-radius: 8px; margin-bottom: .4rem; } .pic img { width: 2.3rem; height: auto; border-radius: 3px; } .pic .num { font-size: 1.5rem; font-weight: 600; } .pic svg { width: 1.9rem; color: var(--gold); } @media (max-width: 30rem) { ul { grid-template-columns: 1fr 1fr; } } </style>

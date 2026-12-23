@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import { countries } from '../../lib/data';
+import { t, href, langPaths, type Lang } from '../../lib/i18n';
+import { u } from '../../lib/copy';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const m = u[lang];
+const names = Object.fromEntries(countries.map((c) => [c.id, [c[lang], `${c.en} ${c.he}`]]));
+const examples = lang === 'he' ? ['הללויה', 'ABBA', 'שוודיה 1974', 'לורן', 'ישראל'] : ['Waterloo', 'Johnny Logan', 'Sweden 2012', 'Israel', '1998'];
+---
+<Base lang={lang} title={`${m.search} | ${t[lang].site}`} description={m.searchText} path="search/">
+  <section><div class="wrap" id="search" data-index={href(lang, 'search-index.json')} data-base={href(lang)} data-names={JSON.stringify(names)} data-found={m.found} data-one={m.foundOne} data-first={m.firstN} data-nothing={m.nothing}>
+    <h1>{m.search}</h1>
+    <form role="search"><label for="q">{m.searchLabel}</label><input id="q" name="q" type="search" autocomplete="off" autofocus /></form>
+    <p class="muted">{m.searchText} {m.examples}: {examples.map((e, i) => <>{i > 0 && ', '}<a href={`?q=${encodeURIComponent(e)}`}>{e}</a></>)}</p>
+    <p id="count" role="status"></p><ul id="out"></ul>
+  </div></section>
+</Base>
+<script>
+  type Row = [string, string, string, string, number, number, string];
+  const root = document.getElementById('search')!, input = document.querySelector<HTMLInputElement>('#q')!, out = document.getElementById('out')!, count = document.getElementById('count')!;
+  const names: Record<string, [string, string]> = JSON.parse(root.dataset.names!);
+  // Ignore case, accents, quotes and niqqud so "hallelujah", "Måns" and "ז'ורז'" are easy to type.
+  const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7]/g, '').toLowerCase().replace(/[øœæßłđı]/g, (c) => ({ ø: 'o', œ: 'oe', æ: 'ae', ß: 'ss', ł: 'l', đ: 'd', ı: 'i' })[c]!).replace(/['’׳"״`.,!?()-]/g, '');
+  const load = fetch(root.dataset.index!).then((r) => r.json()).then((rows: Row[]) => rows.map((r) => ({ r, main: norm(`${r[1]} ${r[2]} ${r[6]}`), all: norm(`${r[1]} ${r[2]} ${r[6]} ${names[r[3]]?.[1] ?? ''} ${r[4] || ''}`) })));
+  const MAX = 100;
+  const run = async () => {
+    const q = norm(input.value).trim();
+    const rows = await load;
+    if (norm(input.value).trim() !== q) return;
+    if (!q) { out.replaceChildren(); count.textContent = ''; return; }
+    const words = q.split(/\s+/);
+    const score = (x: (typeof rows)[number]) => (norm(x.r[1]) === q ? 20 : 0) + (norm(x.r[2]) === q ? 12 : 0) + (norm(x.r[1]).startsWith(q) ? 6 : 0) + words.filter((w) => x.main.includes(w)).length * 3 + x.r[5];
+    const hits = rows.filter((x) => words.every((w) => x.all.includes(w))).map((x) => ({ x, s: score(x) })).sort((a, b) => b.s - a.s || b.x.r[4] - a.x.r[4]);
+    count.textContent = hits.length === 1 ? root.dataset.one! : hits.length ? root.dataset.found!.replace('{n}', String(hits.length)) + (hits.length > MAX ? `, ${root.dataset.first!.replace('{n}', String(MAX))}` : '') : root.dataset.nothing!;
+    out.replaceChildren(...hits.slice(0, MAX).map(({ x: { r } }) => {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = root.dataset.base! + r[0];
+      if (r[3]) { const f = new Image(28, 21); f.src = `${import.meta.env.BASE_URL}flags/${r[3]}.svg`; f.alt = ''; f.className = 'flag'; a.append(f); }
+      const b = document.createElement('bdi'); b.className = 'tt'; b.textContent = r[1]; a.append(b);
+      if (r[2] && r[3]) { const s = document.createElement('bdi'); s.className = 'muted'; s.textContent = r[2]; a.append(s); const y = document.createElement('span'); y.className = 'yy'; y.textContent = `${names[r[3]][0]} ${r[4]}`; a.append(y); }
+      li.append(a); return li;
+    }));
+  };
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  input.addEventListener('input', () => { history.replaceState(null, '', input.value ? `?q=${encodeURIComponent(input.value)}` : location.pathname); run(); });
+  input.form!.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+  run();
+</script>
+<style is:global>
+  #search h1 { font-size: clamp(3.5rem, 9vw, 6rem); } #search form { margin-block: 1.25rem 1rem; } #search label { display: block; margin-bottom: .4rem; font-weight: 600; }
+  #q { width: 100%; font: 600 1.35rem var(--body); padding: .9rem 1rem; border: 2px solid var(--ink); border-radius: 8px; background: var(--card); color: var(--ink); }
+  #count { margin-block: 1.75rem .5rem; font-weight: 600; min-height: 1.5em; }
+  #out a { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .75rem; padding: .7rem .5rem; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; } #out a:hover { background: var(--card); } #out .tt { font-weight: 600; } #out .yy { margin-inline-start: auto; color: var(--ink-2); }
+</style>

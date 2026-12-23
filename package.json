@@ -1,0 +1,32 @@
+{
+  "name": "eurovision-fan-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "data:fetch": "node scripts/fetch.mjs && node scripts/fetch-extra.mjs",
+    "data:build": "node scripts/parse.mjs && node scripts/extra.mjs",
+    "data:names": "node scripts/names.mjs",
+    "data:validate": "node scripts/validate.mjs",
+    "data:videos": "node scripts/videos.mjs",
+    "update": "node scripts/update.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "data:odds": "node scripts/odds.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-hebrew": "^5.3.1",
+    "@fontsource/karantina": "^5.3.1",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "cheerio": "^1.2.0",
+    "flag-icons": "^7.9.0",
+    "typescript": "^6.0.3"
+  }
+}

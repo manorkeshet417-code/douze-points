@@ -1,0 +1,384 @@
+{
+ "asOf": "2026-12-23",
+ "contests": [
+  {
+   "k": "musicians",
+   "path": "contests/young-musicians/2027/",
+   "decade": 1970,
+   "name": [
+    "אירוויזיון המוזיקאים הצעירים 2027",
+    "Eurovision Young Musicians 2027"
+   ],
+   "past": "contests/young-musicians/",
+   "host": "lv",
+   "place": [
+    "ליאפאיה, לטביה",
+    "Liepāja, Latvia"
+   ],
+   "venue": [
+    "אולם הקונצרטים ״הענבר הגדול״",
+    "Great Amber Concert Hall"
+   ],
+   "broadcaster": "LSM",
+   "date": "2027-07-10",
+   "text": [
+    "התחרות ה-23 לנגנים קלאסיים צעירים תתקיים בלטביה, בזמן שליאפאיה היא בירת התרבות של אירופה. זו הפעם הראשונה שלטביה מארחת אותה.",
+    "The 23rd contest for young classical players goes to Latvia while Liepāja is a European Capital of Culture. It is the first time Latvia hosts it."
+   ],
+   "facts": [
+    [
+     "לראשונה התחרות נערכת שנתיים ברצף. אחרי 2027 היא אמורה לחזור למחזור של פעם בשנתיים.",
+     "For the first time the contest runs two years in a row. It is due to return to every second year after 2027."
+    ],
+    [
+     "ליטא חוזרת 33 שנים אחרי ההופעה היחידה שלה, ב-1994.",
+     "Lithuania returns 33 years after its only appearance, in 1994."
+    ],
+    [
+     "פורטוגל כבר בחרה: דיניס קבריטה, חליל.",
+     "Portugal has already chosen: Dinis Cabrita, on flute."
+    ],
+    [
+     "קפריסין צפויה להשתתף, אבל עוד לא אישרה רשמית.",
+     "Cyprus is expected to take part but has not confirmed officially."
+    ],
+    [
+     "זה האירוע הראשון של משפחת האירוויזיון בלטביה מאז תחרות המקהלות ב-2017.",
+     "It is the first event of the Eurovision family in Latvia since the choir contest in 2017."
+    ]
+   ],
+   "entries": [
+    {
+     "c": "be",
+     "d": "25 January 2027"
+    },
+    {
+     "c": "cz"
+    },
+    {
+     "c": "de"
+    },
+    {
+     "c": "lv",
+     "d": "February 2027"
+    },
+    {
+     "c": "lt",
+     "d": "5 January 2027"
+    },
+    {
+     "c": "pt",
+     "a": "Dinis Cabrita"
+    },
+    {
+     "c": "rs"
+    },
+    {
+     "c": "se",
+     "d": "5 January 2027"
+    }
+   ],
+   "out": [
+    "ba",
+    "fi",
+    "md",
+    "me",
+    "no",
+    "sm",
+    "si",
+    "es",
+    "gb"
+   ],
+   "src": [
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Eurovision_Young_Musicians_2027"
+    ]
+   ],
+   "more": [
+    [
+     "העיר",
+     "The city"
+    ],
+    [
+     "ליאפאיה היא עיר נמל לחוף הים הבלטי, ובירת תרבות של אירופה ב-2027. התחרות היא חלק מתוכנית האירועים של השנה הזאת. ״הענבר הגדול״ הוא אולם הקונצרטים של העיר.",
+     "Liepāja is a port city on the Baltic Sea and a European Capital of Culture in 2027. The contest is part of that year's programme. Great Amber is the city's concert hall."
+    ]
+   ],
+   "photos": [
+    [
+     "Great Amber Concert Hall",
+     "אולם הענבר הגדול, ליאפאיה",
+     "Great Amber Concert Hall, Liepāja"
+    ],
+    [
+     "Liepāja",
+     "ליאפאיה",
+     "Liepāja"
+    ]
+   ]
+  },
+  {
+   "k": "junior",
+   "path": "junior/2027/",
+   "decade": 2000,
+   "name": [
+    "אירוויזיון הילדים 2027",
+    "Junior Eurovision 2027"
+   ],
+   "past": "junior/",
+   "host": "am",
+   "place": [
+    "ירוואן, ארמניה",
+    "Yerevan, Armenia"
+   ],
+   "venue": null,
+   "broadcaster": "AMPTV",
+   "month": "December 2027",
+   "text": [
+    "התחרות ה-25 תתקיים בירוואן, אחרי הזכייה של נארה עם BOO! ב-2026. ארמניה מארחת בפעם השלישית, אחרי 2011 ו-2022.",
+    "The 25th contest will be held in Yerevan after Naré's win with BOO! in 2026. It is Armenia's third time as host, after 2011 and 2022."
+   ],
+   "facts": [
+    [
+     "היום המדויק והאולם עוד לא פורסמו.",
+     "The exact day and the venue have not been announced."
+    ],
+    [
+     "שמונה מדינות אישרו עד עכשיו. הרשימה הרשמית תתפרסם בהמשך.",
+     "Eight countries have confirmed so far. The official list will come later."
+    ],
+    [
+     "פולין תבחר את הנציג שלה ב-8 במאי 2027.",
+     "Poland will choose its act on 8 May 2027."
+    ],
+    [
+     "ישראל הודיעה שלא תשתתף.",
+     "Israel has said it will not take part."
+    ]
+   ],
+   "entries": [
+    {
+     "c": "al"
+    },
+    {
+     "c": "am"
+    },
+    {
+     "c": "ge"
+    },
+    {
+     "c": "nl"
+    },
+    {
+     "c": "mk"
+    },
+    {
+     "c": "pl",
+     "d": "8 May 2027"
+    },
+    {
+     "c": "sm"
+    },
+    {
+     "c": "es"
+    }
+   ],
+   "out": [
+    "au",
+    "at",
+    "be",
+    "ba",
+    "cz",
+    "dk",
+    "fi",
+    "de",
+    "is",
+    "il",
+    "lv",
+    "lt",
+    "lu",
+    "no",
+    "si",
+    "se",
+    "ch",
+    "gb-wls"
+   ],
+   "src": [
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Junior_Eurovision_Song_Contest_2027"
+    ],
+    [
+     "Eurovoix",
+     "https://eurovoix.com/2026/12/18/yerevan-to-host-junior-eurovision-2027/"
+    ]
+   ],
+   "more": [
+    [
+     "איך נבחרה ירוואן",
+     "How Yerevan was chosen"
+    ],
+    [
+     "באירוויזיון הילדים הזכייה לא מחייבת לארח, אבל מאז 2019 הזוכה מקבלת זכות ראשונה. הטלוויזיה הציבורית של ארמניה הודיעה על כוונתה ב-29 בנובמבר 2026, באירוע לכבוד 70 שנה לרשת, והאיגוד אישר את ירוואן ב-18 בדצמבר.",
+     "A Junior Eurovision win does not oblige a country to host, but since 2019 the winner has had first refusal. Armenian public television announced its plan on 29 November 2026, at an event for its 70th anniversary, and the EBU confirmed Yerevan on 18 December."
+    ]
+   ],
+   "photos": [
+    [
+     "Yerevan",
+     "ירוואן והר אררט",
+     "Yerevan and Mount Ararat"
+    ],
+    [
+     "Karen Demirchyan Complex",
+     "האולם שבו נערכו התחרויות של 2011 ו-2022. האולם של 2027 עוד לא נבחר",
+     "Venue of the 2011 and 2022 contests. The 2027 venue has not been chosen"
+    ]
+   ]
+  },
+  {
+   "k": "asia",
+   "path": "asia/2027/",
+   "decade": 1990,
+   "tentative": true,
+   "name": [
+    "אירוויזיון אסיה 2027",
+    "Eurovision Asia 2027"
+   ],
+   "past": "asia/",
+   "host": null,
+   "place": null,
+   "venue": null,
+   "broadcaster": null,
+   "month": null,
+   "text": [
+    "המארגנים מדברים על מהדורה שנייה, אבל עוד לא הכריזו עליה רשמית. אין עדיין עיר, תאריך או רשימת משתתפות.",
+    "The organisers are talking about a second edition but have not formally announced one. There is no city, date or list of entrants yet."
+   ],
+   "facts": [
+    [
+     "הזוכה לא מארחת אוטומטית: העיר תיבחר במכרז.",
+     "The winner does not host automatically: the city will be chosen through bidding."
+    ],
+    [
+     "לפי המפיק אסף בלכר, 16 עד 17 מדינות הביעו עניין.",
+     "Producer Assaf Blecher says 16 to 17 countries have shown interest."
+    ],
+    [
+     "לפי דיווחים, בין המתעניינות: סין, הונג קונג, יפן, קזחסטן וטאיוואן. אף אחת מהן לא אישרה.",
+     "China, Hong Kong, Japan, Kazakhstan and Taiwan are reported to be in talks. None has confirmed."
+    ],
+    [
+     "גוף שידור לא יכול להתחרות באירוויזיון ובאירוויזיון אסיה באותה שנה, ולכן ישראל לא תוכל להשתתף בשתיהן.",
+     "A broadcaster cannot enter both Eurovision and Eurovision Asia in the same year, so Israel could not do both."
+    ],
+    [
+     "Carmelle, הזוכה הראשונה, תופיע באירוויזיון בבורגס.",
+     "Carmelle, the first winner, is due to perform at Eurovision in Burgas."
+    ]
+   ],
+   "entries": [],
+   "out": [],
+   "src": [
+    [
+     "Eurovoix",
+     "https://eurovoix.com/2026/11/14/eurovision-asia-2027-what-do-we-know-already/"
+    ]
+   ],
+   "more": [
+    [
+     "מה עוד פתוח",
+     "What is still open"
+    ],
+    [
+     "המפיק אסף בלכר אומר שהשיחות עם גופי שידור נמשכות. מרטין גרין, מנהל האירוויזיון, אמר שהמטרה היא לגדול בהדרגה משנה לשנה. מועד המכרז לעיר המארחת לא פורסם.",
+     "Producer Assaf Blecher says talks with broadcasters are continuing. Martin Green, director of the Eurovision Song Contest, said the aim is to grow gradually from year to year. No date has been given for the host city bidding."
+    ]
+   ],
+   "photos": [
+    [
+     "Carmelle Collado",
+     "Carmelle, הזוכה של 2026",
+     "Carmelle, the 2026 winner"
+    ],
+    [
+     "Bangkok",
+     "בנגקוק, המארחת של 2026",
+     "Bangkok, host of 2026"
+    ]
+   ]
+  }
+ ],
+ "abu": {
+  "place": [
+   "שנגחאי, סין",
+   "Shanghai, China"
+  ]
+ },
+ "escOut": [
+  {
+   "c": "ie",
+   "t": [
+    "מחרימה בגלל השתתפות ישראל",
+    "Boycotting over Israel's participation"
+   ]
+  },
+  {
+   "c": "nl",
+   "t": [
+    "מחרימה בגלל השתתפות ישראל",
+    "Boycotting over Israel's participation"
+   ]
+  },
+  {
+   "c": "es",
+   "t": [
+    "מחרימה בגלל השתתפות ישראל",
+    "Boycotting over Israel's participation"
+   ]
+  },
+  {
+   "c": "is",
+   "t": [
+    "הנהלת RÚV הצביעה בעד החרמה, אבל הרשת אמרה שעוד לא החליטה סופית",
+    "RÚV's board voted to boycott, but the broadcaster said it had not made a final decision"
+   ]
+  },
+  {
+   "c": "si",
+   "t": [
+    "עוד לא החליטה. אין תקציב להשתתפות בטיוטת התוכנית של RTVSLO",
+    "Undecided. RTVSLO's draft plan has no budget for taking part"
+   ]
+  },
+  {
+   "c": "hu",
+   "t": [
+    "עוד לא החליטה",
+    "Undecided"
+   ]
+  },
+  {
+   "c": "cz",
+   "t": [
+    "פרשה מסיבות תקציב",
+    "Withdrew over its budget"
+   ]
+  },
+  {
+   "c": "ad",
+   "t": [
+    "אישרה שלא תשתתף",
+    "Confirmed it will not take part"
+   ]
+  },
+  {
+   "c": "ba",
+   "t": [
+    "אישרה שלא תשתתף",
+    "Confirmed it will not take part"
+   ]
+  }
+ ]
+}

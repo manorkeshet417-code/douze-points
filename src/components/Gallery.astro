@@ -1,0 +1,9 @@
+---
+import Photo from './Photo.astro';
+import type { Photo as P } from '../lib/images';
+import type { Lang } from '../lib/i18n';
+interface Props { lang: Lang; items: { p: P; alt: string; caption: string; link?: string }[] }
+const { lang, items } = Astro.props;
+---
+<ul class="gal">{items.map((i) => <li><Photo lang={lang} {...i} /></li>)}</ul>
+<style> .gal { columns: 14rem; column-gap: 1.25rem; } li { break-inside: avoid; margin-bottom: 1.5rem; } @media (max-width: 46rem) { .gal { columns: 2 9rem; column-gap: .9rem; } } </style>

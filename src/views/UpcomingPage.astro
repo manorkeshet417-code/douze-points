@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Countdown from '../components/Countdown.astro';
+import Tag from '../components/Tag.astro';
+import NewsList from '../components/NewsList.astro';
+import Photo from '../components/Photo.astro';
+import Rows from '../components/Rows.astro';
+import Board from '../components/Board.astro';
+import SongList from '../components/SongList.astro';
+import { photo } from '../lib/images';
+import { familyTables } from '../lib/more';
+import { inSeries } from '../lib/data';
+import { summary, songsOf, allSongs, won } from '../lib/stats';
+import { u } from '../lib/copy';
+import data from '../data/upcoming.json';
+import updated from '../data/updated.json';
+import news from '../data/news.json';
+import { looseDate } from '../lib/more';
+import { t, href, countryName, formatDate, type Lang } from '../lib/i18n';
+import { v } from '../lib/copy2';
+interface Props { lang: Lang; k: 'junior' | 'asia' | 'musicians' }
+const { lang, k } = Astro.props;
+const c = data.contests.find((x) => x.k === k)!;
+const i = lang === 'he' ? 0 : 1, m = v[lang], s = t[lang];
+const byName = (a: string, b: string) => countryName(lang, a).localeCompare(countryName(lang, b), lang);
+const when = c.date ? formatDate(lang, c.date) : c.month ? looseDate(lang, c.month) : m.unknown;
+const facts: [string, string][] = [[m.when, when], [m.where, c.place?.[i] ?? m.unknown], [s.venue, c.venue?.[i] ?? m.unknown], [s.broadcaster, c.broadcaster ?? m.unknown]];
+const w = u[lang];
+const last = k === 'musicians' ? undefined : inSeries[k].at(-1)!;
+// Past record of everyone who has confirmed.
+const music = familyTables.musicians.rows;
+const record = [...c.entries].map((e) => {
+  if (k === 'musicians') { const wins = music.filter((r) => r.country === e.c); return { id: e.c, cells: [wins.length, wins.map((r) => r.year).join(', ') || '–'] }; }
+  const x = summary(e.c, 'junior'); return { id: e.c, cells: [x.all.length, x.wins.length, x.best ?? '–', x.latest ?? '–'] };
+}).sort((a, b) => Number(b.cells[k === 'musicians' ? 0 : 1]) - Number(a.cells[k === 'musicians' ? 0 : 1]) || Number(b.cells[0]) - Number(a.cells[0]) || byName(a.id, b.id));
+const heads = k === 'musicians' ? [w.wins, lang === 'he' ? 'שנות הזכייה' : 'Winning years'] : [w.appearances, w.wins, w.best, lang === 'he' ? 'הופעה אחרונה' : 'Last entered'];
+const hostSongs = k === 'junior' ? [...songsOf('am', 'junior')].reverse() : [];
+const champs = k === 'junior' ? allSongs.filter((x) => x.c.series === 'junior' && won(x)).reverse().slice(0, 10) : [];
+const urls: string[] = c.src.map((x) => x[1]);
+const own = news.filter((n) => urls.includes(n.src[1]) || (k === 'asia' && n.tag === 'ph') || (k === 'junior' && n.tag === 'am'));
+---
+<Base lang={lang} title={`${c.name[i]} | ${s.site}`} description={c.text[i]} path={c.path}>
+  <PageHead title={c.name[i]} text={c.text[i]} decade={c.decade}>{c.date && <Countdown lang={lang} date={c.date} />}{c.tentative && <p><b>{m.notOfficial}</b></p>}</PageHead>
+  <section><div class="wrap two"><dl>{facts.map(([a, b]) => <div><dt>{a}</dt><dd><bdi>{b}</bdi></dd></div>)}</dl>
+    <div><h2>{m.know}</h2><ul class="facts">{c.facts.map((f) => <li>{f[i]}</li>)}</ul></div></div></section>
+  <section><div class="wrap"><div class="more"><div><h2>{c.more[0][i]}</h2><p class="big">{c.more[1][i]}</p></div>
+    <div class="ps">{c.photos.filter(([x]) => photo(x)).map((x) => <Photo lang={lang} p={photo(x[0])!} alt={x[i + 1]} caption={x[i + 1]} />)}</div></div></div></section>
+  {c.entries.length > 0 && <section><div class="wrap"><h2>{m.confirmed}</h2><p class="muted">{m.updated}{formatDate(lang, updated.at)}</p>
+    <ul class="who">{[...c.entries].sort((a, b) => byName(a.c, b.c)).map((e) => <li><Tag lang={lang} id={e.c} /><span>{'a' in e && e.a ? <b><bdi>{e.a}</bdi></b> : 'd' in e && e.d ? <>{m.pending}: {looseDate(lang, e.d)}</> : <span class="muted">{m.tba}</span>}</span></li>)}</ul>
+    <h3>{m.notIn}</h3><p class="out">{[...c.out].sort(byName).map((x) => <Tag lang={lang} id={x} />)}</p></div></section>}
+  {record.length > 0 && <section><div class="wrap"><h2>{m.recordT}</h2><p class="muted">{m.recordText}</p><div class="tb"><table><thead><tr><th scope="col">{s.country}</th>{heads.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+    <tbody>{record.map((r) => <tr><th scope="row"><Tag lang={lang} id={r.id} /></th>{r.cells.map((x) => <td class="num">{x}</td>)}</tr>)}</tbody></table></div></div></section>}
+  {last && <section><div class="wrap"><h2>{m.lastRes}</h2><Board lang={lang} contest={last} round={last.rounds.final!} limit={k === 'asia' ? undefined : 10} caption={m.lastRes} /><p class="links"><a href={href(lang, `${k}/2026/`)}>{m.results}</a></p></div></section>}
+  {hostSongs.length > 0 && <section><div class="wrap"><h2>{m.hostPast}</h2><SongList lang={lang} list={hostSongs} /></div></section>}
+  {champs.length > 0 && <section><div class="wrap"><h2>{m.winnersT}</h2><SongList lang={lang} list={champs} value={(x) => `${x.final!.points} ${s.points}`} /></div></section>}
+  {k === 'musicians' && <section><div class="wrap"><h2>{m.winnersT}</h2><Rows lang={lang} rows={[...music].reverse().slice(0, 12)} labels={{ song: m.col.piece }} /></div></section>}
+  {own.length > 0 && <section><div class="wrap"><h2>{m.news}</h2><NewsList lang={lang} items={own} /></div></section>}
+  <section><div class="wrap"><p class="links"><a href={href(lang, c.past)}>{m.pastEd}</a><a href={href(lang, 'upcoming/')}>{m.upTitle}</a>{c.src.map(([n, u]) => <span>{m.src}: <a href={u} rel="noopener">{n}</a></span>)}</p></div></section>
+</Base>
+<style> .more { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 5vw, 4rem); } .big { font-size: 1.12rem; line-height: 1.7; max-width: 60ch; } .ps { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; } .tb { overflow-x: auto; margin-top: 1rem; } table { width: 100%; border-collapse: collapse; background: var(--card); } th, td { text-align: start; padding: .55rem .8rem; border-bottom: 1px solid var(--line); } thead th { color: var(--ink-2); font-size: .9rem; } @media (max-width: 60rem) { .more { grid-template-columns: minmax(0, 1fr); } }
+  section + section { border-top: 1px solid var(--line); } h2 { margin-bottom: .75rem; } h3 { font: 600 1.15rem/1.4 var(--body); margin-block: 2rem .6rem; } .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2.5rem 4rem; } dl div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding-block: .7rem; border-bottom: 1px solid var(--line); } dt { color: var(--ink-2); } dd { font-weight: 600; } .facts li { padding-block: .55rem; border-bottom: 1px solid var(--line); }
+  .who { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 0 2.5rem; margin-top: 1rem; } .who li { display: flex; justify-content: space-between; gap: 1rem; padding-block: .6rem; border-bottom: 1px solid var(--line); } .who li > span:last-child { text-align: end; } .out { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; } .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-weight: 600; } </style>

@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import Board from '../../components/Board.astro';
+import { contests, countries, winners, decade } from '../../lib/data';
+import Tag from '../../components/Tag.astro';
+import { u } from '../../lib/copy';
+import { v } from '../../lib/copy2';
+import { junior, asia, contestPath } from '../../lib/data';
+import { seriesName } from '../../lib/i18n';
+import Photo from '../../components/Photo.astro';
+import { photo, artistPhoto } from '../../lib/images';
+import NewsList from '../../components/NewsList.astro';
+import news from '../../data/news.json';
+import { songs, songOf } from '../../lib/stats';
+import { t, href, langPaths, countryName, cityName, artistName, songName, formatDate, type Lang } from '../../lib/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const s = t[lang];
+const last = contests.filter((c) => !c.cancelled).at(-1)!;
+const w = winners(last)[0];
+const next = { year: 2027, city: 'Burgas', country: 'bg', date: '2027-05-15' };
+const decades = [...new Set(contests.map((c) => decade(c.year)))].reverse();
+const tally = countries.map((c) => ({ ...c, wins: contests.filter((x) => winners(x).some((r) => r.e.country === c.id)).length }))
+  .filter((c) => c.wins > 1).sort((a, b) => b.wins - a.wins || a[lang].localeCompare(b[lang], lang));
+const m = u[lang], x = v[lang];
+const sisters = [junior.at(-1)!, asia.at(-1)!].map((c) => ({ c, w: winners(c)[0] }));
+const votes = contests.reduce((a, c) => a + Object.values(c.rounds).reduce((b, r) => b + Object.values(r!.votes).reduce((d, v) => d + Object.values(v!).reduce((f, g) => f + Object.keys(g).length, 0), 0), 0), 0);
+const n = (x: number) => x.toLocaleString('en-US');
+const heroPic = artistPhoto(w.e);
+const nextPic = photo('Burgas');
+const levels = [...new Set(tally.map((c) => c.wins))];
+---
+<Base lang={lang} title={`${s.site} | ${s.tagline}`} description={s.tagline}>
+  <div class="hero">
+    <div class="wrap">
+      <div class="lead">
+        <h1>{s.tagline}</h1>
+        <p class="who"><img class="flag" src={`${import.meta.env.BASE_URL}flags/${w.e.country}.svg`} alt="" width="28" height="21" />
+          <span>{s.winnerOf} {last.year}: <bdi><b>{artistName(lang, w.e)}</b></bdi>, <a href={href(lang, songOf(last, w.entry).path)}><bdi>{songName(lang, w.e)}</bdi></a> ({countryName(lang, w.e.country)})</span></p>
+        <p class="next">{s.next}: <a href={href(lang, '2027/')}><b>{cityName(lang, next.city)} {next.year}</b></a>. {s.nextDate}: {formatDate(lang, next.date)}</p>
+        <div class="pics">{heroPic && <Photo lang={lang} p={heroPic} alt={artistName(lang, w.e)} caption={`${artistName(lang, w.e)}, ${last.year}`} link={href(lang, songOf(last, w.entry).path)} eager />}{nextPic && <Photo lang={lang} p={nextPic} alt={cityName(lang, 'Burgas')} caption={`${cityName(lang, 'Burgas')}, 2027`} link={href(lang, '2027/')} eager />}</div>
+      </div>
+      <div class="board">
+        <h2>{cityName(lang, last.city!)} {last.year}</h2>
+        <Board lang={lang} contest={last} round={last.rounds.final!} limit={8} caption={`${s.contest} ${last.year}`} />
+        <a class="more" href={href(lang, `${last.year}/`)}>{s.full}</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="now"><div class="wrap">
+    <div><h2>{x.news}</h2><NewsList lang={lang} items={news.slice(0, 4)} short /><p class="go"><a href={href(lang, 'news/')}>{x.allNews}</a></p></div>
+    <div>{sisters.map(({ c, w }) => <div class="sis" data-decade={c.series === 'junior' ? 2000 : 1990}><h2><a href={href(lang, `${c.series}/`)}>{seriesName(lang, c.series)}</a></h2><p>{s.winnerOf} {c.year}: <b>{countryName(lang, w.e.country)}</b></p><p><a href={href(lang, songOf(c, w.entry).path)}><bdi>{songName(lang, w.e)}</bdi></a>, <bdi>{artistName(lang, w.e)}</bdi></p><p><a href={href(lang, contestPath(c))}>{s.full}</a></p></div>)}
+      <p class="go"><a href={href(lang, 'upcoming/')}>{x.upTitle}</a><a href={href(lang, 'contests/')}>{x.familyTitle}</a><a href={href(lang, 'national/')}>{x.national}</a><a href={href(lang, 'gallery/')}>{x.gallery}</a><a href={href(lang, 'quiz/')}>{x.quiz}</a></p></div>
+  </div></section>
+
+  <section id="years"><div class="wrap">
+    <h2>{s.allTitle}</h2><p class="muted intro">{s.allText}</p>
+    {decades.map((d) => (
+      <div class="row" data-decade={d}>
+        <h3 class="num">{d}</h3>
+        <ul>{contests.filter((c) => decade(c.year) === d).map((c) => (
+          <li><a href={href(lang, `${c.year}/`)} class:list={{ off: c.cancelled }}>
+            <span class="y num">{c.year}</span>
+            <span class="flags">{c.cancelled ? <small>{s.cancelled}</small> : winners(c).map((r) => <img class="flag" src={`${import.meta.env.BASE_URL}flags/${r.e.country}.svg`} alt={countryName(lang, r.e.country)} title={countryName(lang, r.e.country)} width="28" height="21" loading="lazy" />)}</span>
+          </a></li>))}</ul>
+      </div>))}
+  </div></section>
+
+  <section class="explore"><div class="wrap"><h2>{m.explore}</h2>
+    <ul>
+      <li><a href={href(lang, 'search/')}><b class="num">{n(songs.length)}</b><span>{m.exSongs}</span></a></li>
+      <li><a href={href(lang, 'countries/')}><b class="num">{countries.length}</b><span>{m.exCountries}</span></a></li>
+      <li><a href={href(lang, `${last.year}/#final`)}><b class="num">{n(votes)}</b><span>{m.exVotes}</span></a></li>
+      <li><a href={href(lang, 'records/')}><b>{m.stats}</b><span>{m.exStats}</span></a></li>
+    </ul></div></section>
+
+  <section class="tally"><div class="wrap">
+    <h2>{s.most}</h2>
+    <ul>{levels.map((n) => (
+      <li><span class="n num">{n}<span class="vh"> {s.wins}</span></span>
+        <span class="cs">{tally.filter((c) => c.wins === n).map((c) => <Tag lang={lang} id={c.id} />)}</span></li>))}</ul>
+  </div></section>
+</Base>
+<style>
+  .hero { background: var(--gold); color: var(--on-hue); padding-block: clamp(2rem, 5vw, 4rem); }
+  .hero .wrap { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  h1 { font-size: clamp(3.6rem, 8.5vw, 7rem); line-height: .84; }
+  .who { display: flex; gap: .7rem; margin-top: 1.75rem; font-size: 1.1rem; } .who .flag { margin-top: .25rem; }
+  .next { margin-top: .75rem; } .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 26rem; margin-top: 1.5rem; }
+  .board { background: var(--card); color: var(--ink); padding: 1.25rem; border-radius: 10px; min-width: 0; }
+  .board h2 { font-size: 2.4rem; margin-bottom: .5rem; }
+  .more { display: inline-block; margin-top: 1rem; font-weight: 600; }
+  .intro { margin: .6rem 0 2rem; }
+  .row { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: center; padding-block: .4rem; }
+  .row h3 { font: 600 1.6rem/1 var(--body); }
+  .row ul { display: grid; grid-template-columns: repeat(10, 1fr); gap: .4rem; }
+  .row li a { display: grid; gap: .35rem; align-content: space-between; justify-items: center; height: 100%; min-height: 5rem; padding: .6rem .3rem .7rem; background: var(--hue); color: var(--on-hue); text-decoration: none; border-radius: 6px; }
+  .row li a:hover { outline: 3px solid var(--ink); }
+  .y { font-weight: 600; font-size: 1.15rem; line-height: 1; }
+  .flags { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; } .flags:has(img + img) .flag { width: 1.25rem; }
+  .row li a.off { background: var(--chip); color: var(--ink-2); }
+  .tally { background: var(--card); border-top: 1px solid var(--line); }
+  .tally ul { margin-top: 1.25rem; }
+  .tally li { display: grid; grid-template-columns: 4rem 1fr; align-items: center; border-top: 1px solid var(--line); padding-block: .7rem; }
+  .n { font: 700 3rem/1 var(--display); color: var(--jury); }
+  .cs { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; } .who a, .next a { color: inherit; }
+  .now { border-bottom: 1px solid var(--line); } .now .wrap { display: grid; grid-template-columns: 6fr 5fr; gap: 2.5rem clamp(2rem, 6vw, 5rem); } .sis { background: var(--hue); color: var(--on-hue); padding: 1.4rem; border-radius: 10px; margin-bottom: 1rem; } .sis a { color: inherit; } .sis h2 { font-size: 2.6rem; margin-bottom: .4rem; } .sis h2 a { text-decoration: none; } .go { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; font-weight: 600; } @media (max-width: 60rem) { .now .wrap { grid-template-columns: minmax(0, 1fr); } }
+  .explore { border-top: 1px solid var(--line); } .explore ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.5rem 2.5rem; margin-top: 1.25rem; } .explore a { color: inherit; text-decoration: none; display: block; } .explore a:hover span { text-decoration: underline; } .explore b { display: block; font-size: 2rem; line-height: 1.3; color: var(--jury); }
+  @media (max-width: 60rem) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 46rem) { .row { grid-template-columns: 1fr; gap: .3rem; margin-bottom: 1rem; } .row ul { grid-template-columns: repeat(5, 1fr); } .board { padding: 1rem .6rem; } }
+</style>

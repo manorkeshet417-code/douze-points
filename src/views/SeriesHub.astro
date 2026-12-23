@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Board from '../components/Board.astro';
+import Tag from '../components/Tag.astro';
+import SongList from '../components/SongList.astro';
+import Gallery from '../components/Gallery.astro';
+import { artistPhoto } from '../lib/images';
+import { inSeries, winners, contestPath } from '../lib/data';
+import { allSongs, songOf, tableOf } from '../lib/stats';
+import { t, href, seriesName, countryName, cityName, songName, artistName, type Lang } from '../lib/i18n';
+import { v } from '../lib/copy2';
+interface Props { lang: Lang; series: 'junior' | 'asia' }
+const { lang, series } = Astro.props;
+const m = v[lang], s = t[lang];
+const list = inSeries[series], last = list.at(-1)!;
+const name = seriesName(lang, series), text = m[`${series}Text`];
+const mine = allSongs.filter((x) => x.c.series === series);
+const at = (rows: typeof mine, p: number) => rows.filter((x) => x.final?.place === p).length;
+const table = tableOf(series).map((c) => ({ ...c, p: [1, 2, 3].map((n) => at(c.all, n)) })).sort((a, b) => b.p[0] - a.p[0] || b.p[1] - a.p[1] || b.p[2] - a.p[2] || b.all.length - a.all.length);
+const top = [...mine].sort((a, b) => (b.final?.points ?? 0) - (a.final?.points ?? 0)).slice(0, 10);
+const faces = [...list].reverse().flatMap((c) => winners(c).map((w) => ({ c, w, p: artistPhoto(w.e) }))).filter((x) => x.p).map(({ c, w, p }) => ({ p: p!, alt: artistName(lang, w.e), caption: `${artistName(lang, w.e)}, ${countryName(lang, w.e.country)} ${c.year}`, link: href(lang, songOf(c, w.entry).path) }));
+const key = (x: (typeof mine)[number]) => x.e.artistWiki ?? x.e.artist;
+const grown = new Set(allSongs.filter((x) => x.c.series === 'main').map(key));
+const alumni = series === 'junior' ? allSongs.filter((x) => grown.has(key(x)) && mine.some((y) => key(y) === key(x))).sort((a, b) => key(a).localeCompare(key(b)) || a.c.year - b.c.year) : [];
+---
+<Base lang={lang} title={`${name} | ${s.site}`} description={text} path={`${series}/`} source={last.source}>
+  <PageHead title={name} text={text} decade={series === 'junior' ? 2000 : 1990}><p>{series === 'junior' ? m.nextJunior : m.nextAsia} <a href={href(lang, `${series}/2027/`)}>2027</a></p></PageHead>
+  <section><div class="wrap"><h2>{cityName(lang, last.city!)} {last.year}</h2>
+    <div class="gap"><Board lang={lang} contest={last} round={last.rounds.final!} limit={series === 'asia' ? undefined : 8} caption={`${name} ${last.year}`} /></div>
+    <p class="all"><a href={href(lang, contestPath(last))}>{m.results}</a></p></div></section>
+  {list.length > 1 && <section><div class="wrap"><h2>{m.editions}</h2>
+    <ul class="eds">{[...list].reverse().map((c) => { const w = winners(c)[0]; return <li><a href={href(lang, contestPath(c))}><b class="num">{c.year}</b><img class="flag" src={`${import.meta.env.BASE_URL}flags/${w.e.country}.svg`} alt="" width="28" height="21" loading="lazy" />
+      <span><strong>{countryName(lang, w.e.country)}</strong><bdi>{songName(lang, w.e)}</bdi> <span class="muted"><bdi>{artistName(lang, w.e)}</bdi></span></span><span class="muted c">{cityName(lang, c.city!)}</span></a></li>; })}</ul></div></section>}
+  {faces.length > 0 && <section><div class="wrap"><h2>{m.photos}</h2><Gallery lang={lang} items={faces} /></div></section>}
+  <section><div class="wrap"><h2>{m.medals}</h2><div class="scroll gap" tabindex="0" role="region" aria-label={m.medals}><table>
+    <thead><tr><th scope="col">{s.country}</th><th scope="col">{m.firsts}</th><th scope="col">{m.seconds}</th><th scope="col">{m.thirds}</th><th scope="col">{m.best}</th><th scope="col">{m.entries}</th></tr></thead>
+    <tbody>{table.map((c) => <tr><th scope="row"><Tag lang={lang} id={c.id} /></th>{c.p.map((n, i) => <td class:list={['num', { g: i === 0 && n > 0 }]}>{n || '–'}</td>)}<td class="num">{c.best ?? '–'}</td><td class="num">{c.all.length}</td></tr>)}</tbody></table></div></div></section>
+  {alumni.length > 0 && <section><div class="wrap"><h2>{m.alumni}</h2><p class="muted gap">{m.alumniText}</p><SongList lang={lang} list={alumni} tag /></div></section>}
+  {series === 'junior' && <section><div class="wrap"><h2>{m.top}</h2><SongList lang={lang} list={top} value={(x) => `${x.final!.points} ${s.points}`} /></div></section>}
+</Base>
+<style>
+  section + section { border-top: 1px solid var(--line); } .gap { margin-block: 1rem; } .all { font-weight: 600; } h2 { margin-bottom: .6rem; }
+  .eds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 32rem), 1fr)); gap: 0 2.5rem; } .eds a { display: grid; grid-template-columns: 3.2rem auto 1fr auto; gap: .8rem; align-items: center; padding: .65rem .3rem; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; height: 100%; } .eds a:hover { background: var(--card); } .eds strong { display: block; }
+  .scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; background: var(--card); } th, td { padding: .55rem .8rem; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; } tr > :first-child { text-align: start; font-weight: 600; } thead th { font-size: .9rem; color: var(--ink-2); } .g { background: var(--gold); color: var(--on-hue); font-weight: 600; }
+  @media (max-width: 46rem) { .eds .c { display: none; } th, td { padding: .5rem .45rem; } }
+</style>

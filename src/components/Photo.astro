@@ -1,0 +1,20 @@
+---
+// A photo with its credit. The licences ask for author, licence and source, so the caption is not optional.
+import type { Photo } from '../lib/images';
+import type { Lang } from '../lib/i18n';
+interface Props { lang: Lang; p: Photo; alt: string; caption?: string; link?: string; eager?: boolean }
+const { lang, p, alt, caption, link, eager } = Astro.props;
+const free = /^(public domain|no restrictions|cc0)/i.test(p.lic);
+const lic = lang === 'he' && /public domain|no restrictions/i.test(p.lic) ? 'נחלת הכלל' : p.lic;
+const img = { src: `${import.meta.env.BASE_URL}img/${p.src}`, width: p.w, height: p.h, alt, loading: eager ? 'eager' : 'lazy', decoding: 'async' } as const;
+---
+<figure class="photo">
+  {link ? <a class="im" href={link}><img {...img} /></a> : <img {...img} />}
+  <figcaption>{caption && <b>{link ? <a href={link}>{caption}</a> : caption}</b>}
+    <small>{p.by && <>{lang === 'he' ? 'צילום' : 'Photo'}: <bdi>{p.by}</bdi>, </>}{p.licUrl && !free ? <a href={p.licUrl} rel="noopener license"><bdi>{lic}</bdi></a> : <bdi>{lic}</bdi>}, <a href={p.page} rel="noopener">{lang === 'he' ? 'ויקישיתוף' : 'Commons'}</a></small></figcaption>
+</figure>
+<style>
+  .photo { margin: 0; min-width: 0; } .photo img { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--chip); }
+  .im { display: block; } .im:hover img { outline: 3px solid var(--ink); }
+  figcaption { margin-top: .45rem; line-height: 1.35; } figcaption b { display: block; } figcaption b a { color: inherit; } small { font-size: .78rem; opacity: .85; overflow-wrap: anywhere; } small a { color: inherit; white-space: nowrap; }
+</style>

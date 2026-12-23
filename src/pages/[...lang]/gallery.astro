@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Gallery from '../../components/Gallery.astro';
+import { contests, decade, winners } from '../../lib/data';
+import { songOf } from '../../lib/stats';
+import { artistPhoto } from '../../lib/images';
+import { t, href, langPaths, countryName, artistName, type Lang } from '../../lib/i18n';
+import { v } from '../../lib/copy2';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const m = v[lang], s = t[lang];
+const all = [...contests].reverse().flatMap((c) => winners(c).map((w) => ({ c, w, p: artistPhoto(w.e) }))).filter((x) => x.p);
+const decades = [...new Set(all.map((x) => decade(x.c.year)))];
+---
+<Base lang={lang} title={`${m.gallery} | ${s.site}`} description={m.galleryText} path="gallery/">
+  <PageHead title={m.gallery} text={m.galleryText} decade={1980} />
+  {decades.map((d) => <section><div class="wrap"><h2 class="num">{d}</h2><Gallery lang={lang} items={all.filter((x) => decade(x.c.year) === d).map(({ c, w, p }) => ({ p: p!, alt: artistName(lang, w.e), caption: `${artistName(lang, w.e)}, ${countryName(lang, w.e.country)} ${c.year}`, link: href(lang, songOf(c, w.entry).path) }))} /></div></section>)}
+</Base>
+<style> section + section { border-top: 1px solid var(--line); } h2 { margin-bottom: 1rem; } </style>

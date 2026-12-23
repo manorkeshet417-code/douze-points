@@ -1,0 +1,97 @@
+---
+import { ranked, type Contest, type RoundData } from '../lib/data';
+import { t, countryName, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; contest: Contest; round: RoundData; id: string }
+const { lang, contest, round, id } = Astro.props;
+const s = t[lang];
+const types = (['all', 'jury', 'kids', 'expert', 'tele'] as const).filter((k) => round.votes[k]);
+const order = ranked(round);
+const cid = (entry: number) => contest.entries[entry].country;
+const voters = [...new Set(types.flatMap((k) => Object.keys(round.votes[k]!)))];
+// type -> voter -> receiver -> points
+const votes = Object.fromEntries(types.map((k) => [k, Object.fromEntries(Object.entries(round.votes[k]!).map(([v, m]) => [v, Object.fromEntries(Object.entries(m).map(([e, p]) => [cid(+e), p]))]))]));
+const everyone = [...new Set([...order.map((r) => cid(r.entry)), ...voters.filter((v) => v !== 'row')])];
+const names = Object.fromEntries([...everyone, ...voters].map((c) => [c, countryName(lang, c)]));
+const options = [...everyone].sort((a, b) => names[a].localeCompare(names[b], lang));
+const payload = JSON.stringify({ votes, names, s: { noneReceived: s.noneReceived, noneGave: s.noneGave, jury: s.jury, tele: s.tele, kids: s.kids, expert: s.expert } }).replace(/</g, '\\u003c');
+---
+<div class="voting">
+  <script type="application/json" set:html={payload} />
+  <div class="pick">
+    <label for={`pick-${id}`}>{s.choose}</label>
+    <select id={`pick-${id}`}>{options.map((c) => <option value={c} selected={c === cid(order[0].entry)}>{names[c]}</option>)}</select>
+  </div>
+  <div class="cols" aria-live="polite">
+    <div><h3>{s.received}</h3><ul data-list="received"></ul></div>
+    <div><h3>{s.gave}</h3><ul data-list="gave"></ul></div>
+  </div>
+  <details>
+    <summary>{s.matrix}</summary>
+    <p class="muted">{s.matrixHint}</p>
+    <div class="scroll" tabindex="0" role="region" aria-label={s.matrix}>
+      <table>
+        <thead><tr><th scope="col">{s.from}</th><th scope="col">{s.all}</th>
+          {voters.map((v) => <th scope="col" class="v"><span>{names[v]}</span></th>)}</tr></thead>
+        <tbody>{order.map((r) => <tr><th scope="row">{names[cid(r.entry)]}</th><td class="sum num">{r.points}</td>
+          {voters.map((v) => <td class:list={['num', { self: v === cid(r.entry) }]}>{types.map((k) => { const p = round.votes[k]![v]?.[r.entry]; return p ? <span class:list={[k, { top: p === 12 }]}>{p}</span> : null; })}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </details>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.voting').forEach((root) => {
+    const { votes, names, s } = JSON.parse(root.querySelector('script')!.textContent!);
+    const select = root.querySelector('select')!;
+    const types = Object.keys(votes);
+    const draw = (name: string, rows: [string, Record<string, number>][], empty: string) => {
+      const ul = root.querySelector(`[data-list=${name}]`)!;
+      const total = (m: Record<string, number>) => Object.values(m).reduce((a, b) => a + b, 0);
+      rows.sort((a, b) => total(b[1]) - total(a[1]));
+      ul.replaceChildren(...(rows.length ? rows.map(([c, m]) => {
+        const li = document.createElement('li');
+        if (/^[a-z-]+$/.test(c) && c !== 'row') { const f = new Image(28, 21); f.src = `${import.meta.env.BASE_URL}flags/${c}.svg`; f.alt = ''; f.className = 'flag'; li.append(f); }
+        const n = document.createElement('span'); n.className = 'name'; n.textContent = names[c]; li.append(n);
+        for (const k of types) if (m[k]) {
+          const b = document.createElement('b'); b.className = `${k}${m[k] === 12 ? ' top' : ''}`; b.textContent = String(m[k]);
+          if (k !== 'all') { b.title = s[k]; b.setAttribute('aria-label', `${s[k]}: ${m[k]}`); }
+          li.append(b);
+        }
+        return li;
+      }) : [Object.assign(document.createElement('li'), { textContent: empty, className: 'muted' })]));
+    };
+    const update = () => {
+      const c = select.value;
+      const got: Record<string, Record<string, number>> = {}, gave: typeof got = {};
+      for (const k of types) {
+        for (const [v, m] of Object.entries<Record<string, number>>(votes[k])) if (m[c]) (got[v] ??= {})[k] = m[c];
+        for (const [r, p] of Object.entries<number>(votes[k][c] ?? {})) (gave[r] ??= {})[k] = p;
+      }
+      draw('received', Object.entries(got), s.noneReceived);
+      draw('gave', Object.entries(gave), s.noneGave);
+    };
+    select.addEventListener('change', update);
+    update();
+  });
+</script>
+<style is:global>
+  .voting .pick { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem; }
+  .voting select { font: 600 1.05rem var(--body); color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 8px; padding: .6rem .8rem; min-width: 13rem; }
+  .voting .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .voting .cols h3 { font-size: 1.8rem; margin-bottom: .5rem; }
+  .voting .cols li { display: flex; align-items: center; gap: .65rem; min-height: 2.6rem; border-bottom: 1px solid var(--line); }
+  .voting .name { flex: 1; }
+  .voting b { font-weight: 600; line-height: 1; min-width: 2.1rem; text-align: center; padding: .35rem .3rem; border-radius: 6px; background: var(--chip); }
+  .voting b.jury { box-shadow: inset 0 -3px var(--jury); } .voting b.tele { box-shadow: inset 0 -3px var(--tele); }
+  .voting b.top { background: var(--gold); color: var(--on-hue); }
+  .voting details { margin-top: 2rem; } .voting summary { cursor: pointer; font-weight: 600; padding-block: .6rem; }
+  .voting .scroll { overflow: auto; max-height: 80vh; background: var(--card); border: 1px solid var(--line); margin-top: .75rem; }
+  .voting table { border-collapse: separate; border-spacing: 0; font-size: .85rem; }
+  .voting table :is(td, th) { padding: .3rem .4rem; text-align: center; border-bottom: 1px solid var(--line); min-width: 2.1rem; }
+  .voting thead th { position: sticky; top: 0; background: var(--card); vertical-align: bottom; z-index: 1; }
+  .voting .v span { writing-mode: vertical-rl; font-weight: 400; white-space: nowrap; }
+  .voting :is(tbody th, thead th:first-child) { position: sticky; inset-inline-start: 0; background: var(--card); text-align: start; white-space: nowrap; }
+  .voting thead th:first-child { z-index: 2; }
+  .voting .sum { font-weight: 600; } .voting .self { background: var(--chip); }
+  .voting td span { display: block; } .voting td span.jury { color: var(--jury); } .voting td span.tele { color: var(--tele); } .voting td span.top { font-weight: 600; text-decoration: underline; }
+  @media (max-width: 40rem) { .voting .cols { gap: 1rem; } .voting .cols .flag { width: 1.35rem; } .voting .cols li { gap: .4rem; font-size: .92rem; } }
+</style>

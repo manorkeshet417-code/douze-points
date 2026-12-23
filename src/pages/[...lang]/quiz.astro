@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { t, href, langPaths, langs, countryName, cityName, artistName, songName, formatDate, seriesName, type Lang } from '../../lib/i18n';
+import { v } from '../../lib/copy2';
+import { contests, winners } from '../../lib/data';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const m = v[lang], s = t[lang];
+// Years with a shared win are left out: every question must have one right answer.
+const data = contests.filter((c) => !c.cancelled && winners(c).length === 1).map((c) => { const w = winners(c)[0]; return { y: c.year, c: countryName(lang, w.e.country), s: songName(lang, w.e), city: cityName(lang, c.city!) }; });
+const payload = JSON.stringify({ data, m: { qWho: m.qWho, qSong: m.qSong, qYear: m.qYear, qCity: m.qCity, nextQ: m.nextQ, right: m.right, wrong: m.wrong, score: m.score, again: m.again, q: m.q } }).replace(/</g, '\\u003c');
+---
+<Base lang={lang} title={`${m.quizTitle} | ${s.site}`} description={m.quizText} path="quiz/">
+  <PageHead title={m.quizTitle} text={m.quizText} decade={2010} />
+  <section><div class="wrap" id="quiz"><script type="application/json" set:html={payload} /><noscript>{m.noJs}</noscript><div id="stage"><button type="button" class="go">{m.start}</button></div></div></section>
+</Base>
+<script>
+  type W = { y: number; c: string; s: string; city: string };
+  const { data, m } = JSON.parse(document.querySelector('#quiz script')!.textContent!) as { data: W[]; m: Record<string, string> };
+  const stage = document.getElementById('stage')!;
+  const fill = (s: string, o: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(o[k]));
+  const shuffle = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const el = (tag: string, text = '', cls = '') => Object.assign(document.createElement(tag), { textContent: text, className: cls });
+  const make = (w: W, i: number) => {
+    const others = (f: (x: W) => string | number, pool = data) => shuffle([...new Set(pool.map(f))].filter((x) => x !== f(w))).slice(0, 3);
+    const kind = i % 4;
+    if (kind === 0) return { q: fill(m.qWho, { y: w.y }), a: w.c, o: others((x) => x.c) };
+    if (kind === 1) return { q: fill(m.qSong, { s: w.s }), a: w.c, o: others((x) => x.c) };
+    // A song title and a country can win twice, but never the same pair, so the year is always unique.
+    if (kind === 2) return { q: fill(m.qYear, { c: w.c, s: w.s }), a: w.y, o: others((x) => x.y, data.filter((x) => Math.abs(x.y - w.y) <= 12)) };
+    return { q: fill(m.qCity, { y: w.y }), a: w.city, o: others((x) => x.city) };
+  };
+  const play = () => {
+    const qs = shuffle(data).slice(0, 10).map(make); let n = 0, score = 0;
+    const show = () => {
+      if (n === 10) { const h = el('h2', fill(m.score, { n: score })), b = el('button', m.again, 'go'); b.addEventListener('click', play); stage.replaceChildren(h, b); (b as HTMLButtonElement).focus(); return; }
+      const { q, a, o } = qs[n]; const h = el('h2', q); h.tabIndex = -1; const box = el('div', '', 'opts'), out = el('p', '', 'out'); out.setAttribute('role', 'status');
+      for (const x of shuffle([a, ...o])) { const b = el('button', String(x)) as HTMLButtonElement; b.type = 'button'; b.addEventListener('click', () => {
+        const ok = x === a; if (ok) score++;
+        box.querySelectorAll('button').forEach((k) => { k.disabled = true; if (k.textContent === String(a)) k.classList.add('ok'); }); if (!ok) b.classList.add('no');
+        out.textContent = ok ? m.right : fill(m.wrong, { a }); const nx = el('button', m.nextQ, 'go') as HTMLButtonElement; nx.addEventListener('click', () => { n++; show(); }); stage.append(nx); nx.focus();
+      }); box.append(b); }
+      stage.replaceChildren(el('p', fill(m.q, { n: n + 1 }), 'muted'), h, box, out); h.focus();
+    };
+    show();
+  };
+  stage.querySelector('button')!.addEventListener('click', play);
+</script>
+<style is:global> #stage { min-height: 24rem; } #stage h2 { margin-block: .3rem 1.25rem; outline: 0; } #stage button { font: 600 1.15rem var(--body); padding: .9rem 1.2rem; border-radius: 8px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; text-align: start; } #stage button.go { background: var(--ink); color: var(--ground); } #stage .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .8rem; max-width: 48rem; } #stage button:disabled { cursor: default; } #stage .ok { background: var(--gold); color: var(--on-hue); } #stage .no { text-decoration: line-through; opacity: .7; } #stage .out { min-height: 1.6em; margin-block: 1rem; font-weight: 600; font-size: 1.15rem; } </style>
