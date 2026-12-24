@@ -53,3 +53,7 @@ Adapted from English and Hebrew Wikipedia (CC BY-SA 4.0). Do not import eurovisi
 ### כתבות
 
 כל ידיעה ב-`src/data/news.json` היא גם עמוד כתבה ב-`/news/<id>/`. שדות: `id`, `date`, `cat` (main / national / junior / asia), `t` כותרת, `b` כותרת משנה, `body` פסקאות, `src` ו-`more` מקורות, `wiki` ו-`cap` תמונה וכיתוב. `breaking: true` מציג אותה כמבזק אדום במשך 48 שעות. `flag: true` מציג דגל במקום תמונה של נציג אחר מאותה מדינה.
+
+### עמודים אינטראקטיביים
+
+`/my-points/` (הניקוד שלי) ו-`/compare/` (מדינה מול מדינה) פועלים בדפדפן בלבד. הבחירות נשמרות במכשיר של הגולש ובקישור, ולא נשלחות לשום מקום. `rss.xml` ו-`sitemap.xml` נוצרים לבד בכל בנייה.

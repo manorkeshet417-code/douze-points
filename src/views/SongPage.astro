@@ -41,7 +41,7 @@ const facts: [string, string][] = [
   ...(pct != null ? [[m.share, `${Math.round(pct * 100)}%`] as [string, string]] : []),
 ];
 ---
-<Base lang={lang} title={`${name}, ${artist} | ${contest} ${c.year}`} description={`${name}, ${artist}. ${country}, ${contest} ${c.year}. ${status}.`} path={s.path} source={c.source}>
+<Base lang={lang} title={`${name}, ${artist} | ${contest} ${c.year}`} description={`${name}, ${artist}. ${country}, ${contest} ${c.year}. ${status}.`} path={s.path} source={c.source} image={pic?.src}>
   <header data-decade={decade(c.year)}><div class:list={['wrap', { pic }]}><div>
     <p class="crumb"><Tag lang={lang} id={e.country} /> <a href={href(lang, contestPath(c))}>{contest} {c.year}{c.city && !c.cancelled ? `, ${cityName(lang, c.city)}` : ''}</a></p>
     <h1><bdi>{name}</bdi></h1>

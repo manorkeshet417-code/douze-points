@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { t, href, langPaths, cityName, countryName, type Lang } from '../../lib/i18n';
+import { contests, countries } from '../../lib/data';
+import { v } from '../../lib/copy2';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const m = v[lang], s = t[lang];
+const years = [...contests].reverse();
+const names = Object.fromEntries(countries.map((c) => [c.id, countryName(lang, c.id)]));
+const words = { up: m.ptUp, down: m.ptDown, off: m.ptOff, real: m.ptReal, hits: m.ptHits, copied: m.copied, share: m.share, empty: m.ptEmpty, text: m.ptShareText, fail: m.ptFail };
+---
+<Base lang={lang} title={`${m.ptTitle} | ${s.site}`} description={m.ptText} path="my-points/">
+  <PageHead title={m.ptTitle} text={m.ptText} decade={2020} />
+  <section><div class="wrap" id="pts" data-src={href(lang, 'finals.json')} data-root={href(lang)} data-flags={`${import.meta.env.BASE_URL}flags/`} data-names={JSON.stringify(names)} data-words={JSON.stringify(words)}>
+    <div class="bar"><label for="yr">{m.ptYear}</label><select id="yr">{years.map((c) => <option value={c.year}>{c.year}, {cityName(lang, c.city ?? '')}{c.cancelled ? ` (${s.cancelled})` : ''}</option>)}</select></div>
+    <noscript>{m.noJs}</noscript>
+    <div class="cols">
+      <div class="mine"><h2>{m.ptMine}</h2><ol id="mine" aria-live="polite"></ol><p id="sum" class="sum"></p>
+        <div class="act"><button type="button" id="share" class="main">{m.share}</button><button type="button" id="show" aria-pressed="false">{m.ptShow}</button><button type="button" id="clear">{m.ptClear}</button></div></div>
+      <div><h2>{m.ptSongs}</h2><p class="muted">{m.ptHow}</p><ul id="all"></ul></div>
+    </div></div></section>
+</Base>
+<style is:global>
+  #pts .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font-weight: 600; } #pts select { font: 600 1.1rem var(--body); padding: .6rem .9rem; border-radius: 8px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); max-width: 100%; }
+  #pts .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4rem); margin-top: 2rem; align-items: start; } #pts .mine { position: sticky; top: 1rem; }
+  #mine { margin-top: 1rem; } #mine li { display: grid; grid-template-columns: 3.2rem 1.75rem minmax(0, 1fr) auto; align-items: center; gap: .75rem; min-height: 3.4rem; padding: .3rem .6rem; border-bottom: 1px solid var(--line); } #mine .p { font: 700 1.9rem/1 var(--display); text-align: center; } #mine li:first-child { background: var(--gold); color: #16133f; border-radius: 8px; } #mine li:first-child .muted { color: #45416f; } #mine .free { color: var(--ink-2); }
+  #pts .tt { min-width: 0; line-height: 1.3; } #pts .tt b, #pts .tt span { display: block; overflow-wrap: anywhere; } #pts .tt span { font-size: .9rem; } #pts .tt a { color: inherit; }
+  #pts .btns { display: flex; } #pts .btns button { width: 2.5rem; height: 2.75rem; border: 0; background: none; color: inherit; font-size: 1.1rem; cursor: pointer; border-radius: 6px; } #pts .btns button:hover { background: rgb(128 128 160 / .2); } #pts .btns button:disabled { opacity: .25; cursor: default; }
+  #all { margin-top: 1rem; } #all button { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) 2.6rem; align-items: center; gap: .75rem; width: 100%; min-height: 3.4rem; padding: .4rem .6rem; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; } #all button:hover { background: var(--card); } #all button[aria-pressed=true] { background: var(--chip); } #all .got { font: 700 1.6rem/1 var(--display); text-align: center; }
+  #pts .act { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; } #pts .act button { font: 600 1rem var(--body); min-height: 2.75rem; padding: .5rem 1.2rem; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; } #pts .act .main { background: var(--ink); color: var(--ground); } #pts .act [aria-pressed=true] { background: var(--gold); color: #16133f; } #pts .sum { margin-top: .8rem; font-weight: 600; min-height: 1.6em; }
+  @media (max-width: 50rem) { #pts .cols { grid-template-columns: minmax(0, 1fr); } #pts .mine { position: static; } }
+</style>
+<script>
+  type Row = [number, string, string, string, number | null, string];
+  const root = document.getElementById('pts')!, $ = (id: string) => document.getElementById(id)!;
+  const names: Record<string, string> = JSON.parse(root.dataset.names!), w: Record<string, string> = JSON.parse(root.dataset.words!);
+  const POINTS = [12, 10, 8, 7, 6, 5, 4, 3, 2, 1], KEY = 'my-points';
+  const yr = $('yr') as HTMLSelectElement, mine = $('mine'), all = $('all'), sum = $('sum'), show = $('show');
+  const el = (tag: string, cls = '', text = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+  let saved: Record<string, number[]> = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { /* storage is off: the board still works until the page closes */ }
+  let picks: number[] = [], rows: Row[] = [], reveal = false;
+  const flag = (c: string) => { const f = new Image(28, 21); f.src = `${root.dataset.flags}${c}.svg`; f.alt = ''; f.className = 'flag'; return f; };
+  const title = (r: Row) => { const d = el('div', 'tt'), b = el('b'), s = el('span', 'muted'); const n = el('bdi', '', r[3]); b.append(n); s.append(names[r[1]], ', ', el('bdi', '', r[2])); d.append(b, s); return d; };
+  const fetched = fetch(root.dataset.src!).then((r) => { if (!r.ok) throw new Error(); return r.json() as Promise<Record<string, Row[]>>; });
+  const keep = () => { saved[yr.value] = picks; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* as above */ } history.replaceState(null, '', picks.length ? `?y=${yr.value}&p=${picks.join('.')}` : `?y=${yr.value}`); };
+  const draw = (focus?: string) => {
+    mine.replaceChildren(...POINTS.map((p, i) => {
+      const li = el('li'), r = rows.find((x) => x[0] === picks[i]); li.append(el('b', 'p num', String(p)));
+      if (!r) { li.append(el('span'), el('span', 'free', i === picks.length ? w.empty : '')); return li; }
+      const tt = title(r); if (reveal && r[4]) tt.append(el('span', '', `${w.real}: ${r[4]}`));
+      const btns = el('div', 'btns');
+      ([['▲', w.up, i > 0, () => { [picks[i - 1], picks[i]] = [picks[i], picks[i - 1]]; }], ['▼', w.down, i < picks.length - 1, () => { [picks[i + 1], picks[i]] = [picks[i], picks[i + 1]]; }], ['✕', w.off, true, () => { picks.splice(i, 1); }]] as [string, string, boolean, () => void][]).forEach(([t, label, on, f], k) => {
+        const b = el('button', '', t) as HTMLButtonElement; b.type = 'button'; b.disabled = !on; b.setAttribute('aria-label', `${label}: ${r[3]}`); b.dataset.k = `${r[0]}-${k}`; b.onclick = () => { f(); keep(); draw(b.dataset.k); }; btns.append(b);
+      });
+      li.append(flag(r[1]), tt, btns); return li;
+    }));
+    all.replaceChildren(...[...rows].sort((a, b) => names[a[1]].localeCompare(names[b[1]], document.documentElement.lang)).map((r) => {
+      const li = el('li'), b = el('button') as HTMLButtonElement, at = picks.indexOf(r[0]); b.type = 'button'; b.setAttribute('aria-pressed', String(at >= 0)); b.dataset.k = `a${r[0]}`;
+      b.append(flag(r[1]), title(r), el('span', 'got num', at >= 0 ? String(POINTS[at]) : ''));
+      b.onclick = () => { if (at >= 0) picks.splice(at, 1); else if (picks.length < 10) picks.push(r[0]); else return; keep(); draw(b.dataset.k); };
+      li.append(b); return li;
+    }));
+    const real = rows.some((r) => r[4]);
+    show.hidden = !real; show.setAttribute('aria-pressed', String(reveal));
+    const hits = picks.filter((p) => { const x = rows.find((r) => r[0] === p); return x?.[4] && x[4] <= 10; }).length;
+    sum.textContent = reveal && real && picks.length ? w.hits.replace('{n}', String(hits)).replace('{m}', String(picks.length)) : '';
+    if (focus) root.querySelector<HTMLElement>(`[data-k="${focus}"]`)?.focus({ preventScroll: true });
+  };
+  const open = (data: Record<string, Row[]>, given?: number[]) => { rows = data[yr.value] ?? []; reveal = false; picks = [...new Set(given ?? saved[yr.value] ?? [])].filter((p) => rows.some((r) => r[0] === p)).slice(0, 10); draw(); };
+  fetched.then((data) => {
+    for (const o of [...yr.options]) if (!data[o.value]) o.remove();
+    const q = new URLSearchParams(location.search), y = q.get('y');
+    if (y && data[y]) yr.value = y;
+    open(data, q.get('p')?.split('.').map(Number));
+    yr.addEventListener('change', () => { open(data); keep(); });
+  }).catch(() => { sum.textContent = w.fail; });
+  show.addEventListener('click', () => { reveal = !reveal; draw(); });
+  $('clear').addEventListener('click', () => { picks = []; keep(); draw(); });
+  $('share').addEventListener('click', async () => {
+    keep(); const b = $('share'), text = `${w.text.replace('{y}', yr.value)}\n${picks.map((p, i) => `${POINTS[i]} ${names[rows.find((r) => r[0] === p)![1]]}`).join('\n')}`;
+    if (navigator.share) { await navigator.share({ text, url: location.href }).catch(() => {}); return; }
+    try { await navigator.clipboard.writeText(`${text}\n${location.href}`); b.textContent = w.copied; setTimeout(() => { b.textContent = w.share; }, 2000); } catch { /* no clipboard access */ }
+  });
+</script>

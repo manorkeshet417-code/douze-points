@@ -1,3 +1,4 @@
+import { news } from '../../lib/news';
 import { allSongs } from '../../lib/stats';
 import { allContests, contestPath, countries } from '../../lib/data';
 import family from '../../data/family.json';
@@ -15,6 +16,8 @@ export const GET = ({ props }: { props: { lang: Lang } }) => {
     ...countries.map((c) => [`countries/${c.slug}/`, c[lang], '', c.id, 0, 3, `${c.en} ${c.he}`]),
     ...allContests.map((c) => [contestPath(c), `${c.series === 'main' ? '' : `${seriesName(lang, c.series)}, `}${cityName(lang, c.city ?? '')} ${c.year}`, '', c.host ?? '', c.year, 2, `${c.city} ${cityName('he', c.city ?? '')} ${c.year} ${seriesName('he', c.series)} ${seriesName('en', c.series)}`]),
     ...(['junior', 'asia', 'news', 'odds', 'national', 'hosts', 'guide', 'quiz', 'videos'] as const).map((k) => [`${k}/`, k === 'junior' || k === 'asia' ? seriesName(lang, k) : v[lang][k], '', '', 0, 3, `${v.he[k]} ${v.en[k]}`]),
+    ['my-points/', v[lang].ptTitle, '', '', 0, 3, `${v.he.ptTitle} ${v.en.ptTitle}`], ['compare/', v[lang].cmpTitle, '', '', 0, 3, `${v.he.cmpTitle} ${v.en.cmpTitle}`],
+    ...news.map((n) => [`news/${n.id}/`, n.t[lang === 'he' ? 0 : 1], '', n.tag ?? '', 0, 1, n.t.join(' ')]),
     ['upcoming/', v[lang].upTitle, '', '', 0, 4, `${v.he.upTitle} ${v.en.upTitle} 2027`],
     ...upcoming.contests.map((c) => [c.path, c.name[lang === 'he' ? 0 : 1], '', c.host ?? '', 0, 3, c.name.join(' ')]),
     ...next.entries.map((e) => [`2027/${countryById.get(e.country)!.slug}/`, `${countryById.get(e.country)![lang]}, ${v[lang].nextTitle}`, '', e.country, 2027, 1, `${e.artist ?? ''} ${e.song ?? ''} Eurovision אירוויזיון`]),

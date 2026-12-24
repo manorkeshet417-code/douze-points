@@ -55,6 +55,10 @@ const levels = [...new Set(tally.map((c) => c.wins))];
       <p class="go"><a href={href(lang, 'upcoming/')}>{x.upTitle}</a><a href={href(lang, 'contests/')}>{x.familyTitle}</a><a href={href(lang, 'national/')}>{x.national}</a><a href={href(lang, 'gallery/')}>{x.gallery}</a><a href={href(lang, 'quiz/')}>{x.quiz}</a></p></div>
   </div></section>
 
+  <section class="play"><div class="wrap"><h2>{x.play}</h2><ul>
+    {([['my-points/', x.ptTitle, x.ptShort, 2010], ['compare/', x.cmpTitle, x.cmpShort, 2000], ['quiz/', x.quiz, x.quizShort, 1980]] as [string, string, string, number][]).map(([p, a, b, d]) => <li><a href={href(lang, p)} data-decade={d}><b>{a}</b><span>{b}</span></a></li>)}
+    <li><a href={href(lang, 'search/')} id="random" data-index={href(lang, 'finals.json')} data-root={href(lang)} data-decade={1960}><b>{x.random}</b><span>{x.randomText}</span></a></li></ul></div></section>
+
   <section id="years"><div class="wrap">
     <h2>{s.allTitle}</h2><p class="muted intro">{s.allText}</p>
     {decades.map((d) => (
@@ -83,7 +87,19 @@ const levels = [...new Set(tally.map((c) => c.wins))];
         <span class="cs">{tally.filter((c) => c.wins === n).map((c) => <Tag lang={lang} id={c.id} />)}</span></li>))}</ul>
   </div></section>
 </Base>
+<script>
+  // A random song from any final. Without JavaScript the link opens the search page.
+  const r = document.getElementById('random') as HTMLAnchorElement;
+  r.addEventListener('click', async (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const all = await fetch(r.dataset.index!).then((x) => x.json()).catch(() => null) as Record<string, [number, string, string, string, number | null, string][]> | null;
+    const list = all ? Object.values(all).flat() : [];
+    location.href = list.length ? r.dataset.root! + list[Math.floor(Math.random() * list.length)][5] : r.href;
+  });
+</script>
 <style>
+  .play { padding-top: 0; } .play ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin-top: 1.25rem; } .play a { display: block; height: 100%; padding: 1.25rem; border-radius: 10px; background: var(--hue); color: var(--on-hue); text-decoration: none; } .play b { display: block; font: 700 2rem/1 var(--display); margin-bottom: .5rem; } .play a:hover b { text-decoration: underline; }
   .top { display: grid; gap: 1.5rem; margin-top: 1rem; }
   .hh { margin-top: 2rem; font: 600 1.3rem/1.35 var(--body); }
   .hero { background: var(--gold); color: var(--on-hue); padding-block: clamp(2rem, 5vw, 4rem); }
