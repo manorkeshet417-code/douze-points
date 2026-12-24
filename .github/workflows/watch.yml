@@ -1,0 +1,40 @@
+# Looks for new headlines every five minutes, the most often GitHub allows. When there is something new, starts the full update.
+name: Watch for news
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            scripts
+            src/data
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - id: look
+        run: node scripts/watch.mjs
+      - name: Save and start the update
+        if: steps.look.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/headlines.json
+          git commit -m 'New headlines'
+          git pull --rebase
+          git push
+          gh workflow run site.yml

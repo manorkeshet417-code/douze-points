@@ -45,3 +45,7 @@ Adapted from English and Hebrew Wikipedia (CC BY-SA 4.0). Do not import eurovisi
 - תמונות: עד 60 חדשות בכל ריצה. לא נבדקות בעין; תמונה שגויה מוסיפים ל-`drop` ב-`image-extra.json`.
 - לפני כל פרסום רצים `validate`, `astro check`, בנייה ו-`scripts/check-links.mjs`. אם משהו נכשל, האתר החי לא משתנה.
 - לא אוטומטי: תוצאות ונקודות של 2027 אחרי התחרות, חדשות אחרות, והטקסטים הכתובים.
+
+### בדיקת חדשות תכופה
+
+`.github/workflows/watch.yml` מריץ את `scripts/watch.mjs` כל 5 דקות (המינימום ש-GitHub מאפשר, ולפעמים הוא מאחר). הוא קורא את הזנת ה-RSS של Eurovisionworld ואת רשימת הידיעות של eurovision.com, ושומר רק כותרת, תאריך וקישור ב-`headlines.json`. אין להעתיק משם טקסט, תמונות או נתונים. שלושה עמודים ב-Eurovisionworld נבדקים רק כדי לזהות שינוי. כשיש חדש, מופעל `site.yml`. עמוד פתוח בודק אם יש כותרות חדשות כל דקה.

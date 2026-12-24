@@ -10,6 +10,7 @@ import { seriesName } from '../../lib/i18n';
 import Photo from '../../components/Photo.astro';
 import { photo, artistPhoto } from '../../lib/images';
 import NewsList from '../../components/NewsList.astro';
+import Headlines from '../../components/Headlines.astro';
 import news from '../../data/news.json';
 import { songs, songOf } from '../../lib/stats';
 import { t, href, langPaths, countryName, cityName, artistName, songName, formatDate, type Lang } from '../../lib/i18n';
@@ -49,7 +50,7 @@ const levels = [...new Set(tally.map((c) => c.wins))];
   </div>
 
   <section class="now"><div class="wrap">
-    <div><h2>{x.news}</h2><NewsList lang={lang} items={news.slice(0, 4)} short /><p class="go"><a href={href(lang, 'news/')}>{x.allNews}</a></p></div>
+    <div><h2>{x.news}</h2><NewsList lang={lang} items={news.slice(0, 4)} short /><h3 class="hh">{x.heads}</h3><Headlines lang={lang} limit={5} /><p class="go"><a href={href(lang, 'news/')}>{x.allNews}</a></p></div>
     <div>{sisters.map(({ c, w }) => <div class="sis" data-decade={c.series === 'junior' ? 2000 : 1990}><h2><a href={href(lang, `${c.series}/`)}>{seriesName(lang, c.series)}</a></h2><p>{s.winnerOf} {c.year}: <b>{countryName(lang, w.e.country)}</b></p><p><a href={href(lang, songOf(c, w.entry).path)}><bdi>{songName(lang, w.e)}</bdi></a>, <bdi>{artistName(lang, w.e)}</bdi></p><p><a href={href(lang, contestPath(c))}>{s.full}</a></p></div>)}
       <p class="go"><a href={href(lang, 'upcoming/')}>{x.upTitle}</a><a href={href(lang, 'contests/')}>{x.familyTitle}</a><a href={href(lang, 'national/')}>{x.national}</a><a href={href(lang, 'gallery/')}>{x.gallery}</a><a href={href(lang, 'quiz/')}>{x.quiz}</a></p></div>
   </div></section>
@@ -83,6 +84,7 @@ const levels = [...new Set(tally.map((c) => c.wins))];
   </div></section>
 </Base>
 <style>
+  .hh { margin-top: 2rem; font: 600 1.3rem/1.35 var(--body); }
   .hero { background: var(--gold); color: var(--on-hue); padding-block: clamp(2rem, 5vw, 4rem); }
   .hero .wrap { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
   h1 { font-size: clamp(3.6rem, 8.5vw, 7rem); line-height: .84; }

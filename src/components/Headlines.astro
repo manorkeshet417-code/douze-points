@@ -1,0 +1,38 @@
+---
+// Headlines from other sites: title, date and link only. An open page looks for new ones every minute.
+import data from '../data/headlines.json';
+import { formatDate, countryName, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; limit: number }
+const { lang, limit } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<ul class="heads" data-src={`${base}headlines.json`} data-flags={`${base}flags/`} data-limit={limit} data-locale={lang === 'he' ? 'he-IL' : 'en-GB'} aria-live="polite">
+  {data.items.slice(0, limit).map((x) => <li>{x.tag ? <img class="flag" src={`${base}flags/${x.tag}.svg`} alt={countryName(lang, x.tag)} width="28" height="21" loading="lazy" /> : <span class="flag" />}<div><a href={x.url} rel="noopener" lang="en" dir="ltr">{x.title}</a><p class="muted"><bdi>{x.from}</bdi>, <time datetime={x.date}>{formatDate(lang, x.date.slice(0, 10))}</time></p></div></li>)}
+</ul>
+<style is:global>
+  .heads li { display: grid; grid-template-columns: 2.4rem 1fr; gap: 1rem; padding-block: .8rem; border-bottom: 1px solid var(--line); } .heads .flag { width: 2.4rem; height: auto; margin-top: .2rem; }
+  .heads a { display: block; font-weight: 600; } [dir=rtl] .heads a { text-align: right; } .heads p { font-size: .9rem; margin-top: .2rem; }
+</style>
+<script>
+  type Item = { from: string; title: string; url: string; date: string; tag: string | null };
+  const lists = [...document.querySelectorAll<HTMLElement>('.heads')];
+  const check = async () => {
+    if (document.hidden || !lists.length) return;
+    const r = await fetch(`${lists[0].dataset.src}?t=${Math.floor(Date.now() / 60000)}`).catch(() => null);
+    if (!r?.ok) return;
+    const items: Item[] = await r.json();
+    for (const ul of lists) {
+      const now = items.slice(0, Number(ul.dataset.limit)), have = [...ul.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+      if (now.every((x, i) => x.url === have[i])) continue;
+      ul.replaceChildren(...now.map((x) => {
+        const li = document.createElement('li'), box = document.createElement('div'), a = document.createElement('a'), p = document.createElement('p'), b = document.createElement('bdi'), time = document.createElement('time');
+        const f = x.tag ? Object.assign(new Image(28, 21), { src: `${ul.dataset.flags}${x.tag}.svg`, alt: '' }) : document.createElement('span');
+        f.className = 'flag'; a.href = x.url; a.rel = 'noopener'; a.lang = 'en'; a.dir = 'ltr'; a.textContent = x.title; p.className = 'muted'; b.textContent = x.from;
+        time.dateTime = x.date; time.textContent = new Date(x.date).toLocaleDateString(ul.dataset.locale, { day: 'numeric', month: 'long', year: 'numeric' });
+        p.append(b, ', ', time); box.append(a, p); li.append(f, box); return li;
+      }));
+    }
+  };
+  setInterval(check, 60000);
+  document.addEventListener('visibilitychange', check);
+</script>
