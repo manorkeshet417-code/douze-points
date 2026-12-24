@@ -61,12 +61,12 @@ const finalists = new Set(contest.rounds.final?.results.map((r) => r.entry));
   .legend span::before { content: ''; display: inline-block; width: .8rem; height: .8rem; margin-inline-end: .4rem; vertical-align: -.05em; background: var(--jury); }
   .legend .p::before { background: var(--tele); }
   @media (max-width: 46rem) {
-    tr { display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: center; border-bottom: 1px solid var(--line); padding-block: .55rem; }
+    tr { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; align-items: center; border-bottom: 1px solid var(--line); padding-block: .55rem; }
     tr.win { background: var(--gold); }
     thead tr { display: none; }
     td, th { border: 0; padding: 0 .5rem; }
     .pl { grid-row: 1 / 3; width: auto; } th[scope='row'] { width: auto; grid-column: 2; } .song { grid-column: 2 / 4; grid-row: 2; } .song > * { display: inline; } .song .title::after { content: ' · '; font-weight: 400; }
-    .lng { display: none; } .pts { grid-column: 3; grid-row: 1; width: auto; } .bar { width: 26vw; } 
+    .lng { display: none; } .pts { grid-column: 3; grid-row: 1; width: auto; } .bar { width: clamp(1.5rem, 60vw - 8rem, 26vw); } .song { overflow-wrap: anywhere; }
     .qual { display: inline; margin-inline-start: 2.4rem; }
   }
 </style>
