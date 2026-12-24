@@ -1,0 +1,18 @@
+---
+// The breaking news strip. It is built into the page and removes itself once the story is no longer fresh.
+import { news, isBreaking, breakingEnds } from '../lib/news';
+import { href, type Lang } from '../lib/i18n';
+import { v } from '../lib/copy2';
+interface Props { lang: Lang; skip?: string }
+const { lang, skip } = Astro.props;
+const list = news.filter((n) => isBreaking(n) && n.id !== skip).slice(0, 2), i = lang === 'he' ? 0 : 1;
+---
+{list.length > 0 && <aside class="brk" aria-label={v[lang].breaking} data-ends={breakingEnds(list[0])}><div class="wrap"><b>{v[lang].breaking}</b><ul>{list.map((n) => <li data-ends={breakingEnds(n)}><a href={href(lang, `news/${n.id}/`)}>{n.t[i]}</a></li>)}</ul></div></aside>}
+<style>
+  .brk { background: #c4241a; color: #fff; } .wrap { display: flex; align-items: center; gap: .5rem 1rem; padding-block: .6rem; }
+  b { background: #fff; color: #a51a11; padding: .1rem .6rem; border-radius: 4px; flex: none; } ul { display: flex; flex-wrap: wrap; gap: .25rem 2rem; min-width: 0; } a { color: #fff; font-weight: 600; text-decoration: none; } a:hover { text-decoration: underline; }
+  @media (max-width: 40rem) { li + li { display: none; } .wrap { align-items: flex-start; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.brk[data-ends], .brk li[data-ends]').forEach((x) => { if (Number(x.dataset.ends) < Date.now()) x.remove(); });
+</script>

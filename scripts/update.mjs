@@ -47,11 +47,11 @@ await step('Eurovision 2027', async () => {
   const link = `https://en.wikipedia.org/w/index.php?oldid=${page.revid}`;
   for (const e of list) {
     const was = old.entries.find((x) => x.country === e.country), c = names[e.country];
-    const add = (t, b) => fresh.push({ date: today, tag: e.country, auto: true, t, b, src: ['Wikipedia', link] });
-    if (!was) { notes.push(`${c.en} joined`); add([`${c.he} ברשימת המשתתפות של אירוויזיון 2027`, `${c.en} joins the Eurovision 2027 line-up`], ['המדינה נוספה לרשימת המשתתפות בבורגס.', 'The country has been added to the list of participants in Burgas.']); }
+    const add = (kind, breaking, t, b) => fresh.push({ id: `${today}-${c.slug}-${kind}`, date: today, tag: e.country, cat: kind === 'line-up' ? 'main' : 'national', ...(breaking ? { breaking } : {}), ...(e.wiki ? { wiki: e.wiki, cap: [e.artist, e.artist] } : {}), ...(kind === 'line-up' ? {} : { flag: true }), auto: true, t, b, src: ['Wikipedia', link] });
+    if (!was) { notes.push(`${c.en} joined`); add('line-up', true, [`${c.he} ברשימת המשתתפות של אירוויזיון 2027`, `${c.en} joins the Eurovision 2027 line-up`], ['המדינה נוספה לרשימת המשתתפות בבורגס.', 'The country has been added to the list of participants in Burgas.']); }
     const talked = news.some((n) => n.tag === e.country && n.t[1].includes(e.artist ?? '\0') && (!e.song || n.t[1].includes(e.song)));
-    if (e.artist && !was?.artist && !talked) { notes.push(`${c.en}: ${e.artist}`); add([`${c.he} בחרה: ${e.artist}${e.song ? ` עם ${e.song}` : ''}`, `${c.en} picks ${e.artist}${e.song ? ` with ${e.song}` : ''}`], ['הבחירה לאירוויזיון 2027 בבורגס הוכרזה.', 'The act for Eurovision 2027 in Burgas has been announced.']); }
-    else if (e.artist && e.song && !was?.song && !talked) { notes.push(`${c.en} song: ${e.song}`); add([`השיר של ${c.he} ב-2027: ${e.song}`, `${c.en}'s 2027 song is ${e.song}`], [`בביצוע ${e.artist}.`, `Performed by ${e.artist}.`]); }
+    if (e.artist && !was?.artist && !talked) { notes.push(`${c.en}: ${e.artist}`); add('act', true, [`${c.he} בחרה: ${e.artist}${e.song ? ` עם ${e.song}` : ''}`, `${c.en} picks ${e.artist}${e.song ? ` with ${e.song}` : ''}`], ['הבחירה לאירוויזיון 2027 בבורגס הוכרזה.', 'The act for Eurovision 2027 in Burgas has been announced.']); }
+    else if (e.artist && e.song && !was?.song && !talked) { notes.push(`${c.en} song: ${e.song}`); add('song', true, [`השיר של ${c.he} ב-2027: ${e.song}`, `${c.en}'s 2027 song is ${e.song}`], [`בביצוע ${e.artist}.`, `Performed by ${e.artist}.`]); }
     if (was?.artist && e.artist && was.artist !== e.artist) notes.push(`${c.en}: ${was.artist} is now ${e.artist}`);
   }
   save('next', { source: { title: page.title, revid: page.revid }, entries: list });

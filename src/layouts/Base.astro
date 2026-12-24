@@ -10,10 +10,11 @@ import '@fontsource/ibm-plex-sans-hebrew/latin-ext-400.css';
 import '@fontsource/ibm-plex-sans-hebrew/latin-ext-600.css';
 import '../styles/global.css';
 import { t, href, langs, type Lang } from '../lib/i18n';
+import Breaking from '../components/Breaking.astro';
 import { u } from '../lib/copy';
 import { v } from '../lib/copy2';
-interface Props { lang: Lang; title: string; description: string; path?: string; source?: { title: string; revid: number } }
-const { lang, title, description, path = '', source } = Astro.props;
+interface Props { lang: Lang; title: string; description: string; path?: string; image?: string; article?: boolean; quiet?: boolean; skip?: string; source?: { title: string; revid: number } }
+const { lang, title, description, path = '', source, image, article, quiet, skip } = Astro.props;
 const s = t[lang];
 const other: Lang = lang === 'he' ? 'en' : 'he';
 const m = u[lang], x = v[lang];
@@ -26,6 +27,8 @@ const extra: [string, string][] = [['asia/', x.asia], ['contests/', x.family], [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content={article ? 'article' : 'website'} /><meta property="og:site_name" content={s.site} />
+    {image && Astro.site && <meta property="og:image" content={new URL(`${import.meta.env.BASE_URL}img/${image}`, Astro.site)} />}
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
     {Astro.site && <link rel="canonical" href={new URL(href(lang, path), Astro.site)} />}
     {Astro.site && <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), Astro.site)} />}
@@ -47,6 +50,7 @@ const extra: [string, string][] = [['asia/', x.asia], ['contests/', x.family], [
         </nav>
       </div>
     </header>
+    {!quiet && <Breaking lang={lang} skip={skip} />}
     <main id="main"><slot /></main>
     <footer>
       <div class="wrap">

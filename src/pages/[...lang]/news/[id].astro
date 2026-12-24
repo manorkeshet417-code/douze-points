@@ -1,0 +1,57 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Photo from '../../../components/Photo.astro';
+import StoryCard from '../../../components/StoryCard.astro';
+import { news, newsPhoto, isBreaking, breakingEnds, type Story } from '../../../lib/news';
+import { t, href, langParam, langs, countryName, songName, formatDate, type Lang } from '../../../lib/i18n';
+import { countryById } from '../../../lib/data';
+import { summary, songsOf } from '../../../lib/stats';
+import { looseDate } from '../../../lib/more';
+import { u, fill } from '../../../lib/copy';
+import { v } from '../../../lib/copy2';
+import next from '../../../data/next.json';
+import road from '../../../data/road.json';
+export const getStaticPaths = () => langs.flatMap((lang) => news.map((n) => ({ params: { lang: langParam(lang), id: n.id }, props: { lang, n } })));
+const { lang, n } = Astro.props as { lang: Lang; n: Story };
+const m = v[lang], w = u[lang], s = t[lang], i = lang === 'he' ? 0 : 1, pic = newsPhoto(lang, n);
+const c = n.tag ? countryById.get(n.tag) : undefined, e = next.entries.find((x) => x.country === n.tag), d = c && summary(c.id);
+const how = n.auto && n.tag ? (road as unknown as Record<string, { how: [string, string] }>)[n.tag]?.how[i] : undefined;
+const last = c && songsOf(c.id).at(-1);
+const text = [...(n.body ?? [n.b]).map((p) => p[i]), ...(how ? [how] : [])];
+const mins = Math.max(1, Math.round(text.join(' ').split(/\s+/).length / 200));
+const facts: [string, string][] = d && d.all.length ? [[w.wins, String(d.wins.length)], [w.best, String(d.best ?? w.never)], [w.appearances, String(d.all.length)], ...(e?.artist ? [[m.cAct, e.artist] as [string, string]] : e?.date ? [[m.pending, looseDate(lang, e.date)] as [string, string]] : [])] : [];
+const near = [...news.filter((x) => x.id !== n.id && x.tag && x.tag === n.tag), ...news.filter((x) => x.id !== n.id && x.cat === n.cat && x.tag !== n.tag), ...news.filter((x) => x.id !== n.id && x.cat !== n.cat && x.tag !== n.tag)].slice(0, 3);
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: n.t[i], description: n.b[i], datePublished: n.date, inLanguage: lang, publisher: { '@type': 'Organization', name: s.site } }).replace(/</g, '\\u003c');
+---
+<Base lang={lang} title={`${n.t[i]} | ${s.site}`} description={n.b[i]} path={`news/${n.id}/`} image={pic?.p.src} article skip={n.id}>
+  <script is:inline type="application/ld+json" set:html={ld} />
+  <article class="story">
+    <header class="wrap"><p class="k"><a href={href(lang, 'news/')}>{m.news}</a><span>{m.cats[n.cat]}</span>{isBreaking(n) && <b class="now" data-ends={breakingEnds(n)}>{m.breaking}</b>}</p><h1>{n.t[i]}</h1><p class="deck">{n.b[i]}</p>
+      <p class="meta"><time datetime={n.date}>{formatDate(lang, n.date)}</time><span>{fill(mins === 1 ? m.min1 : m.mins, { n: mins })}</span><button type="button" class="share" data-ok={m.copied}>{m.share}</button></p></header>
+    <div class="wrap body">
+      <div class="main"><div class="text">{(n.body ? text : text.slice(0)).map((p) => <p>{p}</p>)}</div>
+        <p class="srcs">{m.srcs}: {[n.src, ...(n.more ?? [])].map(([a, b], k) => <>{k > 0 && ', '}<a href={b} rel="noopener"><bdi>{a}</bdi></a></>)}</p></div>
+      <aside>{pic && <Photo lang={lang} p={pic.p} alt={pic.caption} caption={pic.caption} eager />}
+        {c && facts.length > 0 && <div class="box"><h2><img class="flag" src={`${import.meta.env.BASE_URL}flags/${c.id}.svg`} alt="" width="28" height="21" />{countryName(lang, c.id)}</h2><dl>{facts.map(([a, b]) => <div><dt>{a}</dt><dd><bdi>{b}</bdi></dd></div>)}</dl>
+          {last && <p>{last.c.year}: <a href={href(lang, last.path)}><bdi>{songName(lang, last.e)}</bdi></a></p>}<p><a href={href(lang, e ? `2027/${c.slug}/` : `countries/${c.slug}/`)}>{e ? `${countryName(lang, c.id)}, 2027` : m.cAll + ' ' + countryName(lang, c.id)}</a></p></div>}</aside>
+    </div>
+  </article>
+  <section class="more"><div class="wrap"><h2>{m.moreNews}</h2><div class="grid">{near.map((x) => <StoryCard lang={lang} n={x} />)}</div></div></section>
+</Base>
+<style>
+  header.wrap { padding-top: clamp(1.75rem, 4vw, 3rem); } h1 { font-size: clamp(3rem, 7.5vw, 5.75rem); line-height: .9; max-width: 18ch; } .deck { font-size: 1.3rem; line-height: 1.5; margin-top: 1rem; max-width: 52ch; color: var(--ink-2); }
+  .k { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; font-weight: 600; margin-bottom: 1rem; } .now { background: #c4241a; color: #fff; border-radius: 4px; padding: .05rem .7rem; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.5rem; margin-top: 1.25rem; padding-block: .6rem; border-block: 1px solid var(--line); } .share { margin-inline-start: auto; font: 600 .95rem var(--body); min-height: 2.75rem; padding: .4rem 1.1rem; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); gap: clamp(2rem, 5vw, 4.5rem); padding-block: 2rem 1rem; } .text { max-width: 62ch; font-size: 1.19rem; line-height: 1.75; } .text p + p { margin-top: 1.2em; } .text p:first-child { font-weight: 600; }
+  .srcs { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink-2); max-width: 70ch; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; margin-top: 1.5rem; } .box h2 { display: flex; align-items: center; gap: .7rem; font-size: 1.9rem; } dl { margin-block: .7rem; } dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .45rem; border-bottom: 1px solid var(--line); } dt { color: var(--ink-2); } dd { font-weight: 600; text-align: end; } .box p + p { margin-top: .4rem; }
+  .more .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem 1.75rem; margin-top: 1.5rem; }
+  @media (max-width: 56rem) { .body { grid-template-columns: minmax(0, 1fr); } aside { display: contents; } aside :global(.photo) { order: -1; } }
+</style>
+<script>
+  document.querySelector('.share')?.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement, was = b.textContent;
+    if (navigator.share) { await navigator.share({ title: document.title, url: location.href }).catch(() => {}); return; }
+    try { await navigator.clipboard.writeText(location.href); b.textContent = b.dataset.ok!; setTimeout(() => { b.textContent = was; }, 2000); } catch { /* no clipboard access */ }
+  });
+</script>

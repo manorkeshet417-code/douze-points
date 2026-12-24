@@ -49,3 +49,7 @@ Adapted from English and Hebrew Wikipedia (CC BY-SA 4.0). Do not import eurovisi
 ### בדיקת חדשות תכופה
 
 `.github/workflows/watch.yml` מריץ את `scripts/watch.mjs` כל 5 דקות (המינימום ש-GitHub מאפשר, ולפעמים הוא מאחר). הוא קורא את הזנת ה-RSS של Eurovisionworld ואת רשימת הידיעות של eurovision.com, ושומר רק כותרת, תאריך וקישור ב-`headlines.json`. אין להעתיק משם טקסט, תמונות או נתונים. שלושה עמודים ב-Eurovisionworld נבדקים רק כדי לזהות שינוי. כשיש חדש, מופעל `site.yml`. עמוד פתוח בודק אם יש כותרות חדשות כל דקה.
+
+### כתבות
+
+כל ידיעה ב-`src/data/news.json` היא גם עמוד כתבה ב-`/news/<id>/`. שדות: `id`, `date`, `cat` (main / national / junior / asia), `t` כותרת, `b` כותרת משנה, `body` פסקאות, `src` ו-`more` מקורות, `wiki` ו-`cap` תמונה וכיתוב. `breaking: true` מציג אותה כמבזק אדום במשך 48 שעות. `flag: true` מציג דגל במקום תמונה של נציג אחר מאותה מדינה.

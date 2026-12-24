@@ -13,6 +13,33 @@
   "src": [
    "Eurovisionworld",
    "https://eurovisionworld.com/esc/broadcaster-confirms-slovenia-is-out-of-eurovision-2027"
+  ],
+  "id": "slovenia-out-2027",
+  "cat": "main",
+  "breaking": true,
+  "more": [
+   [
+    "Wikipedia",
+    "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2027"
+   ]
+  ],
+  "body": [
+   [
+    "סלובניה לא תשלח שיר לבורגס. רשת השידור הציבורית RTVSLO אישרה שהיא מוותרת על אירוויזיון 2027, והסיבה הפעם היא כסף.",
+    "Slovenia will not send a song to Burgas. Public broadcaster RTVSLO has confirmed that it is giving Eurovision 2027 a miss, and this time the reason is money."
+   ],
+   [
+    "ההחלטה לא הגיעה משום מקום. כבר בנובמבר פורסמה טיוטת תוכנית השידורים של RTVSLO ל-2027, ולא היה בה תקציב שמספיק להשתתפות. איגוד השידור האירופי נתן לסלובניה עד דצמבר להחליט.",
+    "The decision did not come out of nowhere. RTVSLO's draft programme plan for 2027, published in November, already lacked the money to take part. The European Broadcasting Union had given Slovenia until December to decide."
+   ],
+   [
+    "זו השנה השנייה ברצף בלי סלובניה, אבל הנסיבות שונות. ב-2026 היא הייתה אחת מחמש מדינות שנעדרו במחאה על השתתפות ישראל, יחד עם איסלנד, אירלנד, הולנד וספרד.",
+    "It will be the second year in a row without Slovenia, though the circumstances differ. In 2026 it was one of five countries that stayed away in protest at Israel's participation, along with Iceland, Ireland, the Netherlands and Spain."
+   ],
+   [
+    "גם צ׳כיה ויתרה על 2027 מסיבות תקציב. מונטנגרו מופיעה ברשימת המשתתפות, אבל רשת השידור שלה הודיעה בדצמבר שההשתתפות עדיין בספק.",
+    "Czechia is also skipping 2027 over its budget. Montenegro is on the list of participants, but its broadcaster said in December that taking part was still in doubt."
+   ]
   ]
  },
  {
@@ -29,6 +56,33 @@
   "src": [
    "Euronews",
    "https://euronews.com/2026/12/23/spain-confirms-eurovision-2027-boycott-over-israels-participation"
+  ],
+  "id": "spain-boycott-2027",
+  "cat": "main",
+  "breaking": true,
+  "more": [
+   [
+    "Wikipedia",
+    "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2027"
+   ]
+  ],
+  "body": [
+   [
+    "ספרד לא תהיה באירוויזיון גם ב-2027. מועצת המנהלים של רשת השידור RTVE הצביעה ב-23 בדצמבר בעד המשך ההחרמה, בגלל השתתפות ישראל.",
+    "Spain will miss Eurovision again in 2027. The board of broadcaster RTVE voted on 23 December to continue its boycott over Israel's participation."
+   ],
+   [
+    "ספרד הייתה אחת מחמש מדינות שנעדרו מהתחרות ב-2026 במחאה, על רקע המלחמה בעזה. אירלנד הודיעה כבר באוגוסט שתמשיך להחרים. בהולנד רשת AVROTROS פרשה בספטמבר. ארגון הגג NPO הודיע שישתתף במקומה, וחזר בו באוקטובר.",
+    "Spain was one of five countries that sat out the 2026 contest in protest, against the background of the war in Gaza. Ireland said back in August that it would keep up its boycott. In the Netherlands, AVROTROS pulled out in September; the umbrella body NPO said it would step in, then reversed course in October."
+   ],
+   [
+    "מנהל התחרות מרטין גרין אמר ביולי שלא תתקיים הצבעה על השתתפות ישראל ב-2027. תאגיד השידור הישראלי כאן אישר באותו חודש שהוא מתכוון להשתתף.",
+    "Contest director Martin Green said in July that there would be no vote on Israel's participation in 2027. Israeli broadcaster Kan confirmed the same month that it intended to take part."
+   ],
+   [
+    "עד 2025 הייתה ספרד אחת מחמש המדינות שמממנות חלק גדול מהתחרות ועולות ישר לגמר. ב-2027 יהיו ארבע כאלה: בריטניה, גרמניה, איטליה וצרפת.",
+    "Until 2025 Spain was one of the five countries that fund a large share of the contest and go straight to the final. In 2027 there will be four: the United Kingdom, Germany, Italy and France."
+   ]
   ]
  },
  {
@@ -45,6 +99,121 @@
   "src": [
    "ESCToday",
    "https://esctoday.com/210337/albania-auron-deva-dj-sardi-win-festivali-i-kenges-65-and-will-represent-albania-at-eurovision-2027/"
+  ],
+  "id": "albania-auron-deva-dj-sardi",
+  "cat": "national",
+  "more": [
+   [
+    "Wikipedia",
+    "https://en.wikipedia.org/wiki/Albania_in_the_Eurovision_Song_Contest_2027"
+   ]
+  ],
+  "body": [
+   [
+    "לאלבניה יש שיר לבורגס. Auron Deva ו-DJ Sardi ניצחו עם Bashkë בפסטיבאלי אי קנגס ה-65, התחרות שבה אלבניה בוחרת את הנציגים שלה מאז הצטרפה לאירוויזיון ב-2004.",
+    "Albania has its song for Burgas. Auron Deva and DJ Sardi won the 65th Festivali i Këngës with Bashkë. The festival has picked every Albanian entry since the country joined Eurovision in 2004."
+   ],
+   [
+    "הפסטיבל התקיים בארמון הקונגרסים בטירנה בין 17 ל-20 בדצמבר. 28 מתמודדים עלו לבמה, ו-16 מהם הגיעו לגמר. DARA, הזוכה של אירוויזיון 2026, הופיעה כאורחת.",
+    "The festival ran at the Palace of Congresses in Tirana from 17 to 20 December. Twenty-eight contestants took part and 16 reached the final. DARA, who won Eurovision 2026, was a guest performer."
+   ],
+   [
+    "את Bashkë כתבו Sardi Shehu ואנקסהלה פריסטרי, שייצגה את אלבניה ב-2021. אלבניה היא הראשונה שיש לה גם נציגים וגם שיר ל-2027.",
+    "Bashkë was written by Sardi Shehu and Anxhela Peristeri, who sang for Albania in 2021. Albania is the first country with both an act and a song for 2027."
+   ],
+   [
+    "ב-2026 הגיעה אלבניה לגמר עם Alis, וסיימה במקום ה-13. ההישג הטוב ביותר שלה הוא המקום החמישי של רונה נישליו ב-2012.",
+    "In 2026 Albania reached the final with Alis and finished 13th. Its best result is Rona Nishliu's fifth place in 2012."
+   ]
+  ],
+  "flag": true
+ },
+ {
+  "date": "2026-12-20",
+  "tag": "pl",
+  "id": "poland-final-line-up",
+  "cat": "national",
+  "t": [
+   "פולין: 12 מתמודדים על הכרטיס לבורגס",
+   "Poland: 12 acts in the race for Burgas"
+  ],
+  "b": [
+   "הקהל לבדו יבחר את הזוכה בגמר שיתקיים ב-12 בפברואר.",
+   "The public alone will choose the winner in the final on 12 February."
+  ],
+  "src": [
+   "eurovision.com",
+   "https://www.eurovision.com/stories/10-acts-compete-to-represent-poland-2027/"
+  ],
+  "more": [
+   [
+    "Wikipedia",
+    "https://en.wikipedia.org/wiki/Poland_in_the_Eurovision_Song_Contest_2027"
+   ]
+  ],
+  "body": [
+   [
+    "פולין חשפה את המתמודדים בגמר הקדם-אירוויזיון שלה: 12 זמרים והרכבים, שיעלו לבמה ב-12 בפברואר באולפן בשליגי.",
+    "Poland has revealed the line-up of its national final: 12 acts, who will take the stage on 12 February at a studio in Szeligi."
+   ],
+   [
+    "לרשת TVP הוגשו 149 שירים. 20 מהם עברו לאודישנים חיים, עשרה עלו משם לגמר, ועוד שניים צורפו בכרטיס חופשי. הרשת יכולה להוסיף עוד מתמודדים עד 29 בינואר.",
+    "Broadcaster TVP received 149 entries. Twenty went to live auditions, ten of those reached the final and two more were added as wildcards. TVP can still add acts until 29 January."
+   ],
+   [
+    "הקהל יקבע לבדו מי ינצח. חבר שופטים ממתין בצד, ויופעל רק אם תהיה תקלה בהצבעה או תיקו.",
+    "The public alone will decide. A reserve jury will step in only if the voting fails or ends in a tie."
+   ],
+   [
+    "התקנון אסר על שירים שנוצרו ברובם בעזרת בינה מלאכותית, אבל התיר להשתמש בה ככלי עזר.",
+    "The rules barred songs made largely with generative AI, though it was allowed as an aid."
+   ],
+   [
+    "ב-2026 סיימה Alicja במקום ה-12 עם Pray. ההישג הטוב ביותר של פולין הוא עדיין המקום השני של אדיטה גורניאק ב-1994, בהופעת הבכורה שלה.",
+    "In 2026 Alicja finished 12th with Pray. Poland's best result is still Edyta Górniak's second place in 1994, on its debut."
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-19",
+  "tag": "md",
+  "id": "moldova-20-finalists",
+  "cat": "national",
+  "t": [
+   "מולדובה בחרה 20 שירים לגמר",
+   "Moldova picks 20 songs for its final"
+  ],
+  "b": [
+   "DoReDoS, שייצגו את מולדובה ב-2018, מנסים לחזור.",
+   "DoReDoS, who sang for Moldova in 2018, are trying to return."
+  ],
+  "src": [
+   "Eurovisionworld",
+   "https://eurovisionworld.com/esc/moldova-20-songs-qualify-for-selectia-nationala-2027"
+  ],
+  "more": [
+   [
+    "Wikipedia",
+    "https://en.wikipedia.org/wiki/Moldova_in_the_Eurovision_Song_Contest_2027"
+   ]
+  ],
+  "body": [
+   [
+    "עשרים שירים יתמודדו ב-Selecția Națională, הגמר הלאומי של מולדובה, ב-30 בינואר. הם נבחרו מתוך 43 שהוגשו, אחרי אודישנים חיים ב-19 בדצמבר.",
+    "Twenty songs will compete in Selecția Națională, Moldova's national final, on 30 January. They were chosen from 43 submissions after live auditions on 19 December."
+   ],
+   [
+    "השם המוכר ברשימה הוא DoReDoS. השלישייה סיימה במקום העשירי בליסבון ב-2018 עם My Lucky Day, והפעם היא מתמודדת עם Bara Bai-Ra.",
+    "The familiar name on the list is DoReDoS. The trio finished tenth in Lisbon in 2018 with My Lucky Day, and this time they are competing with Bara Bai-Ra."
+   ],
+   [
+    "את הזוכה יקבעו יחד הקהל וחבר שופטים מקצועי. הגמר ישודר בערוץ Moldova 1.",
+    "The public and an expert jury will decide the winner together. The final will be shown on Moldova 1."
+   ],
+   [
+    "ב-2026 סיים Satoshi במקום השמיני עם Viva, Moldova!‎. ההישג הטוב ביותר של המדינה הוא המקום השלישי של SunStroke Project ב-2017.",
+    "In 2026 Satoshi finished eighth with Viva, Moldova!. The country's best result is third place, by SunStroke Project in 2017."
+   ]
   ]
  },
  {
@@ -61,6 +230,37 @@
   "src": [
    "Eurovoix",
    "https://eurovoix.com/2026/12/18/yerevan-to-host-junior-eurovision-2027/"
+  ],
+  "id": "yerevan-junior-2027",
+  "cat": "junior",
+  "wiki": "Yerevan",
+  "cap": [
+   "ירוואן, בירת ארמניה",
+   "Yerevan, the Armenian capital"
+  ],
+  "more": [
+   [
+    "Wikipedia",
+    "https://en.wikipedia.org/wiki/Junior_Eurovision_Song_Contest_2027"
+   ]
+  ],
+  "body": [
+   [
+    "אירוויזיון הילדים חוזר לירוואן. איגוד השידור האירופי אישר ב-18 בדצמבר שבירת ארמניה תארח את התחרות ה-25, בדצמבר 2027.",
+    "Junior Eurovision is heading back to Yerevan. The European Broadcasting Union confirmed on 18 December that the Armenian capital will host the 25th contest, in December 2027."
+   ],
+   [
+    "רשת השידור AMPTV הודיעה על כך עוד קודם, ב-29 בנובמבר, באירוע לציון 70 שנה לקיומה. בניגוד לאירוויזיון הגדול, הזכייה באירוויזיון הילדים לא מעניקה אוטומטית את האירוח, אבל מאז 2019 יש לזוכה זכות ראשונה לארח.",
+    "Broadcaster AMPTV had already said so on 29 November, at an event marking its 70th anniversary. Unlike at the main contest, winning Junior Eurovision does not automatically bring hosting, though since 2019 the winner has had first refusal."
+   ],
+   [
+    "זו תהיה הפעם השלישית של ירוואן, אחרי 2011 ו-2022. את האירוח הביאה נארה, שזכתה באוקטובר במלטה עם Boo!‎.",
+    "It will be Yerevan's third time, after 2011 and 2022. The contest comes to the city thanks to Naré, who won in Malta in October with Boo!."
+   ],
+   [
+    "התאריך המדויק והאולם עוד לא פורסמו.",
+    "The exact date and the venue have not been announced."
+   ]
   ]
  },
  {
@@ -77,6 +277,121 @@
   "src": [
    "יורומיקס / EuroMix",
    "https://www.euromix.co.il/2026/12/15/%D7%94%D7%9B%D7%95%D7%9B%D7%91-%D7%94%D7%91%D7%90-%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%95%D7%99%D7%96%D7%99%D7%95%D7%9F-2027-%D7%A0%D7%97%D7%A9%D7%A4%D7%94-%D7%A0%D7%91%D7%97%D7%A8%D7%AA-21-%D7%94%D7%9E/"
+  ],
+  "id": "israel-hakokhav-haba-21",
+  "cat": "national",
+  "wiki": "Noam Bettan",
+  "cap": [
+   "נועם בתן, הנציג של 2026",
+   "Noam Bettan, the 2026 entrant"
+  ],
+  "more": [],
+  "body": [
+   [
+    "הדרך לבורגס מצטמצמת. מתוך 54 זמרים והרכבים שהופיעו באודישנים של הכוכב הבא, 21 ממשיכים לשלב הבא. אחד מהם ייצג את ישראל באירוויזיון 2027.",
+    "The road to Burgas is narrowing. Of the 54 singers and groups that appeared in the HaKokhav HaBa auditions, 21 move on to the next stage. One of them will represent Israel at Eurovision 2027."
+   ],
+   [
+    "הבחירה צפויה בינואר.",
+    "The choice is expected in January."
+   ],
+   [
+    "מי שייבחר ייכנס לנעליים גדולות: ב-2026 סיים נועם בתן במקום השני בווינה עם Michelle, אחרי דארה מבולגריה, עם 343 נקודות.",
+    "Whoever is chosen has a lot to live up to: in 2026 Noam Bettan finished second in Vienna with Michelle, behind Bulgaria's Dara, on 343 points."
+   ],
+   [
+    "ישראל משתתפת באירוויזיון מאז 1973 וזכתה בו ארבע פעמים: ב-1978, ב-1979, ב-1998 וב-2018.",
+    "Israel has competed at Eurovision since 1973 and has won four times: in 1978, 1979, 1998 and 2018."
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "tag": "it",
+  "id": "sanremo-2027-line-up",
+  "cat": "national",
+  "t": [
+   "סן רמו 2027: 25 האמנים נחשפו",
+   "Sanremo 2027: the 25 artists revealed"
+  ],
+  "b": [
+   "אנליזה, גאלי, דיודאטו ולורדנה ברטה ברשימה. הכרטיס לאירוויזיון ייקבע השנה בערב הרביעי.",
+   "Annalisa, Ghali, Diodato and Loredana Bertè are on the list. This year the Eurovision ticket is decided on the fourth night."
+  ],
+  "src": [
+   "Eurovisionworld",
+   "https://eurovisionworld.com/esc/italy-the-25-artists-for-sanremo-2027-have-been-announced"
+  ],
+  "more": [
+   [
+    "Wikipedia",
+    "https://en.wikipedia.org/wiki/Sanremo_Music_Festival_2027"
+   ]
+  ],
+  "body": [
+   [
+    "פסטיבל סן רמו ה-77 כבר כאן, לפחות על הנייר. 25 אמנים יתמודדו בתיאטרון אריסטון בין 16 ל-20 בפברואר, בהנחיית סטפנו דה מרטינו.",
+    "The 77th Sanremo festival is taking shape. Twenty-five artists will compete at the Teatro Ariston from 16 to 20 February, with Stefano De Martino as host."
+   ],
+   [
+    "ברשימה שמות גדולים: אנליזה, גאלי, אמה, The Kolors ולורדנה ברטה. דיודאטו חוזר אחרי שניצח ב-2020, השנה שבה האירוויזיון בוטל. אקילה לאורו כבר היה באירוויזיון, אבל בשם סן מרינו, ב-2022.",
+    "There are big names: Annalisa, Ghali, Emma, The Kolors and Loredana Bertè. Diodato returns after winning in 2020, the year Eurovision was cancelled. Achille Lauro has been to Eurovision before, but for San Marino, in 2022."
+   ],
+   [
+    "השנה יש שינוי חשוב. הכרטיס לאירוויזיון שייך למנצח של הערב הרביעי, 19 בפברואר, ולא לזוכה בפסטיבל. באותו ערב כולם מבצעים את השיר בהופעה בסגנון האירוויזיון, והקהל וחבר שופטים בינלאומי קובעים במשקל שווה.",
+    "There is a big change this year. The Eurovision ticket goes to the winner of the fourth night, 19 February, rather than the winner of the festival. That night everyone stages their song Eurovision-style, and the public and an international jury count equally."
+   ],
+   [
+    "איטליה עולה ישר לגמר בבורגס. ב-2026 סיים סאל דה וינצ׳י במקום החמישי עם Per sempre sì.",
+    "Italy goes straight to the final in Burgas. In 2026 Sal Da Vinci finished fifth with Per sempre sì."
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "tag": "bg",
+  "id": "first-light-stage",
+  "cat": "main",
+  "wiki": "Arena Burgas",
+  "cap": [
+   "Arena Burgas",
+   "Arena Burgas"
+  ],
+  "t": [
+   "״אור ראשון״: כך תיראה הבמה בבורגס",
+   "First Light: the Burgas stage revealed"
+  ],
+  "b": [
+   "פלוריאן וידר עיצב במה בהשראת הזריחה מעל הים השחור.",
+   "Florian Wieder's design is inspired by sunrise over the Black Sea."
+  ],
+  "src": [
+   "Eurovisionworld",
+   "https://eurovisionworld.com/esc/stage-design-for-eurovision-2027-revealed"
+  ],
+  "more": [
+   [
+    "Wikipedia",
+    "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2027"
+   ]
+  ],
+  "body": [
+   [
+    "הבמה של אירוויזיון 2027 נקראת First Light, אור ראשון. ההשראה שלה היא הזריחה מעל חוף הים השחור של בולגריה.",
+    "The Eurovision 2027 stage is called First Light. It takes its inspiration from sunrise over Bulgaria's Black Sea coast."
+   ],
+   [
+    "העיצוב בנוי משכבות גל מוארות שמייצגות את ההרים, העמקים והחוף של המדינה. במרכז הן יוצרות שער גדול.",
+    "The design is built from illuminated wave layers that stand for the country's mountains, valleys and coast. At the centre they form a large portal."
+   ],
+   [
+    "המעצב הוא פלוריאן וידר מגרמניה, שם מוכר לכל מי שעוקב אחרי התחרות. זו השנה הרביעית ברצף שהוא מעצב את הבמה.",
+    "The designer is Germany's Florian Wieder, a familiar name to anyone who follows the contest. It is his fourth stage in a row."
+   ],
+   [
+    "הקמת הבמה בארנה בורגס מתוכננת לאמצע מרץ, והחזרות הטכניות יימשכו עד סוף אפריל.",
+    "Building the stage at Arena Burgas is planned from mid-March, with technical rehearsals running to the end of April."
+   ]
   ]
  },
  {
@@ -93,6 +408,37 @@
   "src": [
    "Rus Tourism News",
    "https://www.rustourismnews.com/2026/12/05/canada-makes-eurovision-history-as-talk-heads-to-bulgaria-for-2027-contest/"
+  ],
+  "id": "canada-talk-debut",
+  "cat": "national",
+  "wiki": "Talk (musician)",
+  "cap": [
+   "Talk",
+   "Talk"
+  ],
+  "more": [
+   [
+    "Wikipedia",
+    "https://en.wikipedia.org/wiki/Canada_in_the_Eurovision_Song_Contest_2027"
+   ]
+  ],
+  "body": [
+   [
+    "לקנדה יש נציג ראשון באירוויזיון. Talk ניצח ב-Canada's Choice, התחרות שערכה רשת השידור CBC/Radio-Canada כדי לבחור את האמן שיעלה בשמה לבמה בבורגס.",
+    "Canada has its first Eurovision act. Talk won Canada's Choice, the contest that broadcaster CBC/Radio-Canada held to pick the artist who will take its stage debut in Burgas."
+   ],
+   [
+    "325 אמנים הגישו מועמדות. 15 הגיעו לרשימה הקצרה, וחמישה לגמר: Josiane, Rêve, Talk, Tyler Shaw ו-William Cloutier. שופטים והצבעת קהל באינטרנט קבעו חצי-חצי, והתוצאה הוכרזה ב-4 בדצמבר.",
+    "There were 325 applications. Fifteen made the shortlist and five the final: Josiane, Rêve, Talk, Tyler Shaw and William Cloutier. A jury and an online public vote counted for half each, and the result was announced on 4 December."
+   ],
+   [
+    "השיר עוד לא נבחר. הרשת תבחר אותו בעצמה, והוא ישלב אנגלית וצרפתית.",
+    "The song is still to come. The broadcaster will choose it internally, and it will mix English and French."
+   ],
+   [
+    "קנדה הצטרפה כחברה מלאה לאיגוד השידור האירופי ביוני, והודיעה ב-1 ביולי שתשתתף. היא המדינה החדשה הראשונה באירוויזיון מאז אוסטרליה ב-2015.",
+    "Canada became a full member of the European Broadcasting Union in June and announced on 1 July that it would compete. It is the first new country at Eurovision since Australia in 2015."
+   ]
   ]
  },
  {
@@ -109,6 +455,37 @@
   "src": [
    "EBU",
    "https://www.ebu.ch/news/2026/11/winner-inaugural-eurovision-song-contest-asia-2026-in-bangkok"
+  ],
+  "id": "philippines-win-eurovision-asia",
+  "cat": "asia",
+  "wiki": "Carmelle Collado",
+  "cap": [
+   "Carmelle",
+   "Carmelle"
+  ],
+  "more": [
+   [
+    "Wikipedia",
+    "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_Asia_2026"
+   ]
+  ],
+  "body": [
+   [
+    "הפיליפינים היא הזוכה הראשונה בתולדות אירוויזיון אסיה. Carmelle ניצחה בבנגקוק עם Sobra-Sobra, שיר באנגלית ובפיליפינית, ועם 211 נקודות.",
+    "The Philippines is the first winner of Eurovision Asia. Carmelle won in Bangkok with Sobra-Sobra, a song in English and Filipino, on 211 points."
+   ],
+   [
+    "הניצחון היה ברור: היא הובילה גם אצל השופטים, עם 93 נקודות, וגם אצל הקהל, עם 118. תאילנד המארחת סיימה שנייה עם 170 נקודות, ווייטנאם שלישית עם 164.",
+    "It was a clear win: she led with both the juries, on 93 points, and the public, on 118. Hosts Thailand came second with 170 points and Vietnam third with 164."
+   ],
+   [
+    "אחת עשרה מדינות התחרו במהדורה הראשונה, שנערכה ב-One Bangkok Forum. העיר הבאה תיבחר במכרז, ולא לפי הזוכה.",
+    "Eleven countries competed in the first edition, held at the One Bangkok Forum. The next host city will be chosen through bidding rather than going to the winner."
+   ],
+   [
+    "Carmelle עוד תגיע לאירופה: היא תופיע כאורחת באירוויזיון בבורגס.",
+    "Carmelle is also coming to Europe: she will be a guest performer at Eurovision in Burgas."
+   ]
   ]
  },
  {
@@ -125,6 +502,32 @@
   "src": [
    "Wikipedia",
    "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2027"
+  ],
+  "id": "burgas-36-countries",
+  "cat": "main",
+  "wiki": "Arena Burgas",
+  "cap": [
+   "Arena Burgas",
+   "Arena Burgas"
+  ],
+  "more": [],
+  "body": [
+   [
+    "איגוד השידור האירופי פרסם את רשימת המשתתפות של אירוויזיון 2027, ויש בה 36 מדינות, אחת יותר מב-2026.",
+    "The European Broadcasting Union has published the Eurovision 2027 line-up. It has 36 countries, one more than in 2026."
+   ],
+   [
+    "השם הבולט הוא קנדה, שמתחרה לראשונה. צפון מקדוניה חוזרת אחרי היעדרות של ארבע שנים. צ׳כיה פורשת מסיבות תקציב.",
+    "The standout name is Canada, competing for the first time. North Macedonia returns after a four-year absence. Czechia drops out over its budget."
+   ],
+   [
+    "מונטנגרו נמצאת ברשימה, אבל רשת השידור שלה הודיעה בדצמבר שההשתתפות עדיין בספק בגלל קיצוצים.",
+    "Montenegro is on the list, but its broadcaster said in December that cuts had left its participation in doubt."
+   ],
+   [
+    "בולגריה המארחת וארבע המדינות הגדולות, בריטניה, גרמניה, איטליה וצרפת, עולות ישר לגמר ב-15 במאי. כל השאר יתמודדו בשני חצאי הגמר, ב-11 וב-13 במאי.",
+    "Hosts Bulgaria and the four big funders, the United Kingdom, Germany, Italy and France, go straight to the final on 15 May. Everyone else competes in the semi-finals on 11 and 13 May."
+   ]
   ]
  },
  {
@@ -141,6 +544,33 @@
   "src": [
    "Eurovoix",
    "https://eurovoix.com/2026/10/24/armenia-win-the-junior-eurovision-song-contest-2026/"
+  ],
+  "id": "armenia-win-junior-2026",
+  "cat": "junior",
+  "wiki": "Yerevan",
+  "cap": [
+   "ירוואן, המארחת הבאה",
+   "Yerevan, the next host"
+  ],
+  "more": [
+   [
+    "Wikipedia",
+    "https://en.wikipedia.org/wiki/Junior_Eurovision_Song_Contest_2026"
+   ]
+  ],
+  "body": [
+   [
+    "ארמניה זכתה באירוויזיון הילדים בפעם השלישית. נארה ניצחה במלטה עם Boo!‎, שיר בארמנית ובאנגלית.",
+    "Armenia has won Junior Eurovision for the third time. Naré took the title in Malta with Boo!, a song in Armenian and English."
+   ],
+   [
+    "ספרד סיימה שנייה וצרפת שלישית. 16 מדינות התחרו במרכז הירידים בטא קאלי.",
+    "Spain came second and France third. Sixteen countries competed at the fairs and conventions centre in Ta' Qali."
+   ],
+   [
+    "הזכייה מחזירה את התחרות לירוואן, שתארח אותה בדצמבר 2027.",
+    "The win takes the contest back to Yerevan, which will host in December 2027."
+   ]
   ]
  },
  {
@@ -157,6 +587,37 @@
   "src": [
    "PinkNews",
    "https://www.thepinknews.com/2026/08/13/eurovision-song-contest-2027-host-city-bulgaria-burgas/"
+  ],
+  "id": "burgas-host-city-2027",
+  "cat": "main",
+  "wiki": "Burgas",
+  "cap": [
+   "גן הים בבורגס",
+   "The Sea Garden in Burgas"
+  ],
+  "more": [
+   [
+    "Wikipedia",
+    "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2027"
+   ]
+  ],
+  "body": [
+   [
+    "בורגס, עיר נמל לחוף הים השחור, תארח את אירוויזיון 2027. זה האירוויזיון הראשון בבולגריה, שזכתה בזכות האירוח אחרי הניצחון של DARA עם Bangaranga.",
+    "Burgas, a port city on the Black Sea, will host Eurovision 2027. It is the first Eurovision in Bulgaria, which earned the right to host with DARA's win and the song Bangaranga."
+   ],
+   [
+    "ארבע ערים הגישו הצעות עד תחילת יולי. וארנה ופלובדיב ירדו ראשונות, כי האולמות שלהן קטנים מהדרישות. בסיבוב האחרון גברה בורגס על הבירה סופיה.",
+    "Four cities had submitted bids by early July. Varna and Plovdiv went out first because their arenas were smaller than required. In the last round Burgas beat the capital, Sofia."
+   ],
+   [
+    "המופעים יתקיימו בארנה בורגס: חצאי הגמר ב-11 וב-13 במאי, והגמר ב-15 במאי. כפר האירוויזיון יוקם בנמל ויפעל מאמצע אפריל עד סוף מאי.",
+    "The shows will be held at Arena Burgas, with semi-finals on 11 and 13 May and the final on 15 May. The Eurovision Village will open at the port from mid-April to the end of May."
+   ],
+   [
+    "ממשלת בולגריה הקצתה לאירוח כ-20 מיליון אירו, ועוד 4.8 מיליון לעירייה, לשדרוג האולם ולאירועי ניסיון.",
+    "The Bulgarian government has set aside around €20 million for hosting, plus €4.8 million for the city to upgrade the arena and run test events."
+   ]
   ]
  },
  {
@@ -173,6 +634,28 @@
   "src": [
    "Wikipedia",
    "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2027"
+  ],
+  "id": "minimum-age-18",
+  "cat": "main",
+  "wiki": "Wiener Stadthalle",
+  "cap": [
+   "היכל העיר של וינה, שאירח את התחרות ב-2026",
+   "The Wiener Stadthalle, the 2026 venue"
+  ],
+  "more": [],
+  "body": [
+   [
+    "אירוויזיון 2027 יהיה לבוגרים בלבד. גיל המינימום על הבמה עולה מ-16 ל-18, והוא נמדד ביום החזרה הראשונה של המתמודדים.",
+    "Eurovision 2027 will be for adults only. The minimum age on stage goes up from 16 to 18, counted on the day of an act's first rehearsal."
+   ],
+   [
+    "שינוי נוסף נוגע לקול. השימוש בקולות רקע מוקלטים יוגבל יותר מבעבר.",
+    "Another change concerns the vocals. The use of pre-recorded backing vocals will be limited more tightly than before."
+   ],
+   [
+    "לפי העיתון השוודי Aftonbladet, על השולחן יש הצעות נוספות: העברת כל הצבעת הקהל לאינטרנט, וחובה להצביע ליותר משיר אחד. אלה עוד לא החלטות סופיות.",
+    "According to the Swedish newspaper Aftonbladet, more ideas are on the table: moving the whole public vote online, and requiring viewers to vote for more than one song. Those are not final decisions."
+   ]
   ]
  }
 ]

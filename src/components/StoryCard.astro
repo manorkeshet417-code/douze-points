@@ -1,0 +1,23 @@
+---
+import { newsPhoto, isBreaking, breakingEnds, type Story } from '../lib/news';
+import { formatDate, href, type Lang } from '../lib/i18n';
+import { v } from '../lib/copy2';
+interface Props { lang: Lang; n: Story; small?: boolean }
+const { lang, n, small } = Astro.props;
+const i = lang === 'he' ? 0 : 1, m = v[lang], pic = newsPhoto(lang, n), b = import.meta.env.BASE_URL;
+---
+<article class:list={['card', { small }]} data-cat={n.cat}>
+  <a href={href(lang, `news/${n.id}/`)}>
+    <div class="im">{pic ? <img src={`${b}img/${pic.p.src}`} alt="" width={pic.p.w} height={pic.p.h} loading="lazy" decoding="async" /> : n.tag ? <img src={`${b}flags/${n.tag}.svg`} alt="" width="160" height="120" loading="lazy" /> : null}</div>
+    <div class="tx"><p class="k">{isBreaking(n) && <b class="now" data-ends={breakingEnds(n)}>{m.breaking}</b>}<span>{m.cats[n.cat]}</span></p><h3>{n.t[i]}</h3>{!small && <p class="d">{n.b[i]}</p>}<time datetime={n.date}>{formatDate(lang, n.date)}</time></div>
+  </a>
+</article>
+<style>
+  .card a { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; } .im { aspect-ratio: 3/2; background: var(--chip); border-radius: 10px; overflow: hidden; } .im img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+  .tx { padding-top: .8rem; } h3 { font: 700 1.3rem/1.3 var(--body); text-wrap: pretty; } a:hover h3 { text-decoration: underline; text-underline-offset: .15em; } .d { margin-top: .4rem; color: var(--ink-2); } time { display: block; margin-top: .5rem; font-size: .88rem; color: var(--ink-2); }
+  .k { display: flex; gap: .6rem; align-items: center; font-size: .9rem; font-weight: 600; color: var(--link); margin-bottom: .3rem; } .now { background: #c4241a; color: #fff; border-radius: 4px; padding: 0 .5rem; }
+  .small a { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; } .small .tx { padding: 0; } .small h3 { font-size: 1.08rem; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.now[data-ends]').forEach((x) => { if (Number(x.dataset.ends) < Date.now()) x.remove(); });
+</script>

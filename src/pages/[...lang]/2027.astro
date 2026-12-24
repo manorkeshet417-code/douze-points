@@ -15,7 +15,7 @@ import Tag from '../../components/Tag.astro';
 import NewsList from '../../components/NewsList.astro';
 import next from '../../data/next.json';
 import updated from '../../data/updated.json';
-import news from '../../data/news.json';
+import { news } from '../../lib/news';
 import { looseDate } from '../../lib/more';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
